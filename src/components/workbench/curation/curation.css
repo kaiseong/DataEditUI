@@ -1,0 +1,263 @@
+.curation-page
+  :is(
+    button,
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    summary
+  ),
+.curation-page
+  :is(
+    .curation-trim-toggle,
+    .curation-split-methods label,
+    .curation-trim-methods label,
+    .curation-relative-dimensions label
+  ) {
+  min-height: var(--control-h);
+}
+@media (pointer: coarse), (max-width: 900px) {
+  .curation-page
+    :is(
+      button,
+      input:not([type="checkbox"]):not([type="radio"]),
+      select,
+      summary
+    ),
+  .curation-page
+    :is(
+      .curation-mode-grid label,
+      .curation-trim-toggle,
+      .curation-split-methods label,
+      .curation-trim-methods label,
+      .curation-relative-dimensions label
+    ) {
+    min-height: var(--control-h-touch);
+  }
+}
+/* Option cards: the selected recipe (globals.css) draws the chosen one;
+   its check stands in the card's corner. */
+.curation-page .curation-mode-grid label:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.curation-page
+  .curation-mode-grid
+  label.is-selected
+  .curation-mode-marker::after {
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 5px;
+  height: 9px;
+  content: "";
+  border: solid var(--accent);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+/* folded settings: the chevron row (workbench-workflow.css), its fields
+   under it */
+.curation-advanced {
+  margin-top: var(--space-2);
+}
+.curation-explicit-field {
+  display: grid;
+  gap: var(--space-1);
+}
+.curation-explicit-field > span {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+.curation-explicit-field > small {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.5;
+}
+.curation-explicit-field textarea {
+  width: 100%;
+}
+/* 실행 전 확인: label and value rows in the recipe's row, no box */
+.curation-run-summary {
+  margin-top: var(--space-3);
+  color: var(--text-primary);
+  font-size: var(--workbench-secondary);
+}
+.curation-run-summary > strong {
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-strong);
+}
+.curation-run-summary dl {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.curation-run-summary dl > div {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--space-2);
+}
+/* rows 8px apart: on touch screens and narrow windows a hint's pointer
+   target here is 44px wide but only its row and half of each gap high
+   (26px), so the targets of the 용량 and 시간 rows do not overlap and no
+   row grows; the focus ring keeps to the circle */
+@media (pointer: coarse), (max-width: 900px) {
+  .curation-run-summary .workbench-hint {
+    --hint-target: 26px;
+  }
+  .curation-run-summary .workbench-hint > button::after {
+    position: absolute;
+    inset: 0 calc((var(--hint-target) - var(--control-h-touch)) / 2);
+    content: "";
+  }
+}
+.curation-run-summary dt {
+  color: var(--text-muted);
+  font-weight: var(--weight-medium);
+}
+.curation-run-summary dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.curation-summary-membership {
+  display: block;
+}
+.curation-trim-preview {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.curation-trim-preview__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+.curation-trim-preview__controls label {
+  display: grid;
+  flex: 1 1 220px;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.curation-trim-preview__controls input {
+  width: 100%;
+}
+.curation-trim-preview__scroll {
+  overflow-x: auto;
+}
+.curation-trim-preview table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text-primary);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.curation-trim-preview :is(th, td) {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: right;
+  white-space: nowrap;
+}
+.curation-trim-preview :is(th, td):is(:first-child, :last-child) {
+  text-align: left;
+}
+.curation-trim-preview td:last-child {
+  white-space: normal;
+}
+.curation-trim-preview th {
+  color: var(--text-muted);
+  font-weight: var(--weight-medium);
+}
+.curation-trim-preview tr.is-failed td {
+  color: var(--danger);
+}
+.curation-page .curation-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.curation-notice button,
+.curation-edit-banner button,
+.curation-recipe-archive button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: var(--weight-strong);
+  white-space: nowrap;
+}
+.curation-notice button {
+  color: inherit;
+  text-decoration: underline;
+}
+/* Its look is the notice recipe (globals.css). */
+.curation-edit-banner {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.curation-edit-banner > span {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+/* its words are always two lines (name, then what saving does): the button
+   stays centred on them; on the first line's baseline it would push them down
+   and make the banner taller */
+.curation-edit-banner > button {
+  align-self: center;
+}
+.curation-edit-banner small {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.curation-edit-banner button,
+.curation-recipe-archive button {
+  color: var(--accent);
+}
+.curation-recipe-list .curation-recipe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0 var(--space-1);
+  margin: var(--space-2) 0 0 calc(-1 * var(--space-3));
+}
+/* 숨긴 Recipe, 이전 리비전 Recipe: folded rows at the list's end */
+.curation-recipe-archive {
+  margin: 0 calc(-1 * var(--space-5));
+  padding: var(--space-1) var(--space-5);
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  border-top: 1px solid var(--border-subtle);
+}
+.curation-recipe-archive p {
+  margin: 0 0 var(--space-2);
+  line-height: 1.6;
+}
+.curation-recipe-archive ul {
+  display: grid;
+  margin-bottom: var(--space-2);
+}
+.curation-recipe-archive li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
+  min-height: var(--row-h);
+}
+.curation-recipe-archive li + li {
+  border-top: 1px solid var(--border-subtle);
+}
+.curation-recipe-archive li > span:first-child {
+  flex: 1 1 140px;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.curation-recipe-archive button:disabled {
+  cursor: not-allowed;
+  color: var(--text-disabled);
+}
+@media (max-width: 640px) {
+  .curation-page :is(input, textarea) {
+    font-size: 16px;
+  }
+}

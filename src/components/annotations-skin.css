@@ -1,0 +1,775 @@
+/* ==========================================================================
+   Annotations tab, scoped under .annotations-skin. Neutral colours, radii,
+   shadows and sizes come from the global tokens (globals.css, theme.css), so
+   both themes draw from the same rules. The kind colours are data: dark
+   values here, light values in theme.css.
+   ========================================================================== */
+
+.annotations-skin {
+  /* Kind colours. Speech takes chart series 8 (pink): orange is reserved
+     for flagged episodes. */
+  --hf-yellow: #ffd21e;
+  --hf-cyan: #38bdf8;
+  --hf-blue: #5b8cff;
+  --hf-purple: #b78bff;
+  --hf-red: #ef5350;
+  --hf-green: #34d399;
+  --hf-pink: var(--chart-series-8);
+
+  /* Neutral aliases */
+  --border-1: var(--border-subtle);
+  --fg-1: var(--text-primary);
+  --fg-2: var(--text-muted);
+  --fg-3: var(--text-faint);
+}
+
+/* Each kind sets --kind; its marks draw it on their edge and fill, their
+   text stays ink. */
+.annotations-skin :is(.subtask, .dot-subtask, .keypoint) {
+  --kind: var(--hf-yellow);
+}
+.annotations-skin :is(.task_aug, .dot-task-aug, .dot-task_aug, .bbox) {
+  --kind: var(--hf-cyan);
+}
+.annotations-skin :is(.plan, .dot-plan, .persistent) {
+  --kind: var(--hf-blue);
+}
+.annotations-skin :is(.memory, .dot-memory) {
+  --kind: var(--hf-purple);
+}
+.annotations-skin :is(.interjection, .dot-interjection) {
+  --kind: var(--hf-red);
+}
+.annotations-skin :is(.vqa, .dot-vqa, .events) {
+  --kind: var(--hf-green);
+}
+.annotations-skin :is(.speech, .dot-speech) {
+  --kind: var(--hf-pink);
+}
+
+/* Fields of the annotation panel and its popups: the field recipe
+   (globals.css). The playback bar drawn inside the tab keeps its own look. */
+.annotations-skin
+  :is(.annotation-workbench, .quick-popup)
+  :where(
+    input:not([type]),
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    input[type="search"],
+    textarea,
+    select
+  ) {
+  min-height: var(--control-h);
+  padding: 0 10px;
+  color: var(--text-primary);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius);
+  outline: none;
+  background: var(--field);
+  font: inherit;
+  font-size: var(--workbench-body);
+}
+.annotations-skin :is(.annotation-workbench, .quick-popup) textarea {
+  padding: 6px 10px;
+  line-height: var(--line-body);
+}
+.annotations-skin :is(.annotation-workbench, .quick-popup) select {
+  appearance: none;
+  padding-right: 30px;
+  background-image: var(--select-chevron);
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 16px;
+  text-overflow: ellipsis;
+}
+.annotations-skin :is(.annotation-workbench, .quick-popup) ::placeholder {
+  color: var(--text-faint);
+}
+.annotations-skin
+  :is(.annotation-workbench, .quick-popup)
+  :is(input, textarea, select):focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+@media (pointer: coarse), (max-width: 900px) {
+  .annotations-skin
+    :is(.annotation-workbench, .quick-popup)
+    :where(
+      input:not([type]),
+      input[type="text"],
+      input[type="number"],
+      input[type="password"],
+      input[type="search"],
+      select
+    ) {
+    min-height: var(--control-h-touch);
+  }
+  .annotations-skin
+    :is(.annotation-workbench, .quick-popup)
+    :is(.workbench-button, .icon-button) {
+    min-height: var(--control-h-touch);
+  }
+  .annotations-skin :is(.annotation-workbench, .quick-popup) .icon-button {
+    min-width: var(--control-h-touch);
+  }
+}
+
+.annotations-skin .grounding-intro kbd {
+  padding: 0 6px;
+  color: var(--fg-1);
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: var(--workbench-secondary);
+}
+
+/* ----- Kind pills and dots ----- */
+.annotations-skin :is(.style-pill, .quick-popup .kind-pill) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 8px;
+  color: var(--fg-1);
+  border: 1px solid var(--kind);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--kind) 12%, transparent);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.annotations-skin .style-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--kind);
+}
+
+/* ----- Field labels ----- */
+.annotations-skin .field-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--fg-2);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+
+/* ----- Sheets ----- */
+.annotations-skin .annotation-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.annotations-skin
+  :is(
+    .annotation-actionbar,
+    .annotation-composer,
+    .tl,
+    .grounding-intro,
+    .rail,
+    .editor
+  ) {
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sheet);
+  background: var(--surface-0);
+}
+.annotations-skin .annotation-actionbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+}
+.annotations-skin .annotation-actionbar h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--fg-1);
+  font-size: var(--workbench-section);
+  font-weight: var(--weight-strong);
+}
+.annotations-skin .annotation-actionbar p,
+.annotations-skin .annotation-composer p,
+.annotations-skin .list-head p {
+  margin: 2px 0 0;
+  color: var(--fg-3);
+  font-size: var(--workbench-secondary);
+}
+.annotations-skin .actionbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.annotations-skin .dirty-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 8px;
+  color: var(--warn);
+  border-radius: var(--radius);
+  background: var(--warn-soft);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+.annotations-skin .backend-offline,
+.annotations-skin .save-status {
+  color: var(--fg-3);
+  font-size: var(--workbench-secondary);
+}
+.annotations-skin .section-kicker {
+  display: inline-flex;
+  color: var(--fg-2);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+.annotations-skin .annotation-composer {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) 1fr;
+  gap: 12px;
+  padding: 12px;
+  align-items: center;
+}
+
+/* ----- Timeline ----- */
+.annotations-skin .tl {
+  padding: 12px;
+}
+.annotations-skin .tl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--fg-2);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+.annotations-skin .tl-head .ts-display {
+  color: var(--fg-1);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.annotations-skin .tl-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 24px;
+  margin-bottom: 4px;
+}
+.annotations-skin .tl-row .label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 84px;
+  flex: none;
+  color: var(--fg-2);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+.annotations-skin .tl-row .track {
+  position: relative;
+  flex: 1;
+  height: 20px;
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-mark);
+  background: var(--surface-1);
+}
+.annotations-skin .tl-seg {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+  overflow: hidden;
+  color: var(--fg-1);
+  border: 1px solid var(--kind);
+  border-radius: var(--radius-mark);
+  background: color-mix(in srgb, var(--kind) 22%, transparent);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+.annotations-skin .tl-seg .seg-index {
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
+}
+.annotations-skin .tl-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: var(--radius-mark);
+  background: var(--kind);
+  cursor: pointer;
+  transform: translateX(-2px);
+}
+.annotations-skin .tl-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  z-index: 5;
+  background: var(--hf-yellow);
+  pointer-events: none;
+}
+.annotations-skin .tl-playhead::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  background: var(--hf-yellow);
+  transform: rotate(45deg);
+}
+.annotations-skin .tl-ruler {
+  position: relative;
+  height: 16px;
+  margin-left: 94px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--border-1);
+}
+.annotations-skin .tl-ruler .tick-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding-left: 3px;
+  color: var(--fg-3);
+  border-left: 1px solid var(--border-1);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+}
+
+/* ----- Persistent / Events sections (timeline + list): a dot, no stripe ----- */
+.annotations-skin .tl-section {
+  margin-bottom: 6px;
+}
+.annotations-skin .tl-section-head,
+.annotations-skin .rail-column-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+  padding: 4px 0;
+}
+.annotations-skin .tl-section-head::before,
+.annotations-skin .rail-column-head::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  align-self: center;
+  border-radius: 50%;
+  background: var(--kind);
+}
+.annotations-skin .tl-section-title,
+.annotations-skin .rail-column-title {
+  color: var(--fg-1);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-strong);
+}
+.annotations-skin .tl-section-sub,
+.annotations-skin .rail-column-sub {
+  color: var(--fg-3);
+  font-size: var(--workbench-secondary);
+}
+.annotations-skin .rail-column {
+  margin-bottom: 10px;
+}
+.annotations-skin .rail-column-head {
+  margin-top: 2px;
+  padding: 4px 16px;
+}
+
+/* ----- Quick label popups (over the video, and on the timeline) ----- */
+/* The popup's own skin layer over the video box (the player is outside the
+   annotations panel): same box as the video, clicks pass through. */
+.quick-popup-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-popover);
+  pointer-events: none;
+}
+.annotations-skin .quick-popup {
+  position: absolute;
+  z-index: var(--z-popover);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 240px;
+  padding: 12px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sheet);
+  background: var(--surface-0);
+  box-shadow: var(--shadow-float);
+  pointer-events: auto;
+}
+.annotations-skin .quick-popup-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg-2);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+.annotations-skin .quick-popup-head .popup-range {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.annotations-skin .quick-popup-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* ----- Inline quick-add rows ----- */
+.annotations-skin .quick-add {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.annotations-skin .annotation-composer .quick-add {
+  justify-content: flex-end;
+}
+.annotations-skin .quick-add .grow {
+  flex: 1;
+  min-width: 200px;
+}
+.annotations-skin .ts-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 8px;
+  flex: none;
+  color: var(--fg-2);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ----- Grounded VQA intro card (under the video) ----- */
+.annotations-skin .grounding-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px;
+}
+.annotations-skin .grounding-intro ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--fg-3);
+  font-size: var(--workbench-secondary);
+  line-height: 1.5;
+}
+.annotations-skin .grounding-intro li::marker {
+  color: var(--fg-3);
+}
+
+/* ----- Workspace: annotation list + inspector ----- */
+.annotations-skin .workspace {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.annotations-skin .workspace.inspector-workspace {
+  grid-template-columns: minmax(300px, 34%) minmax(0, 1fr);
+  gap: 12px;
+}
+.annotations-skin .rail {
+  padding: 8px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.annotations-skin .rail.annotation-list {
+  padding: 0;
+  max-height: min(60vh, 560px);
+  overscroll-behavior: contain;
+}
+.annotations-skin .list-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border-1);
+  background: var(--surface-0);
+}
+.annotations-skin .rail-empty {
+  padding: 24px 8px;
+  color: var(--fg-3);
+  font-size: var(--workbench-secondary);
+  text-align: center;
+}
+.annotations-skin .rail-group {
+  margin-bottom: 6px;
+}
+.annotations-skin .rail.annotation-list .rail-group {
+  margin: 8px;
+}
+.annotations-skin .rail-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  color: var(--fg-2);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+.annotations-skin .rail-group-head .count {
+  font-variant-numeric: tabular-nums;
+}
+.annotations-skin .rail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 7px 8px;
+  color: var(--fg-1);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-size: var(--workbench-secondary);
+  cursor: pointer;
+}
+.annotations-skin .rail-row:hover {
+  background: var(--nav-hover);
+}
+/* the selected recipe (globals.css) */
+.annotations-skin .rail-row.selected {
+  color: var(--text-primary);
+  border-color: var(--accent);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.annotations-skin .rail-row .ts {
+  width: 56px;
+  flex: none;
+  color: var(--fg-3);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.annotations-skin .rail-row .body {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+.annotations-skin .rail-row.active-now {
+  outline: 2px solid var(--hf-yellow);
+  outline-offset: -1px;
+}
+.annotations-skin .rail-row.active-now:not(.selected) {
+  border-color: color-mix(in srgb, var(--hf-yellow) 45%, transparent);
+  outline: none;
+}
+
+/* ----- Editor pane (right side of the workspace) ----- */
+.annotations-skin .editor {
+  padding: 16px;
+}
+.annotations-skin .editor-empty {
+  padding: 40px 16px;
+  color: var(--fg-3);
+  font-size: var(--workbench-body);
+  text-align: center;
+}
+.annotations-skin .inspector {
+  position: sticky;
+  top: 8px;
+}
+.annotations-skin .inspector .editor-empty {
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  min-height: 220px;
+}
+.annotations-skin .inspector .editor-empty p {
+  margin: 0;
+  max-width: 360px;
+}
+.annotations-skin .inspector-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.annotations-skin .editor-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-1);
+}
+.annotations-skin .editor-head .right {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.annotations-skin .editor-head .icon-btn.danger:hover:not(:disabled) {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.annotations-skin .inspector-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.annotations-skin .inspector-title strong {
+  display: block;
+  color: var(--fg-1);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.annotations-skin .inspector-title span:not(.style-pill) {
+  display: block;
+  color: var(--fg-3);
+  font-size: var(--workbench-secondary);
+  line-height: 1.35;
+}
+.annotations-skin .editor .field {
+  margin-bottom: 10px;
+}
+.annotations-skin .editor .field > input,
+.annotations-skin .editor .field > select,
+.annotations-skin .editor .field > textarea {
+  width: 100%;
+}
+.annotations-skin .editor .field > textarea {
+  min-height: 74px;
+  resize: vertical;
+}
+.annotations-skin .editor .ts-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.annotations-skin .editor .ts-row input {
+  width: 100px;
+}
+
+@media (max-width: 900px) {
+  .annotations-skin .annotation-actionbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .annotations-skin .annotation-composer,
+  .annotations-skin .workspace,
+  .annotations-skin .workspace.inspector-workspace {
+    grid-template-columns: 1fr;
+  }
+  .annotations-skin .annotation-composer .quick-add {
+    justify-content: flex-start;
+  }
+  .annotations-skin .inspector {
+    position: static;
+  }
+}
+
+/* ----- Timeline drag handles, tooltip, draggable playhead ----- */
+.annotations-skin .tl-seg .resize {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 6px;
+  cursor: ew-resize;
+}
+.annotations-skin .tl-seg .resize.l {
+  left: 0;
+}
+.annotations-skin .tl-seg .resize.r {
+  right: 0;
+}
+.annotations-skin .tl-seg .resize:hover {
+  background: var(--nav-hover);
+}
+.annotations-skin .tl-seg.dragging {
+  opacity: 0.85;
+  outline: 2px solid var(--hf-yellow);
+  outline-offset: -1px;
+}
+.annotations-skin .tl-row .track.creating {
+  outline: 1px dashed var(--accent);
+}
+.annotations-skin .tl-create-preview {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  z-index: 4;
+  border: 1px dashed var(--hf-yellow);
+  border-radius: var(--radius-mark);
+  background: color-mix(in srgb, var(--hf-yellow) 30%, transparent);
+  pointer-events: none;
+}
+.annotations-skin .tl-playhead-handle {
+  position: absolute;
+  top: -6px;
+  z-index: 6;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--on-primary);
+  border-radius: 50%;
+  background: var(--hf-yellow);
+  transform: translate(-7px, 0);
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+.annotations-skin .tl-tooltip {
+  position: fixed;
+  z-index: var(--z-popover);
+  max-width: 320px;
+  padding: 6px 10px;
+  color: var(--fg-1);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius);
+  background: var(--surface-0);
+  box-shadow: var(--shadow-float);
+  font-size: var(--workbench-secondary);
+  line-height: 1.35;
+  white-space: pre-line;
+  pointer-events: none;
+}
+.annotations-skin .tl-tooltip .meta {
+  margin-bottom: 2px;
+  color: var(--fg-3);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----- Collapsed task-augmentation bar ----- */
+.annotations-skin .tl-seg.task_aug .aug-count {
+  flex: none;
+  margin-left: auto;
+  padding: 0 5px;
+  color: var(--fg-1);
+  border: 1px solid var(--kind);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--kind) 28%, transparent);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 14px;
+}

@@ -1,0 +1,13 @@
+-r requirements-worker.txt
+
+# Upper bounds stop at the first major version not yet tested. Exact versions: constraints/.
+fastapi>=0.110,<1
+uvicorn[standard]>=0.27,<1
+pydantic>=2.5,<3
+pandas>=2.0,<4
+pyarrow>=15,<27
+av>=15,<16
+huggingface_hub>=0.35,<2
+paramiko>=3.5,<4
+
+pillow>=11,<13

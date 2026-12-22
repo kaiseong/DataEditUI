@@ -1,0 +1,3003 @@
+.workbench-shell {
+  font-size: var(--workbench-body);
+  word-break: keep-all;
+}
+
+.workbench-shell :is(h2, h3) {
+  line-height: 1.45;
+}
+/* a sheet title: 16px on a 24px line */
+.workbench-shell h2 {
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+}
+.workbench-shell :is(input, select, textarea) {
+  font-family: inherit;
+  font-size: var(--workbench-body);
+}
+.workbench-shell .dataset-picker label > span {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+/* Controls are 32 px; 44 px on touch screens and narrow windows.
+   Also in the user dialog and the job notices, which sit outside the shell. */
+:where(.workbench-shell, .profile-dialog, .job-notices)
+  :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    .workbench-button,
+    .icon-button,
+    .profile-trigger
+  ) {
+  min-height: var(--control-h);
+}
+@media (pointer: coarse), (max-width: 900px) {
+  :where(.workbench-shell, .profile-dialog, .job-notices)
+    :is(
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+      select,
+      .workbench-button,
+      .icon-button,
+      .profile-trigger
+    ) {
+    min-height: var(--control-h-touch);
+  }
+  :where(.workbench-shell, .profile-dialog, .job-notices) .icon-button {
+    min-width: var(--control-h-touch);
+  }
+}
+.workbench-shell .curation-trim-fields label > span {
+  font-size: var(--workbench-secondary);
+  color: var(--text-muted);
+}
+/* the v2.1 conversion: its own row under a hairline in the form sheet */
+.validation-conversion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+}
+.validation-conversion > label {
+  display: grid;
+  gap: var(--space-1);
+  flex: 1;
+  min-width: min(240px, 100%);
+}
+.validation-conversion > label > span {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+.validation-conversion input {
+  width: 100%;
+  min-width: 0;
+}
+.workbench-shell
+  :is(
+    .workbench-live-message,
+    .source-badge,
+    .dataset-list__head,
+    .dataset-row__detail dd,
+    .dataset-row__actions p,
+    .curation-mode-grid small,
+    .curation-trim-toggle small,
+    .delivery-card > p,
+    .delivery-field > span,
+    .job-row__state,
+    .segmentation-note
+  ) {
+  font-size: var(--workbench-secondary);
+  line-height: var(--line-secondary);
+}
+.workbench-shell
+  :is(
+    .dataset-row__path,
+    .dataset-row__detail dt,
+    .library-select > span,
+    .dataset-list__head
+  ) {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.workbench-shell .dataset-row__name {
+  font-size: var(--workbench-body);
+}
+.workbench-shell .dataset-row::before {
+  content: none;
+}
+/* Columns: [check] name, location, version, episodes, frames, size,
+   registered, status, 열기, detail. The tracks are the widths of a table
+   whose cells are padded 10px on each side: 20px between columns
+   (globals.css), so each track is 8px narrower than a 12px-gap one. */
+.workbench-shell .dataset-list__head,
+.workbench-shell .dataset-row__summary {
+  grid-template-columns:
+    minmax(160px, 1fr) 64px 32px 48px 64px 60px 104px
+    120px 48px 32px;
+}
+.workbench-shell .dataset-list--selectable .dataset-list__head,
+.workbench-shell .dataset-list--selectable .dataset-row__summary {
+  grid-template-columns:
+    16px minmax(160px, 1fr)
+    64px 32px 48px 64px 60px 104px 120px 48px 32px;
+}
+/* the date stands a little apart from the sizes before it; its 86.5px
+   stamp (2026. 11. 25.) ends half a pixel into the gutter instead of
+   being cut by the 86px left in its track */
+.workbench-shell .dataset-row__metric--registered,
+.workbench-shell .dataset-list__col--registered {
+  padding-left: 18px;
+}
+.workbench-shell .dataset-row__metric--registered strong {
+  overflow: visible;
+}
+@media (min-width: 721px) {
+  /* the name starts 18px after the check box, as the word 데이터셋 does */
+  .workbench-shell .dataset-list--selectable .dataset-row__identity,
+  .workbench-shell
+    .dataset-list--selectable
+    .dataset-list__head
+    > span:nth-child(2) {
+    margin-left: -2px;
+  }
+  /* 열기 is as wide as its word and starts its column */
+  .workbench-shell .dataset-row__open {
+    justify-self: start;
+  }
+  /* a count wider than its track (1,234,567 frames) keeps its right edge
+     and runs into the gutter before it instead of being cut */
+  .workbench-shell
+    :is(
+      .dataset-row__metric--episodes,
+      .dataset-row__metric--frames,
+      .dataset-row__metric--size
+    ) {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .workbench-shell
+    :is(
+      .dataset-row__metric--episodes,
+      .dataset-row__metric--frames,
+      .dataset-row__metric--size
+    )
+    strong {
+    flex: none;
+    overflow: visible;
+  }
+}
+/* ≤1366 px: size and registration date give way (they stay in the row
+   detail); the narrower layouts below keep them hidden too. */
+@media (max-width: 1366px) {
+  .workbench-shell .dataset-list__head,
+  .workbench-shell .dataset-row__summary {
+    grid-template-columns:
+      minmax(160px, 1fr)
+      64px 32px 48px 64px 120px 48px 32px;
+  }
+  .workbench-shell .dataset-list--selectable .dataset-list__head,
+  .workbench-shell .dataset-list--selectable .dataset-row__summary {
+    grid-template-columns:
+      16px minmax(160px, 1fr)
+      64px 32px 48px 64px 120px 48px 32px;
+  }
+  .workbench-shell
+    :is(
+      .dataset-row__metric--size,
+      .dataset-row__metric--registered,
+      .dataset-list__col--size,
+      .dataset-list__col--registered
+    ) {
+    display: none;
+  }
+}
+.workbench-shell .dataset-row__path-hint {
+  display: block;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* File counts short of meta/info.json at the last scan: a warning
+   under the name; the readiness badge keeps its own state. */
+.workbench-shell .dataset-row__file-warning {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--warn);
+  font-size: 12px;
+}
+.workbench-shell .dataset-row__file-warning svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+.workbench-shell .readiness-badge--missing {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+}
+.dataset-usage {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.dataset-usage strong {
+  color: var(--text-primary);
+}
+.dataset-usage ul {
+  display: grid;
+  gap: 2px;
+  margin-left: 18px;
+  list-style: disc;
+}
+/* what is linked now: a label, then one item per kind (mark, name, count) */
+.dataset-usage__current {
+  display: grid;
+  gap: 2px;
+}
+.dataset-usage__label {
+  color: var(--text-primary);
+  font-weight: var(--weight-strong);
+}
+.dataset-usage ul.dataset-usage__counts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  margin-left: 0;
+  list-style: none;
+}
+.dataset-usage__counts > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+}
+.dataset-usage__counts strong {
+  font-variant-numeric: tabular-nums;
+}
+.dataset-usage__counts svg {
+  flex: none;
+  color: var(--text-faint);
+}
+.dataset-usage__counts > li:first-child > svg {
+  color: var(--flag);
+}
+.dataset-usage a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.dataset-usage-warning {
+  margin-top: 10px;
+  color: var(--warn);
+  font-size: var(--workbench-secondary);
+}
+.dataset-usage-warning ul {
+  margin: 4px 0 0 18px;
+  list-style: disc;
+}
+/* Second confirmation when other users' segmentation work uses the dataset
+   (inside the trash disclosure, its label and input rules are overridden). */
+.dataset-usage-confirm,
+.dataset-delete-disclosure > .dataset-usage-confirm {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: var(--workbench-secondary);
+}
+.dataset-usage-confirm input[type="checkbox"] {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  margin-top: 1px;
+  padding: 0;
+  accent-color: var(--accent);
+}
+.dataset-usage-confirm label,
+.dataset-delete-disclosure .dataset-usage-confirm label {
+  display: inline;
+  color: var(--text-primary);
+  font-size: inherit;
+}
+.dataset-delete-disclosure__size {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.dataset-name-editor__warning {
+  color: var(--warn);
+  font-size: 12px;
+}
+.dataset-trash-panel__purge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+.dataset-trash-panel__purge label {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+/* chosen rows the trash search hides, on their own line */
+.dataset-trash-panel__purge small {
+  flex-basis: 100%;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.dataset-trash-panel li > .dataset-row__pick {
+  flex: none;
+}
+.dataset-trash-panel li > div {
+  flex: 1 1 auto;
+}
+.dataset-row__open {
+  justify-content: center;
+}
+/* the detail toggle: a quiet 32 px icon button whose chevron turns */
+.dataset-row__summary > .icon-button {
+  justify-self: end;
+}
+.dataset-picker {
+  min-width: 0;
+}
+.dataset-picker label {
+  display: grid;
+  gap: var(--space-1);
+}
+.dataset-picker > p {
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.dataset-picker > p[role="alert"] {
+  color: var(--danger);
+}
+.dataset-picker select {
+  width: 100%;
+  min-width: 0;
+}
+.dataset-validation-summary {
+  margin-block: 20px;
+}
+.dataset-validation-summary > header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.dataset-validation-summary > header p {
+  margin-top: 8px;
+  color: var(--text-muted);
+}
+.dataset-validation-summary > header p.dataset-validation-summary__gate {
+  margin-top: 4px;
+  font-size: var(--workbench-secondary);
+}
+.dataset-validation-summary__gate[data-check-state="passed"] {
+  color: var(--ok);
+}
+.dataset-validation-summary__gate[data-check-state="warning"] {
+  color: var(--warn);
+}
+.dataset-validation-summary__gate[data-check-state="failed"] {
+  color: var(--danger);
+}
+.dataset-validation-summary > details > summary {
+  margin-top: 12px;
+}
+.dataset-validation-summary h2 {
+  font-size: var(--workbench-section);
+  margin: 0;
+}
+.dataset-status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+.dataset-status-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.dataset-status-grid p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.dataset-status-grid p[role="alert"] {
+  color: var(--danger);
+}
+.dataset-status-grid a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding-block: 8px;
+}
+/* the state row: a mark in the state's tone, the words in ink */
+.dataset-status-grid > div > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.dataset-status-grid > div > span > svg {
+  flex: none;
+}
+.dataset-status-grid [data-tone="ok"] > svg {
+  color: var(--ok);
+}
+.dataset-status-grid [data-tone="warn"] > svg {
+  color: var(--warn);
+}
+.dataset-status-grid [data-tone="danger"] > svg {
+  color: var(--danger);
+}
+.dataset-status-grid [data-tone="info"] > svg {
+  color: var(--info);
+}
+.dataset-validation-summary__state {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.dataset-validation-summary__state > svg {
+  flex: none;
+}
+/* the folded part: each state again with what it means in full (a file
+   warning, the last check's date and counts, what to do before training) */
+.dataset-status-notes {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-1) 0 var(--space-2);
+}
+.dataset-status-notes > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  min-width: 0;
+}
+.dataset-status-notes strong {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-secondary);
+}
+.dataset-status-notes p {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: var(--line-secondary);
+  overflow-wrap: anywhere;
+}
+.dataset-status-notes [data-check-state="failed"] > span,
+.dataset-status-notes [data-check-state="stale"] > span {
+  color: var(--danger);
+}
+.dataset-status-notes [data-check-state="passed"] > span {
+  color: var(--ok);
+}
+/* ── Overview: a facts row, then a left column (checks, latest jobs, source
+   details) and a right one at --side-w (next steps, datasets made from this
+   one). Every block is a sheet; nothing sits on the wash. */
+.dataset-overview-loading {
+  color: var(--on-glass-2);
+}
+.dataset-overview-missing {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+.dataset-overview-missing h2 {
+  font-size: var(--workbench-section);
+  font-weight: var(--weight-strong);
+}
+.dataset-overview-missing p[role="alert"] {
+  color: var(--danger);
+  overflow-wrap: anywhere;
+}
+.dataset-overview-missing a,
+.dataset-recent-jobs > header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--accent);
+  font-weight: var(--weight-medium);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.dataset-overview-missing a:hover,
+.dataset-recent-jobs > header a:hover {
+  text-decoration-thickness: 2px;
+}
+/* the five numbers and what stays linked to the dataset, one row */
+.dataset-facts,
+.curation-ledger {
+  display: flex;
+  padding: 0;
+}
+.dataset-overview-metadata {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.dataset-overview-metadata > div,
+.curation-ledger > div {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 20px;
+  border-right: 1px solid var(--border-subtle);
+}
+.curation-ledger > div:last-child {
+  border-right-width: 0;
+}
+.dataset-overview-metadata dt,
+.curation-ledger small {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  line-height: 16px;
+}
+.dataset-overview-metadata dd,
+.curation-ledger strong {
+  display: block;
+  margin: 2px 0 0;
+  overflow: hidden;
+  font-size: var(--workbench-metric);
+  font-weight: var(--weight-strong);
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dataset-facts > .dataset-usage {
+  flex: 0 1 372px;
+  align-content: center;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 20px 10px 32px;
+}
+.dataset-facts .dataset-usage__current > :last-child {
+  min-height: 24px;
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+  line-height: 24px;
+}
+.dataset-facts .dataset-usage__current > ul:last-child {
+  line-height: var(--line-text);
+}
+.dataset-facts .dataset-usage__label {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  line-height: 16px;
+}
+/* Why the overview cannot open the dataset and what to do: a
+   warning notice above the columns. */
+.dataset-overview-status {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--stack-gap);
+}
+.dataset-overview-status h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--warn);
+  font-size: var(--workbench-section);
+}
+.dataset-overview-status h2 svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.dataset-overview-status p {
+  margin: 0;
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.dataset-overview-status code {
+  color: var(--text-primary);
+  font-family: var(--font-mono), monospace;
+}
+.dataset-overview-status details {
+  color: var(--text-primary);
+  font-size: var(--workbench-secondary);
+  overflow-wrap: anywhere;
+}
+.dataset-overview-status nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.dataset-overview-alert {
+  margin-top: var(--stack-gap);
+}
+.dataset-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--side-w);
+  gap: var(--stack-gap);
+  margin-top: var(--stack-gap);
+}
+.dataset-overview-col {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--stack-gap);
+}
+.dataset-overview-col > * {
+  margin-block: 0;
+}
+/* the right column's list runs down to the left column's end (under the
+   next steps; alone, before the data is ready, it keeps its own height) */
+.dataset-overview-col > .dataset-next-actions + .dataset-derived {
+  flex: 1 1 auto;
+}
+/* 검증과 학습 준비 (the overview, and compact beside the delivery picker): the
+   heading, the state as a badge and the button on one line, the delivery
+   condition under them, the three facts as one row */
+:is(.dataset-overview, .delivery-setup) .dataset-validation-summary > header {
+  align-items: flex-start;
+  flex-wrap: nowrap;
+}
+:is(.dataset-overview, .delivery-setup)
+  .dataset-validation-summary
+  > header
+  > div {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+:is(.dataset-overview, .delivery-setup) .dataset-validation-summary > header p {
+  margin-top: 0;
+}
+:is(.dataset-overview, .delivery-setup)
+  .dataset-validation-summary
+  > header
+  p.dataset-validation-summary__gate {
+  flex-basis: 100%;
+  font-size: var(--workbench-body);
+}
+:is(.dataset-overview, .delivery-setup) .dataset-validation-summary h2 {
+  /* the first line is as tall as the button beside it */
+  margin-block: var(--space-1);
+  font-weight: var(--weight-strong);
+}
+:is(.dataset-overview, .delivery-setup)
+  .dataset-validation-summary
+  > header
+  button {
+  flex: none;
+}
+:is(.dataset-overview, .delivery-setup)
+  .dataset-validation-summary
+  > details
+  > summary {
+  margin-top: 0;
+}
+/* the folded part ends the sheet: its 32px row sits 8px from the edge */
+:is(.dataset-overview, .delivery-setup)
+  .dataset-validation-summary
+  > details:last-child {
+  margin-bottom: calc(-1 * var(--space-2));
+}
+:is(.dataset-overview, .delivery-setup) .dataset-status-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 32px;
+  margin: var(--space-3) 0 var(--space-1);
+  padding-block: var(--space-3);
+  border-block: 1px solid var(--border-subtle);
+}
+:is(.dataset-overview, .delivery-setup) .dataset-status-grid > div {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+:is(.dataset-overview, .delivery-setup)
+  .dataset-status-grid
+  > div:nth-child(2) {
+  flex: 1 1 auto;
+}
+:is(.dataset-overview, .delivery-setup) .dataset-status-grid > div > p {
+  flex-basis: 100%;
+}
+:is(.dataset-overview, .delivery-setup) .dataset-status-grid strong {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-secondary);
+}
+:is(.dataset-overview, .delivery-setup) .dataset-status-grid p {
+  font-size: var(--workbench-secondary);
+}
+/* 2px of padding taken back by the margin: the row keeps its 20px line and
+   the link is a 24px target. */
+:is(.dataset-overview, .delivery-setup) .dataset-status-grid a {
+  margin-left: auto;
+  margin-block: -2px;
+  padding-block: 2px;
+  color: var(--accent);
+  font-weight: var(--weight-medium);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+:is(.dataset-overview, .delivery-setup) .dataset-status-grid a:hover {
+  text-decoration-thickness: 2px;
+}
+/* touch screens and narrow windows: a 44px target that keeps the row's height */
+@media (pointer: coarse), (max-width: 900px) {
+  :is(.dataset-overview, .delivery-setup) .dataset-status-grid a {
+    margin-block: calc(-1 * var(--space-3));
+    padding-block: var(--space-3);
+  }
+}
+/* The overview's latest jobs of the dataset: a flush sheet, the
+   rows run edge to edge under the heading. */
+.dataset-recent-jobs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+}
+.dataset-recent-jobs > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 12px 20px 8px;
+}
+.dataset-recent-jobs h2,
+.dataset-derived h2,
+.dataset-next-actions h2 {
+  margin: 0;
+  font-size: var(--workbench-section);
+  font-weight: var(--weight-strong);
+}
+.dataset-recent-jobs > p {
+  margin: 0;
+  padding: 0 20px 16px;
+  color: var(--text-muted);
+}
+.dataset-recent-jobs > p[role="alert"] {
+  color: var(--danger);
+}
+/* 1181–1299 px: the left column is too narrow for four columns; the bar or
+   the reason goes under the name */
+@media (min-width: 1181px) and (max-width: 1299px) {
+  .dataset-recent-jobs__list .job-row__summary {
+    grid-template-columns: minmax(88px, max-content) minmax(0, 1fr) auto;
+    row-gap: 2px;
+    padding-block: 6px;
+  }
+  .dataset-recent-jobs__list .job-row__summary > .job-row__identity {
+    grid-column: 2;
+  }
+  .dataset-recent-jobs__list .job-row__time {
+    grid-column: 3;
+  }
+  .dataset-recent-jobs__list .job-row__note {
+    grid-column: 2 / 4;
+    grid-row: 2;
+  }
+}
+/* Datasets made from this one: a 32px title row, the hint a 24px
+   button of its own after the words (its mark 12px from them). */
+.dataset-derived {
+  display: flex;
+  flex-direction: column;
+}
+.dataset-derived h2 {
+  --hint-box: 24px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+}
+.dataset-derived > p {
+  margin: var(--space-1) 0 0;
+  color: var(--text-muted);
+}
+.dataset-derived > p[role="alert"] {
+  color: var(--danger);
+}
+.dataset-derived ul {
+  display: grid;
+  gap: 6px;
+  margin-top: var(--space-1);
+}
+.dataset-derived li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  min-width: 0;
+}
+.dataset-derived li > a,
+.dataset-derived li > span {
+  overflow-wrap: anywhere;
+}
+.dataset-derived li > a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.dataset-derived small {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+/* 이 데이터셋으로 계속하기: one row per destination, the step tile first */
+.dataset-next-actions {
+  padding: 0;
+}
+.dataset-next-actions h2 {
+  padding: 12px 20px 8px;
+}
+.dataset-next-actions ol {
+  display: grid;
+}
+.dataset-next-actions a {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 16px;
+  align-items: center;
+  column-gap: 12px;
+  min-height: 60px;
+  padding: 0 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+.dataset-next-actions li:last-child a {
+  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+}
+.dataset-next-actions a:hover {
+  background: var(--surface-1);
+}
+.dataset-next-actions a:focus-visible {
+  outline-offset: -2px;
+}
+.dataset-next-actions .workbench-gate {
+  width: 28px;
+  height: 28px;
+  font-size: var(--workbench-body);
+}
+.dataset-next-actions .workbench-gate svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+.dataset-next-actions a > span:nth-child(2) {
+  min-width: 0;
+}
+.dataset-next-actions strong {
+  display: block;
+  font-weight: var(--weight-strong);
+}
+.dataset-next-actions a > span:nth-child(2) > span {
+  display: block;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dataset-next-actions a > svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-faint);
+}
+.dataset-next-actions a:hover > svg {
+  color: var(--text-primary);
+}
+/* 원본 식별 정보: a disclosure sheet with a 32 px summary row */
+.dataset-source-details {
+  padding: var(--space-2) var(--space-5);
+}
+/* Folded parts (source details, 스캔 원문, the checks on the overview, a job's
+   raw error, a past merge on the merge page): the select chevron, turned while
+   closed */
+.dataset-source-details summary,
+.dataset-overview-status summary,
+:is(.dataset-overview, .delivery-setup)
+  .dataset-validation-summary
+  > details
+  > summary,
+.job-row__raw summary,
+:where(:is(.merge-layout, .delivery-grid) ~ .merge-job-list)
+  > .merge-job-folded
+  summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  list-style: none;
+}
+:is(
+    .dataset-source-details,
+    .dataset-overview-status,
+    :is(.dataset-overview, .delivery-setup)
+      .dataset-validation-summary
+      > details,
+    .job-row__raw,
+    :where(:is(.merge-layout, .delivery-grid) ~ .merge-job-list)
+      > .merge-job-folded
+  )
+  summary::-webkit-details-marker {
+  display: none;
+}
+:is(
+    .dataset-source-details,
+    .dataset-overview-status,
+    :is(.dataset-overview, .delivery-setup)
+      .dataset-validation-summary
+      > details,
+    .job-row__raw,
+    :where(:is(.merge-layout, .delivery-grid) ~ .merge-job-list)
+      > .merge-job-folded
+  )
+  summary::before {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  content: "";
+  background: var(--select-chevron) center / 16px no-repeat;
+  transform: rotate(-90deg);
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+:is(
+    .dataset-source-details,
+    .dataset-overview-status details,
+    :is(.dataset-overview, .delivery-setup)
+      .dataset-validation-summary
+      > details,
+    .job-row__raw,
+    :where(:is(.merge-layout, .delivery-grid) ~ .merge-job-list)
+      > .merge-job-folded
+  )[open]
+  > summary::before {
+  transform: none;
+}
+/* the overview's two disclosures (and the same checks beside the delivery
+   picker): the row is as wide as its words, its chevron hangs 5px into the
+   gutter */
+.dataset-source-details > summary,
+:is(.dataset-overview, .delivery-setup)
+  .dataset-validation-summary
+  > details
+  > summary {
+  display: inline-flex;
+  gap: 6px;
+  margin-left: -5px;
+  padding-right: var(--space-2);
+}
+/* More folded parts (a check's results and problems, its list of checks, a
+   problem group, the curation advanced settings and recipe archives): the same
+   chevron; a problem group's label can wrap, so its chevron stands at the first
+   line */
+:is(
+    .validation-run-card > details,
+    .validation-progress > details,
+    .curation-advanced,
+    .curation-recipe-archive,
+    .profile-archive
+  )
+  > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  list-style: none;
+}
+.validation-issue-groups summary {
+  position: relative;
+  padding-left: var(--space-6);
+  list-style: none;
+}
+:is(
+    .validation-run-card > details,
+    .validation-progress > details,
+    .validation-issue-groups details,
+    .curation-advanced,
+    .curation-recipe-archive,
+    .profile-archive
+  )
+  > summary::-webkit-details-marker {
+  display: none;
+}
+:is(
+    .validation-run-card > details,
+    .validation-progress > details,
+    .validation-issue-groups details,
+    .curation-advanced,
+    .curation-recipe-archive,
+    .profile-archive
+  )
+  > summary::before {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  content: "";
+  background: var(--select-chevron) center / 16px no-repeat;
+  transform: rotate(-90deg);
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+.validation-issue-groups summary::before {
+  position: absolute;
+  top: 7px;
+  left: 0;
+}
+:is(
+    .validation-run-card > details,
+    .validation-progress > details,
+    .validation-issue-groups details,
+    .curation-advanced,
+    .curation-recipe-archive,
+    .profile-archive
+  )[open]
+  > summary::before {
+  transform: none;
+}
+.dataset-source-details dl {
+  padding-block: var(--space-2);
+}
+.dataset-source-details dt {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.dataset-source-details dd {
+  margin: 4px 0 16px;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono), monospace;
+}
+.dataset-source-details dd:last-child {
+  margin-bottom: 0;
+}
+/* one column below 1181 px: the left column first, as the page reads */
+@media (max-width: 1180px) {
+  .dataset-overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dataset-overview-col > .dataset-next-actions + .dataset-derived {
+    flex: none;
+  }
+}
+@media (max-width: 1279px) {
+  .dataset-facts {
+    flex-wrap: wrap;
+  }
+  .dataset-overview-metadata > div:last-child {
+    border-right-width: 0;
+  }
+  .dataset-facts > .dataset-usage {
+    flex-basis: 100%;
+    border-top: 1px solid var(--border-subtle);
+  }
+}
+@media (max-width: 1200px) and (min-width: 721px) {
+  .workbench-shell .dataset-list__head,
+  .workbench-shell .dataset-row__summary {
+    grid-template-columns: minmax(160px, 1fr) 64px 32px 48px 120px 48px 32px;
+  }
+  .workbench-shell .dataset-list--selectable .dataset-list__head,
+  .workbench-shell .dataset-list--selectable .dataset-row__summary {
+    grid-template-columns:
+      16px minmax(160px, 1fr)
+      64px 32px 48px 120px 48px 32px;
+  }
+  .workbench-shell .dataset-row__metric--frames,
+  .workbench-shell .dataset-list__head > span:nth-of-type(5) {
+    display: none;
+  }
+}
+/* 901–1040 px: the rail leaves the table about 620–760 px, less than
+   the columns above need, so the location badge gives way. */
+@media (max-width: 1040px) and (min-width: 901px) {
+  .workbench-shell .dataset-list__head,
+  .workbench-shell .dataset-row__summary {
+    grid-template-columns: minmax(160px, 1fr) 32px 48px 120px 48px 32px;
+  }
+  .workbench-shell .dataset-list--selectable .dataset-list__head,
+  .workbench-shell .dataset-list--selectable .dataset-row__summary {
+    grid-template-columns: 16px minmax(160px, 1fr) 32px 48px 120px 48px 32px;
+  }
+  .workbench-shell .dataset-row__summary > .source-badge,
+  .workbench-shell .dataset-list__head > span:nth-of-type(2) {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .workbench-shell {
+    --workbench-body: 16px;
+    --workbench-secondary: 14px;
+  }
+  .workbench-shell .library-toolbar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .workbench-shell .hf-viewer-sheet > .library-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .workbench-shell .library-select {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+  .workbench-shell .library-select select {
+    width: 100%;
+    min-width: 0;
+  }
+  .workbench-shell .dataset-list__head {
+    display: none;
+  }
+  .workbench-shell .dataset-row__summary,
+  .workbench-shell .dataset-list--selectable .dataset-row__summary {
+    grid-template-columns: 24px minmax(0, 1fr) 64px;
+    gap: 8px 12px;
+    padding: 12px 16px;
+  }
+  .workbench-shell .dataset-row__identity {
+    grid-column: 2 / -1;
+    grid-row: 1;
+  }
+  /* a 44 px target over the 24 px column */
+  .workbench-shell .dataset-row__pick {
+    grid-column: 1;
+    grid-row: 1;
+    width: var(--control-h-touch);
+    height: var(--control-h-touch);
+    margin: -10px;
+  }
+  .workbench-shell .dataset-row__summary > .source-badge {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .workbench-shell .readiness-badge {
+    grid-column: 2;
+    grid-row: 3;
+    white-space: normal;
+  }
+  .workbench-shell .dataset-row__open {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .workbench-shell .dataset-row__summary > .icon-button {
+    grid-column: 3;
+    grid-row: 3;
+  }
+  .dataset-status-grid {
+    grid-template-columns: 1fr;
+  }
+  .dataset-status-grid > div + div {
+    border-top: 1px solid var(--border-strong);
+    padding-top: 16px;
+  }
+  :is(.dataset-overview, .delivery-setup) .dataset-status-grid > div + div {
+    border-top-width: 0;
+    padding-top: 0;
+  }
+  .dataset-overview-metadata {
+    display: grid;
+    flex-basis: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .curation-ledger {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dataset-overview-metadata > div,
+  .curation-ledger > div {
+    padding: 10px 16px;
+    border-right-width: 0;
+  }
+  .dataset-facts > .dataset-usage {
+    padding: 10px 16px;
+  }
+  .dataset-recent-jobs > header,
+  .dataset-next-actions h2 {
+    padding-inline: 16px;
+  }
+  .dataset-next-actions a {
+    padding: 0 16px;
+  }
+}
+/* ── Shell: frosted rail + work area ─────────── */
+.workbench-shell {
+  display: grid;
+  grid-template-columns:
+    calc(var(--rail-w) + 2 * var(--shell-gap) + 4px)
+    minmax(0, 1fr);
+}
+.workbench-main {
+  padding: 0 16px 16px 0;
+}
+/* the skip link's target: focus lands here, the next Tab in the page */
+.workbench-main:focus {
+  outline: none;
+}
+/* out of sight until Tab reaches it, then over the top-left corner */
+.workbench-skip-link {
+  position: fixed;
+  z-index: var(--z-toast);
+  top: 8px;
+  left: 8px;
+  transform: translateY(calc(-100% - 16px));
+}
+.workbench-skip-link:focus {
+  transform: none;
+}
+html:has(.workbench-shell) {
+  scroll-padding-top: calc(var(--band-top) + var(--band-h) + 12px);
+}
+.workbench-topbar {
+  display: none;
+}
+/* The pane itself has no fill and no filter: a filter here would make the
+   rail the containing block of the fixed job panel inside it. */
+.workbench-rail {
+  position: sticky;
+  top: var(--shell-gap);
+  z-index: var(--z-rail);
+  width: var(--rail-w);
+  height: calc(100vh - 2 * var(--shell-gap));
+  margin: var(--shell-gap) 0 0 var(--shell-gap);
+  border-radius: var(--radius-pane);
+  background: none;
+  color: var(--on-glass);
+  box-shadow: var(--shadow-float);
+}
+.workbench-rail::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  border-radius: inherit;
+  background: var(--glass);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  pointer-events: none;
+}
+.workbench-rail::after,
+.workbench-page__heading::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border-radius: inherit;
+  box-shadow: var(--glass-edge);
+  pointer-events: none;
+}
+.workbench-rail__scroll {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px 12px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+  scrollbar-width: thin;
+}
+.workbench-rail__brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  padding: 0 8px;
+}
+.workbench-rail__brand .icon-button {
+  display: none;
+}
+.workbench-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--on-glass);
+  font-size: var(--workbench-section);
+  font-weight: var(--weight-title);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.workbench-brand strong {
+  font-weight: inherit;
+}
+.workbench-brand__mark {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.workbench-rail__label {
+  display: block;
+  padding: 0 8px;
+  color: var(--on-glass-2);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-secondary);
+}
+.workbench-rail__scroll > .workbench-rail__label {
+  margin: 16px 8px 4px;
+  padding: 0;
+}
+.workbench-rail__dataset {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+.workbench-rail__dataset label {
+  display: grid;
+  gap: 4px;
+}
+.workbench-rail__dataset select,
+.workbench-rail__filter {
+  width: 100%;
+  min-width: 0;
+}
+/* the filter draws its magnifier inside, 8px in like the select's text */
+.workbench-rail__search {
+  position: relative;
+  display: block;
+}
+.workbench-rail__search > svg {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  width: 16px;
+  height: 16px;
+  color: var(--text-faint);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.workbench-rail__meta {
+  display: block;
+  padding: 0 8px;
+  color: var(--on-glass-2);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-secondary);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+/* a load failure in the rail, with its retry button: never on the frost */
+.workbench-rail__meta[role="alert"] {
+  padding: 8px;
+  border-radius: var(--radius);
+  background: var(--glass-solid);
+  color: var(--danger);
+}
+.workbench-rail__meta button {
+  min-height: 24px;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.workbench-rail__group {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.workbench-rail__dataset + .workbench-rail__group {
+  margin-top: 12px;
+}
+.workbench-rail__group > li > a,
+.workbench-rail__group > li > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--nav-h);
+  padding: 0 8px 0 6px;
+  border-radius: var(--radius);
+  color: var(--on-glass);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-medium);
+}
+.workbench-rail__group > li > a:hover {
+  background: var(--nav-hover);
+}
+.workbench-rail__group > li > a[aria-current="page"] {
+  background: var(--nav-current);
+  font-weight: var(--weight-strong);
+}
+.workbench-rail .workbench-gate {
+  border-color: var(--gate-line);
+  background: var(--gate-bg);
+  color: var(--on-glass);
+}
+.workbench-rail__group > li > a[aria-current="page"] .workbench-gate {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.workbench-rail__group > li > span[aria-disabled="true"] {
+  color: var(--on-glass-disabled);
+  cursor: not-allowed;
+}
+.workbench-rail__group > li > span[aria-disabled="true"] .workbench-gate {
+  border-color: var(--glass-line);
+  background: transparent;
+  color: inherit;
+}
+.workbench-rail__slot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--on-glass-2);
+}
+.workbench-rail__slot svg {
+  width: 16px;
+  height: 16px;
+}
+.workbench-rail__group > li > a[aria-current="page"] .workbench-rail__slot {
+  color: var(--accent);
+}
+.workbench-rail__footer {
+  display: grid;
+  /* the rail's width, not the widest row's: a long user name is cut instead
+     of pushing the theme selector, the server line and the job chip past the
+     rail */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+/* the server line and the version line: one group, 2px apart */
+.workbench-rail__server {
+  display: grid;
+  gap: 2px;
+  padding: 0 8px;
+}
+.workbench-rail__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 8px;
+}
+/* the word in the pane's ink, the state in the icon */
+.system-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--on-glass);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-secondary);
+}
+.system-badge svg {
+  width: 16px;
+  height: 16px;
+  color: var(--ok);
+}
+.system-badge--offline svg {
+  color: var(--danger);
+}
+.system-badge--warn svg {
+  color: var(--warn);
+}
+/* not known yet: no green before the first answer */
+.system-badge--checking svg {
+  color: var(--on-glass-2);
+}
+.workbench-rail__viewer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-secondary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.workbench-rail__viewer:hover {
+  text-decoration-thickness: 2px;
+}
+/* 16px on the line, 24px to press */
+.workbench-rail__viewer::after {
+  position: absolute;
+  inset: -4px 0;
+  content: "";
+}
+.workbench-rail__viewer svg {
+  width: 12px;
+  height: 12px;
+}
+.workbench-rail__account {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0 0 8px;
+  border-top: 1px solid var(--glass-line);
+}
+.profile-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 8px 0 0;
+  border-radius: var(--radius);
+  color: var(--on-glass);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-medium);
+}
+.profile-trigger:hover {
+  background: var(--nav-hover);
+}
+.profile-trigger svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+/* min-width 0: a long user name is cut at the rail's edge and the
+   theme selector beside it stays in the rail */
+.profile-trigger span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workbench-rail .theme-selector {
+  margin-left: auto;
+}
+.workbench-rail .theme-selector select {
+  width: 104px;
+  padding-left: 10px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius);
+  background-color: var(--field);
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+}
+.workbench-rail .theme-selector > svg {
+  display: none;
+}
+
+/* Team jobs: a chip in the rail, details in a floating panel. */
+.workbench-job-dock__summary {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius);
+  background: var(--btn);
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-medium);
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.workbench-job-dock__summary:hover {
+  background: var(--btn-hover);
+}
+.workbench-job-dock__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.workbench-job-dock__top > span:first-child {
+  display: grid;
+  flex: none;
+  color: var(--text-faint);
+}
+.workbench-job-dock__top svg {
+  width: 16px;
+  height: 16px;
+}
+/* The count line ("작업 실행 1 · 대기 1 · 실패 1") is 169px on one line in
+   Inter + Noto Sans KR and its box 162px: the text takes the 8px gap before the
+   chevron (the icon's own box keeps them apart). Longer counts wrap into two
+   even lines instead of leaving one digit alone. */
+.workbench-job-dock__top > span[aria-live] {
+  margin-right: -8px;
+  text-wrap: balance;
+}
+.workbench-job-dock__summary[data-state="active"]
+  .workbench-job-dock__top
+  > span:first-child {
+  color: var(--info);
+}
+.workbench-job-dock__summary[data-state="stale"]
+  .workbench-job-dock__top
+  > span:first-child {
+  color: var(--warn);
+}
+.workbench-job-dock__summary[data-state="attention"]
+  .workbench-job-dock__top
+  > span:first-child {
+  color: var(--danger);
+}
+.workbench-job-dock__top > svg:last-child {
+  flex: none;
+  margin-left: auto;
+  color: var(--text-faint);
+}
+/* the second line: when it does not fit, the job's name is cut, never the
+   percent and the time left */
+.workbench-job-dock__lead {
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 16px;
+  white-space: nowrap;
+}
+.workbench-job-dock__lead > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.workbench-job-dock__lead > span:last-child {
+  flex: none;
+  white-space: pre;
+}
+.workbench-job-dock__bar {
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--track);
+}
+.workbench-job-dock__bar > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--info-fill);
+}
+.workbench-job-dock__body {
+  position: fixed;
+  z-index: var(--z-popover);
+  bottom: var(--shell-gap);
+  left: calc(2 * var(--shell-gap) + var(--rail-w));
+  width: min(640px, calc(100vw - var(--rail-w) - 4 * var(--shell-gap)));
+  max-height: min(70vh, 720px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 20px 20px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sheet);
+  background: var(--surface-0);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-float);
+}
+.workbench-job-dock__body > header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0 8px;
+  background: var(--surface-0);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.workbench-job-dock__body > header strong {
+  font-size: var(--workbench-section);
+  font-weight: var(--weight-strong);
+}
+.workbench-job-dock__body > p {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: var(--line-secondary);
+}
+.workbench-job-dock__body > details > summary {
+  margin-top: 12px;
+}
+.workbench-job-dock__body > p[role="alert"] {
+  color: var(--danger);
+}
+/* Corner notices when one of my jobs ends; closed by the user. A solid sheet
+   in a portal on <body>, outside .workbench-shell. */
+.job-notices {
+  position: fixed;
+  z-index: var(--z-toast);
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  /* the column never grows past the box: a long name without spaces breaks
+     inside it and × stays in the window */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: min(360px, calc(100vw - 32px));
+  font-size: var(--workbench-body);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.job-notice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+/* the line under them when more notices wait than fit (failures and
+   notices with a next step are kept on screen first) */
+.job-notice[data-tone],
+.job-notices__more {
+  padding: var(--space-3) var(--space-4);
+  border-color: var(--border-card);
+  background: var(--surface-0);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-float);
+}
+.job-notice > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.job-notice > header strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-weight: var(--weight-strong);
+}
+.job-notice > header .icon-button {
+  flex: none;
+}
+.job-notice > header strong svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--ok);
+}
+.job-notice[data-tone="failed"] > header strong svg {
+  color: var(--danger);
+}
+.job-notice > p {
+  color: var(--text-muted);
+}
+.job-notice > nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.job-notice > nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+/* Update notice and new-version prompt above every page; the band sticks below
+   them (--notice-h, written by SystemNotices). */
+.system-notices-slot {
+  display: contents;
+}
+.system-notices {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-notice);
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--shell-gap);
+  background-color: var(--bg);
+  background-image: var(--wash);
+  background-attachment: fixed;
+}
+.system-notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0;
+}
+.system-notice > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--info);
+}
+.system-notice > span {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+/* Pages: the band, then solid sheets. The only rules for .workbench-page*:
+   content capped at --main-max beside the rail, 16 px gutters at 900 px and
+   below (docs/design-system.md). No entry animation: its transform would
+   misplace fixed descendants and its finished opacity would leave the frost
+   nothing to blur. */
+.workbench-page {
+  width: 100%;
+  max-width: var(--main-max);
+  margin: 0 auto;
+  padding: 0;
+}
+/* 900px and below the main column has no padding of its own: the page keeps
+   room under its last sheet (48px at 720px and below, further down) */
+@media (max-width: 900px) {
+  .workbench-page {
+    padding-bottom: 64px;
+  }
+}
+/* The corner mask: the ground over the 12 px above the band and under its
+   rounded corners, so nothing scrolls past them. */
+.workbench-page::before {
+  position: sticky;
+  top: var(--notice-h);
+  z-index: calc(var(--z-band) - 1);
+  display: block;
+  height: 28px;
+  margin-bottom: -16px;
+  content: "";
+  background-color: var(--bg);
+  background-image: var(--wash);
+  background-attachment: fixed;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(currentColor 0 0) top / 100% 12px no-repeat,
+    linear-gradient(currentColor 0 0) left bottom / 16px 16px no-repeat,
+    linear-gradient(currentColor 0 0) right bottom / 16px 16px no-repeat;
+  mask:
+    linear-gradient(currentColor 0 0) top / 100% 12px no-repeat,
+    linear-gradient(currentColor 0 0) left bottom / 16px 16px no-repeat,
+    linear-gradient(currentColor 0 0) right bottom / 16px 16px no-repeat;
+}
+/* The band: a frosted pane the sheets scroll under. Its blur is the
+   frost child, 48 px larger right and bottom and clipped by the band, so a
+   software renderer's unblurred edge stays out of sight. Nothing
+   absolutely positioned lives in it (no Hint, no menu). */
+.workbench-page__heading {
+  position: sticky;
+  top: calc(var(--band-top) + var(--notice-h));
+  z-index: var(--z-band);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: var(--band-h);
+  margin-bottom: var(--stack-gap);
+  padding: 0 16px 0 20px;
+  overflow: hidden;
+  overflow: clip;
+  border-radius: var(--radius-pane);
+  color: var(--on-glass);
+  box-shadow: var(--shadow-float);
+}
+.workbench-page__frost {
+  position: absolute;
+  inset: 0 -48px -48px 0;
+  z-index: -1;
+  background: var(--glass);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  pointer-events: none;
+}
+/* A frame under the band: the frost turns solid, then drops its filter. */
+.workbench-page__frost::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: var(--glass-solid);
+  opacity: 0;
+  transition: opacity var(--motion-fast) var(--motion-ease);
+}
+.workbench-page__heading[data-over-media="true"] > .workbench-page__frost {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition:
+    backdrop-filter 0s linear var(--motion-fast),
+    -webkit-backdrop-filter 0s linear var(--motion-fast);
+}
+.workbench-page__heading[data-over-media="true"]
+  > .workbench-page__frost::before {
+  opacity: 1;
+}
+.workbench-band__id {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.workbench-band__numeral {
+  flex: none;
+  color: var(--numeral);
+  font-size: var(--workbench-numeral);
+  font-weight: var(--weight-numeral);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.workbench-band__title {
+  min-width: 0;
+}
+.workbench-page__heading h1 {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--workbench-title);
+  font-weight: var(--weight-title);
+  line-height: 28px;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workbench-band__line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  color: var(--on-glass-2);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-medium);
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.workbench-band__line strong {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--on-glass);
+  font-weight: var(--weight-strong);
+  text-overflow: ellipsis;
+}
+.workbench-band__line span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* /augment: the rest of the line starts with its own separator (· N EP) */
+.workbench-page__heading[data-route="augment"] .workbench-band__line {
+  gap: 4px;
+}
+.workbench-band__ahead {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 20px;
+  margin-left: auto;
+}
+.workbench-band__host {
+  display: contents;
+}
+.workbench-band__wait {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  font-variant-numeric: tabular-nums;
+}
+.workbench-band__wait:has(
+  ~ .workbench-band__tools,
+  ~ .workbench-band__move,
+  ~ .workbench-band__host > *
+) {
+  padding-right: 20px;
+  border-right: 1px solid var(--glass-line);
+}
+.workbench-band__wait > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--on-glass-2);
+}
+.workbench-band__wait span {
+  display: block;
+  color: var(--on-glass-2);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  line-height: 16px;
+}
+.workbench-band__wait strong {
+  display: block;
+  color: var(--on-glass);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-strong);
+  line-height: 20px;
+}
+.workbench-band__tools {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+/* The one forward move: 40 px with a 44 px target and the arrow cell. Its
+   height is set as height: the shell's 32 px control rule out-ranks any
+   min-height written here (its 44 px on touch screens still wins). */
+.workbench-page__heading .workbench-band__move {
+  position: relative;
+  gap: 8px;
+  height: var(--next-h);
+  padding: 0 16px 0 18px;
+  font-size: var(--workbench-section);
+  line-height: var(--line-tight);
+}
+/* the target: 44 px tall. The inset is measured from the padding box (38 px
+   inside the 1 px edges), so -3px, not the -2px a 40 px box would need. */
+.workbench-page__heading .workbench-band__move::after {
+  position: absolute;
+  inset: -3px -1px;
+  content: "";
+}
+.workbench-band__go {
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  margin: 8px -16px 8px 8px;
+  padding: 0 13px;
+  border-left: 1px solid var(--border-input);
+}
+.workbench-button--primary .workbench-band__go {
+  border-left-color: var(--primary-line);
+}
+.workbench-band__go svg {
+  width: 18px;
+  height: 18px;
+}
+/* /augment: the band sticks only where frame and band both fit. */
+@media (max-width: 1339px), (max-height: 800px) {
+  .workbench-page__heading[data-route="augment"] {
+    position: relative;
+    top: auto;
+  }
+  .workbench-page:has(
+      > .workbench-page__heading[data-route="augment"]
+    )::before {
+    position: relative;
+    top: auto;
+  }
+}
+@media (max-width: 720px) {
+  .workbench-page {
+    width: calc(100% - 32px);
+    padding: 16px 0 48px;
+  }
+  .workbench-band__ahead > *,
+  .workbench-page__heading .workbench-band__move {
+    flex: 1 1 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workbench-page__frost,
+  .workbench-page__frost::before {
+    transition: none;
+  }
+}
+/* Forced colours: the panes' edge as a real line (a shadow is dropped). */
+@media (forced-colors: active) {
+  .workbench-rail,
+  .workbench-page__heading {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
+
+/* Only the drawer has a backdrop; above 900 px it must never cover the page. */
+.workbench-rail__backdrop {
+  display: none;
+}
+/* ≤ 900 px: a top bar; the rail becomes a solid drawer, the band a solid
+   pane in the flow. */
+@media (max-width: 900px) {
+  .workbench-shell {
+    grid-template-columns: minmax(0, 1fr);
+    /* two rows: the top bar keeps its own height, the page takes the rest */
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .workbench-main {
+    padding: 0;
+  }
+  html:has(.workbench-shell) {
+    scroll-padding-top: 68px;
+  }
+  .workbench-topbar {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-rail);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 0 12px;
+    background: var(--glass-solid);
+    color: var(--on-glass);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .workbench-topbar .icon-button,
+  .workbench-rail__brand .icon-button {
+    width: var(--control-h-touch);
+  }
+  .system-notices {
+    top: 56px; /* below the sticky top bar */
+  }
+  .workbench-topbar__dataset {
+    display: block;
+    min-width: 0;
+    line-height: var(--control-h-touch);
+    overflow: hidden;
+    color: var(--on-glass-2);
+    font-size: var(--workbench-secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .workbench-rail {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: var(--z-drawer);
+    width: min(300px, 86vw);
+    height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+    background: var(--glass-solid);
+    box-shadow: none;
+    transform: translateX(-100%);
+    transition: transform var(--motion-base) var(--motion-ease);
+  }
+  .workbench-rail::before {
+    display: none;
+  }
+  .workbench-rail[data-open="true"] {
+    transform: none;
+    box-shadow: var(--shadow-float);
+  }
+  .workbench-rail__brand .icon-button {
+    display: grid;
+  }
+  .workbench-rail__backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-scrim);
+    border: 0;
+    background: var(--scrim);
+  }
+  .workbench-job-dock__body {
+    z-index: var(--z-drawer-popover);
+    right: var(--shell-gap);
+    bottom: var(--shell-gap);
+    left: var(--shell-gap);
+    width: auto;
+    max-height: 60vh;
+  }
+  .workbench-page {
+    width: calc(100% - 32px);
+    padding-top: 16px;
+  }
+  .workbench-page::before {
+    display: none;
+  }
+  .workbench-page__heading {
+    --workbench-numeral: 32px; /* the step number, smaller */
+    position: relative;
+    top: auto;
+    flex-wrap: wrap;
+    row-gap: 12px;
+    height: auto;
+    min-height: var(--band-h);
+    padding: 12px 16px;
+  }
+  .workbench-page__frost {
+    background: var(--glass-solid);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .workbench-page__heading h1,
+  .workbench-band__line {
+    white-space: normal;
+  }
+  .workbench-band__line {
+    flex-wrap: wrap;
+  }
+  .workbench-band__ahead {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workbench-rail {
+    transition: none;
+  }
+}
+
+/* ── Jobs page: one sheet. Its toolbar (state chips, search, the
+   scheduler line), then the day groups; the empty and error states sit in
+   the same sheet so the toolbar never unmounts. ────────────────────── */
+/* The jobs page narrowed to one dataset: an info notice. */
+.jobs-dataset-filter {
+  margin: 0 0 var(--stack-gap);
+}
+.jobs-dataset-filter strong {
+  color: var(--text-primary);
+}
+.jobs-dataset-filter a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.jobs-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  padding: 0;
+}
+.jobs-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.jobs-filters__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+/* 360px holds the whole placeholder (313px of text); with less room the field
+   takes a line of its own. */
+.jobs-search {
+  flex: 1 1 360px;
+  max-width: 420px;
+}
+/* state chips: outlined toggles; the pressed one in the selected look */
+.jobs-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--control-h);
+  padding: 0 12px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius);
+  background: var(--btn);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+.jobs-filter span {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.jobs-filter:hover {
+  background: var(--btn-hover);
+}
+.jobs-filter[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  font-weight: var(--weight-strong);
+}
+.jobs-filter[aria-pressed="true"] span {
+  color: var(--text-primary);
+}
+.jobs-filter[data-tone="attention"][aria-pressed="true"] {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+  box-shadow: inset 0 0 0 1px var(--warn);
+  color: var(--warn);
+}
+.jobs-filter[data-tone="attention"][aria-pressed="true"] span {
+  color: var(--warn);
+}
+/* "모두 확인함" under the 확인 필요 filter: two steps; nothing is deleted. */
+.jobs-bulk {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.jobs-bulk__confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.jobs-bulk__confirm > span {
+  color: var(--text-primary);
+}
+.jobs-bulk > p[role="alert"] {
+  color: var(--danger);
+}
+.resource-scheduler-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0 0 0 auto;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.resource-scheduler-line svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+.resource-scheduler-line strong {
+  color: var(--text-primary);
+  font-weight: var(--weight-strong);
+}
+.resource-scheduler-line[data-ready="true"] strong {
+  color: var(--ok);
+}
+/* loading and empty states: the lower part of the sheet, no frame */
+.jobs-sheet > .library-skeleton,
+.jobs-sheet > .workbench-empty {
+  border-width: 0;
+  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+}
+.job-list > p {
+  padding: 8px 20px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.job-list > p[role="alert"] {
+  color: var(--danger);
+}
+.job-group + .job-group {
+  border-top: 1px solid var(--border-subtle);
+}
+/* a day (or 확인 필요 / 진행 중): a 40 px header on --surface-1 */
+.job-group__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 20px;
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-strong);
+  text-align: left;
+}
+.job-group__header:hover {
+  background: var(--surface-2);
+}
+.job-group__header svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+.job-group__header small {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+.job-group[data-tone="attention"] .job-group__header span {
+  color: var(--warn);
+}
+.job-group[data-tone="active"] .job-group__header span {
+  color: var(--info);
+}
+.job-group__more {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-strong);
+  text-align: center;
+}
+.job-group__more:hover {
+  background: var(--surface-1);
+}
+.workbench-shell .job-row {
+  border-top: 1px solid var(--border-subtle);
+}
+/* 작업 기록 shows every state: its longest badge (「제한 시간 초과 · 확인함」)
+   sets the first column, so the names of all rows line up */
+.job-list {
+  --job-state-w: 152px;
+}
+/* the last row's hover fill keeps the sheet's rounded corners */
+.job-list > :last-child > .job-row:last-child > .job-row__summary:last-child,
+.dataset-recent-jobs__list
+  > .job-row:last-child
+  > .job-row__summary:last-child {
+  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+}
+/* A running or opened job's progress in its row: part of the row, lined up
+   with the name, no frame of its own. */
+.workbench-shell .job-row .generic-job-progress {
+  margin: 0 var(--space-5) 12px var(--job-lead);
+  padding: 0;
+  border-width: 0;
+}
+.workbench-shell .job-row .generic-job-progress > .validation-progress {
+  gap: var(--space-1);
+  margin-block: 0;
+}
+/* touch screens and narrow windows: 44 px targets */
+@media (pointer: coarse), (max-width: 900px) {
+  .jobs-filter,
+  .job-group__header,
+  .job-group__more,
+  .jobs-dataset-filter a,
+  .dataset-recent-jobs > header a,
+  .dataset-overview-missing a {
+    min-height: var(--control-h-touch);
+  }
+}
+@media (max-width: 720px) {
+  .jobs-filters,
+  .jobs-bulk {
+    padding-inline: 16px;
+  }
+  .jobs-search {
+    max-width: none;
+  }
+  .resource-scheduler-line {
+    margin-left: 0;
+  }
+  .workbench-shell .job-row .generic-job-progress {
+    margin: 0 12px 12px;
+  }
+}
+
+/* ── Library: one-line rows, pages, tabs in the band ───────── */
+.workbench-shell .library-toolbar {
+  margin-top: 0;
+}
+/* 새로 확인's bar and its line, a full row of the toolbar (the bar
+   colours are shared with every job progress bar). */
+.validation-progress.library-scan-progress {
+  gap: 6px;
+  margin-block: 0;
+}
+.library-scan-progress small {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.workbench-shell .dataset-list__head {
+  min-height: var(--head-h);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.workbench-shell .dataset-row::before {
+  display: none;
+}
+.workbench-shell .dataset-row {
+  border-bottom-color: var(--border-subtle);
+}
+/* 열기: a tight button (row height and padding: globals.css, so the
+   phone layout above can change them) */
+.workbench-shell .dataset-row__open {
+  padding: 0 10px;
+}
+.dataset-list__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.dataset-list__footer > div {
+  display: flex;
+  gap: 6px;
+}
+/* in the library sheet the last row's line closes the list */
+.library-sheet .dataset-list__footer {
+  padding: 8px 8px 8px 20px;
+  border-top-width: 0;
+}
+
+/* ── Merge: two sheets. Left the picker (toolbar, 40 px rows with the
+   library's location tags); right, 380 px and pinned under the band, the
+   order, checks, fields and the save row. Past merges a list sheet below. */
+.merge-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: var(--stack-gap);
+  align-items: start;
+}
+.merge-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  padding: 0;
+}
+.merge-picker__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.merge-picker__toolbar .workbench-input {
+  flex: 1 1 240px;
+  max-width: 420px;
+}
+/* Shared pages cannot rely on the segmentation stylesheet being loaded. */
+.workbench-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-primary);
+  font-size: var(--workbench-secondary);
+}
+.merge-picker__count {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.merge-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 88px 120px 90px;
+  gap: 12px;
+  align-items: center;
+  min-height: var(--row-h);
+  padding: 0 20px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: var(--workbench-secondary);
+  cursor: pointer;
+}
+.merge-row:hover {
+  background: var(--surface-1);
+}
+.merge-row--head {
+  min-height: var(--head-h);
+  border-top: 0;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  cursor: default;
+}
+.merge-row--head:hover {
+  background: transparent;
+}
+.merge-row input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.merge-row strong {
+  overflow: hidden;
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.merge-row > .source-badge {
+  justify-self: start;
+}
+.merge-row__num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+/* A narrow list (the 1100 px window gives it ~400 px) keeps the name: the
+   kind and version · FPS go on a second line under it instead of squeezing
+   the name column to nothing. */
+.merge-rows {
+  container: merge-rows / inline-size;
+}
+@container merge-rows (max-width: 500px) {
+  .merge-row {
+    grid-template-columns: 20px auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "check name name episodes"
+      "check kind version version";
+    row-gap: 2px;
+    padding-block: 6px;
+  }
+  .merge-row > :nth-child(1) {
+    grid-area: check;
+  }
+  .merge-row > :nth-child(2) {
+    grid-area: name;
+  }
+  .merge-row > :nth-child(3) {
+    grid-area: kind;
+  }
+  .merge-row > :nth-child(4) {
+    grid-area: version;
+    overflow: hidden;
+    color: var(--text-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .merge-row > :nth-child(5) {
+    grid-area: episodes;
+  }
+}
+.merge-rows > .merge-row:last-child:not(.merge-row--head) {
+  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+}
+.merge-rows__empty {
+  margin: 0;
+  padding: 16px 20px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.merge-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--stack-gap);
+}
+.merge-card > .merge-rows__empty {
+  padding: 0;
+}
+.merge-card__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+/* the merge page's two titles and the delivery page's records */
+:is(.merge-card, :is(.merge-layout, .delivery-grid) ~ .merge-job-list)
+  > .merge-card__title {
+  gap: 4px 8px;
+}
+.merge-card__title > strong,
+:is(.merge-layout, .delivery-grid) ~ .merge-job-list > .merge-card__title > h2 {
+  font-size: var(--workbench-section);
+  font-weight: var(--weight-strong);
+}
+.merge-card__title span {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+:is(.merge-layout, .delivery-grid) ~ .merge-job-list > .merge-card__title a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+/* the chosen sources: rows divided by hairlines */
+.merge-order {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  list-style: none;
+}
+.merge-order li {
+  display: grid;
+  /* the buttons size their own columns (32 px, 44 px on touch) */
+  grid-template-columns: 20px minmax(0, 1fr) auto auto auto auto;
+  gap: 6px;
+  align-items: center;
+  min-height: var(--row-h);
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--workbench-body);
+}
+.merge-order__index {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.merge-order__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.merge-order__meta {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.merge-order .icon-button svg {
+  width: 16px;
+  height: 16px;
+}
+/* checks: each an icon and a word, the detail after them */
+.merge-checks {
+  display: grid;
+  gap: 6px;
+  font-size: var(--workbench-secondary);
+}
+.merge-checks + .merge-checks {
+  padding-top: var(--stack-gap);
+  border-top: 1px solid var(--border-subtle);
+}
+.merge-checks > strong {
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-strong);
+}
+.merge-check {
+  display: grid;
+  grid-template-columns: 16px auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+}
+.merge-check svg {
+  width: 16px;
+  height: 16px;
+  align-self: center;
+}
+.merge-check[data-status="ok"] svg {
+  color: var(--ok);
+}
+.merge-check[data-status="warn"] svg {
+  color: var(--warn);
+}
+.merge-check[data-status="block"] svg {
+  color: var(--danger);
+}
+.merge-check[data-status="pending"] svg {
+  color: var(--text-muted);
+}
+.merge-check small {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  overflow-wrap: anywhere;
+}
+.merge-check[data-status="block"] small {
+  color: var(--danger);
+}
+/* A source's Task overrides and Flags: the name on one line (cut
+   when long), what changes under it across the card. */
+.merge-check--source {
+  grid-template-columns: 16px minmax(0, 1fr);
+}
+.merge-check--source > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.merge-check--source > small {
+  grid-column: 2;
+}
+.merge-checks__note {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+/* Linked datasets left out of the merge: a warning with its icon. */
+.merge-checks__note--warn {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--warn);
+}
+.merge-checks__note--warn svg {
+  flex: none;
+  align-self: center;
+  width: 16px;
+  height: 16px;
+}
+.merge-field {
+  display: grid;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+.merge-field .workbench-input {
+  width: 100%;
+  min-width: 0;
+}
+.merge-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: var(--stack-gap);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.merge-summary strong {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+/* the save row: 합치기 시작 with what still blocks it beside it */
+.merge-save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.merge-save > .workbench-button {
+  flex: none;
+}
+.merge-save > small {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+.merge-save > .workbench-live-message {
+  flex-basis: 100%;
+  margin: 0;
+  scroll-margin-block: var(--space-6);
+}
+.workbench-shell .merge-job-list {
+  margin-top: 24px;
+}
+/* Past merges, and the delivery page's records (the same markup): one list
+   sheet, a row per job */
+.workbench-shell :is(.merge-layout, .delivery-grid) ~ .merge-job-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-top: var(--stack-gap);
+  padding: 0;
+}
+:is(.merge-layout, .delivery-grid) ~ .merge-job-list > .merge-card__title {
+  padding: 12px 20px 10px;
+}
+:is(.merge-layout, .delivery-grid) ~ .merge-job-list > p {
+  padding: 0 20px 12px;
+}
+.merge-job-active {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+.merge-job-active > .merge-job-progress,
+.merge-job-folded > .merge-job-progress,
+.merge-job-active > .generic-job-progress,
+.merge-job-folded > .generic-job-progress {
+  padding: 0;
+  border-width: 0;
+}
+@media (min-width: 901px) {
+  .merge-card {
+    position: sticky;
+    top: calc(
+      var(--band-top) + var(--band-h) + var(--notice-h) + var(--stack-gap)
+    );
+  }
+}
+@media (max-width: 900px) {
+  .merge-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .merge-row {
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    grid-template-areas: none;
+    row-gap: 0;
+    padding-block: 0;
+  }
+  .merge-row > :nth-child(n) {
+    grid-area: auto;
+  }
+  .merge-row > :nth-child(4),
+  .merge-row > :nth-child(5) {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .merge-picker__toolbar,
+  :is(.merge-layout, .delivery-grid) ~ .merge-job-list > .merge-card__title,
+  .merge-job-active {
+    padding-inline: 16px;
+  }
+  .merge-row {
+    padding: 0 16px;
+  }
+  :is(.merge-layout, .delivery-grid) ~ .merge-job-list > p {
+    padding-inline: 16px;
+  }
+  .merge-picker__toolbar .workbench-input {
+    max-width: none;
+  }
+}
+
+.merge-job-folded {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sheet);
+  background: var(--surface-0);
+}
+.merge-job-folded + .merge-job-folded {
+  margin-top: 8px;
+}
+.merge-job-folded summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 0 var(--space-3);
+  list-style: none;
+}
+.merge-job-folded summary::-webkit-details-marker {
+  display: none;
+}
+.merge-job-folded summary strong {
+  flex: 1 1 200px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* past merges and deliveries: rows of the list sheet under hairlines;
+   a 40 px row: the recipe's 32 px summary and 4 px above and below */
+:is(.merge-layout, .delivery-grid) ~ .merge-job-list > .merge-job-folded {
+  margin-top: 0;
+  border-width: 1px 0 0;
+  border-color: var(--border-subtle);
+  border-radius: 0;
+  background: none;
+}
+:is(.merge-layout, .delivery-grid)
+  ~ .merge-job-list
+  > .merge-job-folded
+  > summary {
+  padding: var(--space-1) var(--space-5);
+}
+:is(.merge-layout, .delivery-grid)
+  ~ .merge-job-list
+  > .merge-job-folded
+  > summary
+  strong {
+  color: var(--text-primary);
+}
+.merge-job-folded summary span[data-status="succeeded"] {
+  color: var(--ok);
+}
+.merge-job-folded summary span[data-status="failed"],
+.merge-job-folded summary span[data-status="interrupted"] {
+  color: var(--danger);
+}
+.merge-job-folded summary time {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.merge-job-folded > :not(summary) {
+  margin: 0 14px 14px;
+}
+:is(.merge-layout, .delivery-grid)
+  ~ .merge-job-list
+  > .merge-job-folded
+  > :not(summary) {
+  margin: 0 20px 14px;
+}
+/* Narrows the rail's dataset selector by name or path. */
+.workbench-rail__filter::placeholder {
+  color: var(--text-faint);
+}

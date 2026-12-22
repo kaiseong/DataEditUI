@@ -1,0 +1,152 @@
+/* Theme tokens: the dark values of the chart tokens here, the light value of
+   every colour token below. Both themes draw from the same rules. */
+:root {
+  color-scheme: dark;
+  --chart-grid: #2c3046;
+  --chart-axis: #b9bdd6;
+  --chart-tooltip-bg: #1b1e2d;
+  --chart-tooltip-border: #363c5c;
+  --chart-reference: #64748b;
+  /* chart series in a fixed order (CHART_SERIES_COLORS); the light theme
+     keeps the order with darker shades. Orange is the Flag's, with two
+     exceptions among the chart lines, which a legend names: series 10 in the
+     light theme (amber turns orange there) and series 1. Series 1 stays
+     orange because against series 2 (blue, the second group of most charts) it
+     is the pair colour-blind readers tell apart best (OKLab ΔE about 30 for
+     protan and deutan; a magenta there drops to about 5, and the other free
+     hues repeat a slot: rose is red, emerald is green). */
+  --chart-series-1: #f97316;
+  --chart-series-2: #3b82f6;
+  --chart-series-3: #22c55e;
+  --chart-series-4: #ef4444;
+  --chart-series-5: #a855f7;
+  --chart-series-6: #eab308;
+  --chart-series-7: #06b6d4;
+  --chart-series-8: #ec4899;
+  --chart-series-9: #14b8a6;
+  --chart-series-10: #f59e0b;
+  --chart-series-11: #6366f1;
+  --chart-series-12: #84cc16;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #e4e6ef;
+  --surface-0: #ffffff;
+  --surface-1: #f4f5fa;
+  --surface-2: #e9ebf8;
+  --field: #ffffff;
+  --btn: #ffffff;
+  --btn-hover: #f1f2f8;
+  --tag: #dde0f4;
+  --track: #dcdfea;
+  --border-subtle: #e3e5ee;
+  --border-strong: #d9dce6;
+  --border-card: #e3e5ee;
+  --border-input: #767b97;
+  --border-disabled: #d9dce6;
+  --text-primary: #1a1d2e;
+  --text-muted: #474c66;
+  --text-faint: #5f6480;
+  --text-disabled: #9ea3b8;
+  --accent: #464e8f;
+  --accent-soft: rgb(70 78 143 / 12%);
+  --accent-ring: rgb(70 78 143 / 55%);
+  --select-bg: rgb(70 78 143 / 24%);
+  --primary: #424762;
+  --primary-hover: #343850;
+  --on-primary: #ffffff;
+  --primary-line: rgb(255 255 255 / 30%);
+  --ok: #196640;
+  --ok-soft: #e3f3ea;
+  --warn: #7a5a12;
+  --warn-soft: #f7eed8;
+  --danger: #b0271d;
+  --danger-soft: #fbe8e5;
+  --danger-answer: #f7e9e8;
+  --danger-answer-hover: #f2dcdb;
+  --info: #2a56b8;
+  --info-soft: #e4ecfb;
+  --info-fill: #2f62d0;
+  --info-edge: transparent;
+  --flag: #a84c00;
+  --mark: #424762;
+  --mark-ink: #ffffff;
+  --scrollbar-thumb: rgb(26 29 46 / 30%);
+  --scrollbar-thumb-hover: rgb(26 29 46 / 45%);
+  --scrim: rgb(26 29 46 / 45%);
+  --wash: radial-gradient(
+    130% 110% at 4% -6%,
+    rgba(70, 78, 143, 0.52) 0%,
+    rgba(131, 137, 171, 0.32) 34%,
+    rgba(131, 137, 171, 0) 74%
+  );
+  --glass: rgb(255 255 255 / 56%);
+  --glass-solid: #fafafd;
+  --glass-filter: blur(14px) saturate(1.6) contrast(0.55) brightness(1.28);
+  --glass-edge:
+    inset 0 1px 0 rgb(255 255 255 / 90%), inset 0 0 0 1px rgb(255 255 255 / 50%);
+  --glass-line: rgb(26 29 46 / 16%);
+  --shadow-float:
+    0 2px 8px -2px rgb(27 30 60 / 20%), 0 12px 28px -14px rgb(27 30 60 / 42%);
+  --on-glass: #1a1d2e;
+  --on-glass-2: #363b52;
+  --on-glass-disabled: #8d92ab;
+  --numeral: #343850;
+  --nav-hover: rgb(66 71 98 / 8%);
+  --nav-current: rgb(66 71 98 / 15%);
+  --step-current: rgb(255 255 255 / 62%);
+  --gate-bg: rgb(255 255 255 / 46%);
+  --gate-line: rgb(26 29 46 / 34%);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23474C66' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  --chart-grid: #e3e5ee;
+  --chart-axis: #474c66;
+  --chart-tooltip-bg: #ffffff;
+  --chart-tooltip-border: #d9dce6;
+  --chart-reference: #5f6480;
+  --chart-series-1: #c2410c;
+  --chart-series-2: #2563eb;
+  --chart-series-3: #15803d;
+  --chart-series-4: #dc2626;
+  --chart-series-5: #9333ea;
+  --chart-series-6: #a16207;
+  --chart-series-7: #0e7490;
+  --chart-series-8: #db2777;
+  --chart-series-9: #0f766e;
+  --chart-series-10: #b45309;
+  --chart-series-11: #4f46e5;
+  --chart-series-12: #4d7c0f;
+}
+/* Annotation kind colours (data), light values; dark ones and speech (chart
+   series 8) in annotations-skin.css. Yellow is a mustard: 3:1 on white
+   without turning orange (the Flag's). */
+html[data-theme="light"] .annotations-skin {
+  --hf-yellow: #937400;
+  --hf-cyan: #0369a1;
+  --hf-blue: #1d4ed8;
+  --hf-purple: #6d28d9;
+  --hf-red: #b91c1c;
+  --hf-green: #166534;
+}
+.theme-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  color: var(--text-primary);
+}
+.theme-selector select {
+  min-height: var(--control-h);
+  max-width: 108px;
+  padding: 0 8px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius);
+  background-color: var(--field);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--workbench-secondary);
+}
+@media (pointer: coarse), (max-width: 900px) {
+  .theme-selector select {
+    min-height: var(--control-h-touch);
+  }
+}

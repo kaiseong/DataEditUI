@@ -1,0 +1,3568 @@
+/* Segmentation workflow (「영역 분할」).
+   Colors and type sizes come from the workbench tokens (globals.css, theme.css,
+   workbench-workflow.css) so the dark and light themes both hold. */
+.segmentation-workflow {
+  display: grid;
+  gap: var(--stack-gap);
+  min-width: 0;
+}
+
+/* Each step is a stack of sheets on the ground (.segmentation-step). */
+.segmentation-step {
+  display: grid;
+  gap: var(--stack-gap);
+  min-width: 0;
+}
+.segmentation-step[id] {
+  scroll-margin-top: 96px;
+}
+/* A sheet of a step, flush: its rows and columns set their own padding. */
+.segmentation-sheet {
+  min-width: 0;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sheet);
+  background: var(--surface-0);
+}
+/* An info notice on the ground (other users' work, review in progress):
+   the notice recipe's fill, with the edge that shows in the dark theme
+   (--info-edge, transparent in light). */
+.segmentation-notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-height: 36px;
+  margin: 0;
+  padding: var(--space-1) var(--space-5);
+  color: var(--text-primary);
+  border: 1px solid var(--info-edge);
+  border-radius: var(--radius-sheet);
+  background: var(--info-soft);
+  font-size: var(--workbench-body);
+}
+.segmentation-notice > svg {
+  flex: none;
+  color: var(--info);
+}
+/* The words keep the icon's line; a following button wraps instead. */
+.segmentation-notice > span {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+/* Words straight on the wash: the inks that hold on it. */
+.segmentation-ground-message {
+  color: var(--on-glass-2);
+}
+.segmentation-note {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.6;
+}
+
+/* Fields */
+.segmentation-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px;
+  margin: 16px 0;
+}
+.segmentation-fields > label:not(.segmentation-checkbox) {
+  flex: 1 1 190px;
+}
+.segmentation-fields label,
+.segmentation-batch-select {
+  display: grid;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: var(--line-secondary);
+}
+/* A note on its own line under the fields: outside the labels, so the
+   selects stay aligned and keep their short accessible names. */
+.segmentation-fields > .segmentation-note {
+  flex-basis: 100%;
+}
+.segmentation-fields select,
+.segmentation-fields input:not([type="checkbox"]),
+.segmentation-batch-select select {
+  min-width: 0;
+  width: 100%;
+}
+.segmentation-workflow input[type="checkbox"] {
+  margin-right: 8px;
+}
+/* Step 1's two checkboxes keep to their label's 8px gap. */
+.segmentation-robot-body__row .segmentation-checkbox input[type="checkbox"],
+.segmentation-canvas-tools > label > input[type="checkbox"] {
+  margin-right: 0;
+}
+.segmentation-template-save p {
+  width: 100%;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+/* Templates put away by "보관", restorable */
+.segmentation-archived-templates {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-archived-templates ul {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+}
+.segmentation-archived-templates li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.segmentation-archived-templates li span {
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.segmentation-warning ul,
+.segmentation-share-failures {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+/* Step 2: the episodes sheet beside the cameras sheet. Each is a fieldset
+   whose legend is the sheet's head (an h2); the options sheet follows. */
+.segmentation-selection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--side-w);
+  gap: var(--stack-gap);
+  align-items: start;
+}
+.segmentation-scope-sheet {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+/* Floated, the legend leaves the border and lies in the sheet like a head. */
+.segmentation-scope-sheet > legend {
+  float: left;
+  width: 100%;
+  padding: var(--space-3) var(--space-5) var(--space-2);
+}
+.segmentation-scope-sheet > legend + * {
+  clear: both;
+}
+.segmentation-scope-sheet h2 {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-h);
+  color: var(--text-primary);
+  font-size: var(--workbench-section);
+  font-weight: var(--weight-strong);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.segmentation-scope-sheet__body {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: 0 var(--space-5) var(--space-4);
+}
+.segmentation-selection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* Episodes and cameras as 32px choice tiles; a chosen tile is the selected
+   look. */
+.segmentation-episode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: var(--space-2);
+  /* six rows of tiles, then the grid scrolls */
+  max-height: calc(6 * var(--control-h) + 5 * var(--space-2));
+  overflow-y: auto;
+}
+/* Camera keys are long (observation.images.front): one per line in the
+   side-width sheet. */
+.segmentation-camera-grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-2);
+}
+.segmentation-episode-grid label,
+.segmentation-camera-choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: var(--control-h);
+  padding: 0 var(--space-2);
+  color: var(--text-primary);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius);
+  background: var(--btn);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease);
+}
+.segmentation-episode-grid label:hover,
+.segmentation-camera-choice:hover {
+  background: var(--btn-hover);
+}
+.segmentation-episode-grid label:has(input:checked),
+.segmentation-camera-choice:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.segmentation-workflow .segmentation-episode-grid input[type="checkbox"],
+.segmentation-workflow .segmentation-camera-choice input[type="checkbox"] {
+  flex: none;
+  margin: 0;
+}
+.segmentation-episode-grid small {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-episode-grid label > i[data-covered] {
+  margin: 0 0 0 auto;
+}
+.segmentation-camera-choice {
+  overflow-wrap: anywhere;
+}
+.segmentation-checkbox {
+  display: flex !important;
+  align-items: center;
+  gap: 4px !important;
+  margin: 16px 0;
+  color: var(--text-primary);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-warning {
+  margin: 8px 0;
+  color: var(--warn);
+  font-size: var(--workbench-secondary);
+  overflow-wrap: anywhere;
+}
+.segmentation-batch-select {
+  flex: 1 1 320px;
+  max-width: 720px;
+}
+/* Step 2's options sheet: the template and what to check, then the save
+   row (why it cannot start yet, and the start at the end). */
+.segmentation-batch-options {
+  display: grid;
+}
+.segmentation-batch-options__body {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5) var(--space-3);
+}
+.segmentation-batch-options__body > :is(p, label, div) {
+  margin: 0;
+}
+.segmentation-save-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+}
+.segmentation-save-row > p {
+  flex: 1 1 240px;
+  margin: 0;
+}
+.segmentation-save-row > .workbench-button {
+  margin-left: auto;
+}
+
+/* The strip on the ground: the page's steps, then who is working
+   (profiles keep their own templates and batches). */
+.segmentation-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-height: var(--control-h);
+  /* 8px to the notice or sheet under it (the stack's gap is 12px) */
+  margin-bottom: -4px;
+  /* a grid item: its long step hints wrap instead of widening the page */
+  min-width: 0;
+  padding: 0 var(--space-5) 0 var(--space-4);
+  color: var(--on-glass);
+}
+.segmentation-strip > .segmentation-stepper {
+  min-width: 0;
+  max-width: 100%;
+}
+.segmentation-profile-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--on-glass-2);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+/* A long name without spaces is cut (its full text in the title), never
+   widening the page. */
+.segmentation-profile-bar > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.segmentation-profile-bar strong {
+  margin-right: 4px;
+  margin-left: 4px;
+  color: var(--on-glass);
+}
+
+/* Step 2: number/range input, next uncovered and random picks */
+.segmentation-episode-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+.segmentation-episode-picker label {
+  display: grid;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-episode-picker label:first-child {
+  flex: 1 1 180px;
+}
+.segmentation-episode-picker input {
+  min-width: 0;
+  width: 100%;
+}
+.segmentation-episode-picker input[type="number"] {
+  width: 88px;
+}
+/* The coverage legend: each mark beside its words. */
+.segmentation-coverage-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-coverage-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.segmentation-workflow i[data-covered] {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 0;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  vertical-align: middle;
+}
+.segmentation-workflow i[data-covered="all"] {
+  background: var(--accent);
+}
+.segmentation-episode-grid label[data-covered="all"] {
+  color: var(--text-muted);
+}
+
+/* Step 3's setup sheet: the batch, its group and its progress. */
+.segmentation-review-setup {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+}
+.segmentation-review-setup > .segmentation-warning,
+.segmentation-review-setup > .validation-progress {
+  margin: 0;
+}
+/* Step 3: batch list paging and a group's batches */
+.segmentation-batch-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 12px;
+}
+.segmentation-batch-picker .segmentation-batch-select {
+  gap: 4px;
+  font-weight: var(--weight-medium);
+}
+.segmentation-group-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-group-bar strong {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.segmentation-group-bar span {
+  flex: 1 1 240px;
+  font-variant-numeric: tabular-nums;
+}
+.segmentation-bulk-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.segmentation-bulk-progress__track {
+  flex: 0 0 96px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--track);
+}
+.segmentation-bulk-progress__track > span {
+  display: block;
+  height: 100%;
+  background: var(--info-fill);
+}
+/* What came of the batch: outcome counts, then what still needs work */
+.segmentation-review-outcome {
+  flex: 1 1 260px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+}
+/* Automatic review signals of a row, counted per reason: count chips. */
+.segmentation-signal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.segmentation-signal-badges small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 6px;
+  color: var(--text-muted);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.segmentation-signal-badges b {
+  color: var(--text-primary);
+  font-weight: var(--weight-strong);
+}
+
+/* Step 3: the video under review, a notice row on the ground (the notice
+   recipe, globals.css): mark, what is open, the moves, then the keys. */
+.segmentation-review-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0;
+}
+/* 「열어 검토」 scrolls here (clear of the sticky band) and focuses it so the
+   review keys start here; it is never a Tab stop. */
+.segmentation-review-banner {
+  scroll-margin-top: 96px;
+}
+.segmentation-review-banner:focus {
+  outline: none;
+}
+.segmentation-review-banner > svg {
+  flex: none;
+  color: var(--info);
+}
+.segmentation-review-banner > strong {
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+.segmentation-review-banner > small {
+  flex-basis: 100%;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-review-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.segmentation-review-nav .segmentation-checkbox {
+  margin: 0;
+}
+/* The batch's counts and its actions, the first row of the list toolbar */
+.segmentation-review-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+}
+.segmentation-review-summary > strong {
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+.segmentation-review-summary > small {
+  flex-basis: 100%;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+/* The filters, the toolbar's second row: each label beside its select */
+.segmentation-review-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+.segmentation-review-filters label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.segmentation-review-filters label > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.segmentation-review-filters > span {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.segmentation-review-signals {
+  padding: 16px;
+  border-radius: var(--radius-sheet);
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-review-signals p {
+  margin: 8px 0;
+  color: var(--text-muted);
+}
+/* One kind of signal: its name and count, its meaning, then its frames.
+   Nothing scrolls inside: a long kind shows its first entries and says how
+   many more there are. */
+.segmentation-review-signals__group {
+  margin-top: 12px;
+}
+.segmentation-review-signals__group > h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0 0 8px;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.segmentation-review-signals__group > h4 > span {
+  color: var(--text-muted);
+}
+.segmentation-review-signals__group > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* The list beside the side column (--side-w), which stays pinned under the
+   band and scrolls inside itself when taller than the window. */
+.segmentation-review-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--side-w);
+  gap: var(--stack-gap);
+  align-items: start;
+}
+.segmentation-review-main {
+  display: grid;
+  gap: var(--stack-gap);
+  min-width: 0;
+}
+/* narrower column: three candidate cards per row instead of two */
+.segmentation-review-main .segmentation-confirm-grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  /* Many candidates scroll inside: the queue keeps its buttons and the
+     review list close below. The padding keeps focus rings and
+     the selected outline inside the scroll box. */
+  max-height: min(48vh, 440px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 3px;
+}
+/* The list sheet, flush: its toolbar, then the rows' scroll box. The sheet
+   does not clip (the toolbar's hint opens upward over a short list); the
+   scroll box rounds its own lower corners instead. */
+.segmentation-review-sheet {
+  display: grid;
+}
+.segmentation-review-sheet > .segmentation-review-list {
+  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+}
+.segmentation-review-toolbar {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.segmentation-review-sheet > .workbench-live-message {
+  margin: 0 var(--space-5);
+  padding-bottom: var(--space-2);
+}
+.segmentation-review-list {
+  /* as tall as the window allows: a 560px box shows only 7 rows */
+  max-height: max(560px, calc(100vh - 300px));
+  overflow: auto;
+}
+.segmentation-review-row {
+  display: grid;
+  grid-template-columns: 72px 64px minmax(0, 1fr) auto;
+  column-gap: var(--space-3);
+  align-items: center;
+  min-height: 48px;
+  padding: 6px var(--space-4) 6px var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+}
+/* The head stays pinned at the top of the list's own scroll box. */
+.segmentation-review-row--head {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  min-height: var(--head-h);
+  padding-block: 0;
+  border-top: 0;
+  color: var(--text-muted);
+  background: var(--surface-0);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+.segmentation-review-row--head strong {
+  color: var(--text-muted);
+  font-weight: var(--weight-medium);
+}
+/* The status, its reasons and the signal chips share a line, then wrap. */
+.segmentation-review-row__state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-width: 0;
+  font-size: var(--workbench-secondary);
+  overflow-wrap: anywhere;
+}
+.segmentation-review-row__state > .segmentation-warning {
+  margin: 0;
+}
+.segmentation-review-row__error {
+  flex-basis: 100%;
+}
+.segmentation-review-row strong {
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+.segmentation-review-row__camera {
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.segmentation-review-row > .segmentation-review-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+/* The row open in the editor above: the selected look, no side stripe */
+.segmentation-review-row[data-open] {
+  color: var(--text-primary);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.segmentation-review-empty {
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+/* A sheet (recipe in globals.css); its 12px text comes from the side column,
+   which also pins it. */
+.segmentation-output-card {
+  display: grid;
+  gap: 12px;
+}
+.segmentation-output-card > label {
+  display: grid;
+  gap: 4px;
+  color: var(--text-muted);
+}
+.segmentation-output-card > label.segmentation-checkbox {
+  display: flex !important;
+  margin: 0;
+  color: var(--text-primary);
+}
+/* The selects carry no field class: they are field recipe members. */
+.segmentation-output-card .workbench-input,
+.segmentation-output-card select {
+  width: 100%;
+  min-width: 0;
+}
+.segmentation-output-card fieldset {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.segmentation-output-card legend {
+  margin-bottom: 4px;
+  padding: 0;
+  color: var(--text-muted);
+}
+.segmentation-output-card fieldset .segmentation-checkbox {
+  margin: 0;
+  color: var(--text-primary);
+}
+.segmentation-output-card .segmentation-checkbox small {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-output-summary {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-strong);
+}
+.segmentation-output-summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.segmentation-output-summary dt {
+  color: var(--text-muted);
+}
+.segmentation-output-summary dd {
+  margin: 0;
+  color: var(--text-primary);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.segmentation-output-card .workbench-button--primary {
+  justify-content: center;
+}
+.segmentation-output-card > label > small {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-output-card > label > small.segmentation-warning {
+  margin: 0;
+  color: var(--warn);
+}
+.segmentation-output-card .workbench-input[aria-invalid="true"] {
+  border-color: var(--warn);
+}
+/* What a job found when it hashed the batch's source. */
+.segmentation-source-change {
+  display: grid;
+  gap: 4px;
+}
+.segmentation-source-change p {
+  margin: 0;
+}
+.segmentation-source-change code {
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.segmentation-export-history {
+  display: grid;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-strong);
+}
+.segmentation-export-history > strong {
+  color: var(--text-primary);
+}
+/* An earlier output's summary: chevron, then the name on its own line, then
+   the status and the time, both lined up under the name. */
+.segmentation-export-history > .segmentation-disclosure > summary {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 2px 8px;
+}
+.segmentation-export-history__name {
+  grid-column: 2 / -1;
+  min-width: 0;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.segmentation-export-history summary > [data-status] {
+  grid-column: 2;
+}
+.segmentation-export-history summary > time {
+  grid-column: 3;
+}
+.segmentation-export-history [data-status="succeeded"] {
+  color: var(--ok);
+}
+.segmentation-export-history
+  :is([data-status="failed"], [data-status="interrupted"]) {
+  color: var(--danger);
+}
+.segmentation-export-history details > section {
+  margin-top: 8px;
+}
+/* Step 3's side column: one sheet, a tab per task (workflow-side-tabs),
+   pinned right under the band. No scroll box of its own: like every sheet
+   it does not clip, so the hint beside 「승인된 에피소드만 출력」 opens whole.
+   Pinned, it is a stacking layer of its own; on the sticky level, after the
+   list, that hint stays over the list's pinned head where the two meet. */
+.segmentation-review-side {
+  position: sticky;
+  top: calc(
+    var(--band-top) + var(--band-h) + var(--notice-h) + var(--stack-gap)
+  );
+  z-index: var(--z-sticky);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sheet);
+  background: var(--surface-0);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-review-side .segmentation-output-card {
+  border-width: 0;
+}
+.segmentation-side-tablist {
+  display: flex;
+  padding: 0 4px;
+  border-bottom: 1px solid var(--border-strong);
+}
+.segmentation-side-tablist .segmentation-camera-tab {
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tab-h);
+  padding: 6px 8px;
+  /* the tab's underline sits on the list's border */
+  margin-bottom: -1px;
+}
+.segmentation-keep-model__lead,
+.segmentation-keep-model__note {
+  margin: 0;
+  color: var(--text-muted);
+}
+.segmentation-keep-model .segmentation-warning {
+  margin: 0;
+}
+.segmentation-keep-model__failure {
+  margin: 0;
+  color: var(--danger);
+  overflow-wrap: anywhere;
+}
+.segmentation-keep-model__steps {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.segmentation-keep-model__steps li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  padding: 8px;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+}
+.segmentation-keep-model__steps li[data-state="current"] {
+  background: var(--surface-2);
+}
+.segmentation-keep-model__steps strong {
+  display: block;
+  font-weight: var(--weight-strong);
+}
+.segmentation-keep-model__steps li:not([data-state="todo"]) strong {
+  color: var(--text-primary);
+}
+.segmentation-keep-model__steps small {
+  display: block;
+  font-size: var(--workbench-secondary);
+  overflow-wrap: anywhere;
+}
+/* The step number tile (.workbench-gate values) */
+.segmentation-keep-model__mark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+.segmentation-keep-model__steps
+  li[data-state="current"]
+  .segmentation-keep-model__mark {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.segmentation-keep-model__steps
+  li[data-state="done"]
+  .segmentation-keep-model__mark {
+  border-color: transparent;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.segmentation-keep-model__link {
+  display: inline-block;
+  margin-top: 2px;
+  color: var(--accent);
+  font-size: var(--workbench-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.segmentation-keep-model .validation-progress {
+  margin-block: 0;
+  gap: 6px;
+}
+.segmentation-keep-model .validation-progress p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.segmentation-keep-model .validation-progress strong {
+  color: var(--text-primary);
+}
+.segmentation-keep-model__actions {
+  display: grid;
+  gap: 8px;
+}
+.segmentation-keep-model__actions .workbench-button {
+  justify-content: center;
+}
+.segmentation-keep-model__more > label {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  color: var(--text-muted);
+}
+.segmentation-keep-model__more > label small {
+  font-size: var(--workbench-secondary);
+}
+.segmentation-keep-model__list {
+  display: grid;
+  gap: 8px;
+  max-height: 260px;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.segmentation-keep-model__list li {
+  display: grid;
+  gap: 2px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-keep-model__name {
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.segmentation-keep-model__list small {
+  font-size: var(--workbench-secondary);
+}
+.segmentation-keep-model__list [data-status="succeeded"] small {
+  color: var(--ok);
+}
+.segmentation-keep-model__list
+  :is([data-status="failed"], [data-status="cancelled"])
+  small {
+  color: var(--danger);
+}
+/* A review row's status: the word in ink, the icon in its tone
+   (batchItemTone); a waiting row's dashed ring stays faint. */
+.segmentation-review-row__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-medium);
+}
+.segmentation-review-row__status svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+.segmentation-review-row__status[data-tone="ok"] svg {
+  color: var(--ok);
+}
+.segmentation-review-row__status[data-tone="warn"] svg {
+  color: var(--warn);
+}
+.segmentation-review-row__status[data-tone="danger"] svg {
+  color: var(--danger);
+}
+.segmentation-review-row__status[data-tone="active"] svg {
+  color: var(--accent);
+}
+
+/* The open item's result: the two toggles, the original and the result
+   side by side, each video in a well with its frame-step group below. */
+.segmentation-videos {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.segmentation-video-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.segmentation-video-toggles .segmentation-checkbox {
+  min-height: var(--control-h);
+  margin: 0;
+  font-size: var(--workbench-secondary);
+}
+.segmentation-video-pair {
+  display: grid;
+  gap: var(--space-3);
+}
+@media (min-width: 1024px) {
+  .segmentation-video-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.segmentation-videos figure {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+}
+.segmentation-videos figcaption {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+.segmentation-videos figcaption[data-result] {
+  color: var(--accent);
+}
+/* A block video, and the overlay canvas over it alone: inside the well's
+   padding, not over it. */
+.segmentation-video-well > video {
+  display: block;
+}
+.segmentation-video-well > canvas[data-review-overlay] {
+  inset: var(--space-2);
+  width: calc(100% - 2 * var(--space-2));
+  height: calc(100% - 2 * var(--space-2));
+}
+.segmentation-video-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-video-mask > div {
+  max-width: 576px;
+  margin-top: var(--space-2);
+}
+/* The preview's notes and signals, then the approve area. */
+.segmentation-preview-review {
+  display: grid;
+  gap: var(--space-4);
+}
+.segmentation-preview-review > .workbench-live-message {
+  padding-top: 0;
+}
+.segmentation-approve-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.segmentation-approve-row > small {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+/* Approved: said as a state (mark and word), not as a dimmed button. */
+.segmentation-approve-row > .workbench-button[data-approved]:disabled {
+  color: var(--ok);
+  border-color: transparent;
+  background: var(--ok-soft);
+  cursor: default;
+}
+.segmentation-approved-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+.segmentation-approved-state > svg {
+  flex: none;
+  color: var(--ok);
+}
+
+/* Folded parts (step 1's robot-body settings and put-away templates; step
+   3's mask video, earlier outputs, the YOLO panel's settings and models, a
+   source change): a 32px summary row whose chevron turns when open. */
+.segmentation-disclosure > summary,
+.segmentation-source-change summary,
+.segmentation-robot-body__advanced > summary,
+.segmentation-archived-templates > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-height: var(--control-h);
+  color: var(--text-muted);
+  border-radius: var(--radius);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  list-style: none;
+  cursor: pointer;
+}
+.segmentation-disclosure > summary::-webkit-details-marker,
+.segmentation-source-change summary::-webkit-details-marker,
+.segmentation-robot-body__advanced > summary::-webkit-details-marker,
+.segmentation-archived-templates > summary::-webkit-details-marker {
+  display: none;
+}
+.segmentation-disclosure > summary::before,
+.segmentation-source-change summary::before,
+.segmentation-robot-body__advanced > summary::before,
+.segmentation-archived-templates > summary::before {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  content: "";
+  background: var(--select-chevron) center / 16px no-repeat;
+  transform: rotate(-90deg);
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+.segmentation-disclosure[open] > summary::before,
+.segmentation-source-change details[open] > summary::before,
+.segmentation-robot-body__advanced[open] > summary::before,
+.segmentation-archived-templates[open] > summary::before {
+  transform: none;
+}
+.segmentation-disclosure > summary:hover,
+.segmentation-source-change summary:hover,
+.segmentation-robot-body__advanced > summary:hover,
+.segmentation-archived-templates > summary:hover {
+  color: var(--text-primary);
+}
+/* The setup sheet's two and the object form's 고급: body-size words on a
+   20px line, 4px before the chevron, 8px after the words. */
+.segmentation-robot-body__advanced > summary,
+.segmentation-archived-templates > summary,
+.segmentation-object-advanced > summary {
+  gap: 6px;
+  padding: 0 8px 0 4px;
+  font-size: var(--workbench-body);
+  line-height: var(--line-text);
+  white-space: nowrap;
+}
+.segmentation-robot-body__advanced > summary {
+  margin-right: -8px;
+}
+.segmentation-archived-templates > summary {
+  margin-right: -4px;
+}
+@media (pointer: fine) and (min-width: 901px) {
+  .segmentation-robot-body__row + .segmentation-robot-body__row,
+  .segmentation-robot-body__advanced > summary {
+    min-height: 28px;
+  }
+}
+@media (pointer: coarse), (max-width: 900px) {
+  .segmentation-disclosure > summary,
+  .segmentation-source-change summary,
+  .segmentation-robot-body__advanced > summary,
+  .segmentation-archived-templates > summary {
+    min-height: var(--control-h-touch);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .segmentation-disclosure > summary::before,
+  .segmentation-source-change summary::before,
+  .segmentation-robot-body__advanced > summary::before,
+  .segmentation-archived-templates > summary::before {
+    transition: none;
+  }
+}
+
+/* Editor: candidates waiting for a manual choice */
+.segmentation-candidates {
+  padding: 16px;
+  border-radius: var(--radius-sheet);
+  background: var(--warn-soft);
+}
+.segmentation-candidates h3 {
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-strong);
+}
+.segmentation-candidates > p {
+  margin: 8px 0 16px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-candidates > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+/* A candidate is a choice tile; the chosen one is the selected look. */
+.segmentation-candidate {
+  display: grid;
+  gap: 8px;
+  padding: var(--space-2);
+  color: var(--text-primary);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius);
+  background: var(--btn);
+  font-size: var(--workbench-secondary);
+  cursor: pointer;
+}
+.segmentation-candidate:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.segmentation-candidate img {
+  /* The camera's own shape: every tile takes the frame's aspect ratio
+     (--frame-aspect, read from a candidate's whole-frame mask; 4:3 until
+     then), so one camera's tiles are one size; the picture, cut around its
+     candidate, is fitted inside, in a well. */
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--frame-aspect, 4 / 3);
+  max-height: 360px;
+  padding: 4px;
+  object-fit: contain;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--well);
+}
+/* Candidates of objects to remove: red words (a status always carries words
+   too) and the removal colour the frame canvas draws with, around the picture. */
+.segmentation-candidate[data-target="replace"] .segmentation-candidate__name {
+  color: var(--danger);
+  font-weight: var(--weight-strong);
+}
+.segmentation-candidate[data-target="replace"] img {
+  border-color: var(--seg-replace);
+}
+
+/* Camera editors and the shared-apply rows of step 1's foot sheet */
+.segmentation-camera-editor {
+  min-width: 0;
+}
+.segmentation-shared-apply {
+  min-width: 0;
+}
+.segmentation-shared-apply__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: var(--space-3) var(--space-5);
+}
+.segmentation-shared-apply__row > h3 {
+  margin-right: 16px;
+  color: var(--text-primary);
+  font-size: var(--workbench-section);
+  font-weight: var(--weight-strong);
+}
+/* a sheet title: 16px on a 24px line, as an h2 (the shared h3 line is 1.45) */
+.segmentation-shared-apply .segmentation-shared-apply__row > h3 {
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+}
+/* 16px before the cameras (the inline fields' own rule sets margin 0) */
+.segmentation-shared-apply__row
+  > .segmentation-fields.segmentation-fields--inline {
+  margin-right: 8px;
+}
+.segmentation-shared-apply > p {
+  margin: 0 var(--space-5) var(--space-3);
+  padding: 0;
+}
+.segmentation-shared-apply-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.segmentation-apply-cameras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-right: 8px;
+}
+/* the rule before 결과 승인: 20px tall, 16px on either side */
+.segmentation-apply-cameras::after {
+  width: 1px;
+  height: 20px;
+  margin-left: 8px;
+  content: "";
+  background: var(--border-subtle);
+}
+/* Every configured camera approved: a state chip, not a dimmed button. */
+.segmentation-approved-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--control-h);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius);
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-strong);
+}
+.segmentation-stale-result {
+  margin: 0 0 8px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sheet);
+  background: var(--warn-soft);
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-shared-apply-result:not(:empty) {
+  margin: 0 var(--space-5);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+/* The template name and its save, the foot sheet's second row. */
+.segmentation-fields.segmentation-template-save {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+}
+.segmentation-fields--inline.segmentation-template-save
+  input:not([type="checkbox"]) {
+  width: min(360px, 40vw);
+}
+.segmentation-template-save > .segmentation-warning {
+  margin: 0;
+}
+
+/* Confirmation queue: one pending object at a time, candidates as thumbnails. */
+.segmentation-confirm-queue {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 16px 20px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sheet);
+  background: var(--info-soft);
+}
+/* Focused after a mouse click so Enter confirms; never a Tab stop. */
+.segmentation-confirm-queue:focus {
+  outline: none;
+}
+.segmentation-confirm-queue__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-confirm-queue__title strong {
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+}
+.segmentation-confirm-queue__title span {
+  font-variant-numeric: tabular-nums;
+}
+.segmentation-confirm-queue h3 {
+  margin: 4px 0 0;
+  color: var(--text-primary);
+  font-size: var(--workbench-title);
+  font-weight: var(--weight-title);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.segmentation-confirm-queue h3 small {
+  margin-left: 8px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+.segmentation-confirm-queue__where {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  overflow-wrap: anywhere;
+}
+.segmentation-confirm-queue > p {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.6;
+}
+.segmentation-confirm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+.segmentation-confirm-card {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 6px 6px 10px;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--workbench-secondary);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--motion-fast) var(--motion-ease),
+    background-color var(--motion-fast) var(--motion-ease);
+}
+/* Pressed: the selected recipe (globals.css), which this must not cover. */
+.segmentation-confirm-card:not([aria-pressed="true"]) {
+  border-color: var(--border-strong);
+  background: var(--surface-1);
+}
+.segmentation-confirm-card:hover:not(:disabled) {
+  border-color: var(--accent-ring);
+}
+.segmentation-confirm-card:disabled {
+  cursor: default;
+  color: var(--text-disabled);
+  border-color: var(--border-disabled);
+}
+/* The thumbnail is a well (data-media-well, globals.css). */
+.segmentation-confirm-card img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+}
+/* Over the picture: dark in both themes. */
+.segmentation-confirm-card__key {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: var(--radius);
+  background: var(--media-scrim);
+  color: var(--on-media);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+.segmentation-confirm-card__check {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.segmentation-confirm-card__check svg {
+  width: 16px;
+  height: 16px;
+}
+.segmentation-confirm-card strong {
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+.segmentation-confirm-card small {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.5;
+}
+.segmentation-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.segmentation-confirm-actions kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-mark);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-strong);
+  opacity: 0.8;
+}
+/* Group candidate picker above Labeling. Token colours, so the chosen
+   candidate reads in both themes; same selected look as the confirm cards. */
+.segmentation-member-picker {
+  padding: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  transition:
+    border-color var(--motion-fast) var(--motion-ease),
+    background var(--motion-fast) var(--motion-ease);
+}
+.segmentation-member-picker[data-needs-choice="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 2px var(--accent-ring);
+}
+.segmentation-member-picker__prompt {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-member-picker[data-needs-choice="true"]
+  .segmentation-member-picker__prompt
+  strong {
+  color: var(--accent);
+}
+.segmentation-member-picker__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--workbench-secondary);
+  cursor: pointer;
+}
+/* Checked: the selected recipe (globals.css), which this must not cover. */
+.segmentation-member-picker__option:not([aria-checked="true"]) {
+  border-color: var(--border-input);
+  background: var(--surface-0);
+}
+/* The only candidate: shown, not pressed (it is always the one refined).
+   One line: its picture, then the two lines of words. */
+.segmentation-member-picker[data-single] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.segmentation-member-picker[data-single] > img {
+  flex: none;
+  width: 48px;
+  height: 36px;
+  object-fit: contain;
+}
+.segmentation-member-picker[data-single] > .segmentation-member-picker__prompt {
+  min-width: 0;
+  margin: 0;
+  line-height: var(--line-secondary);
+}
+.segmentation-member-picker__only {
+  display: block;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: var(--workbench-secondary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.segmentation-member-picker__option:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+/* Where the band does not stick, the side column pins to the top. */
+@media (max-width: 1339px), (max-height: 800px) {
+  .segmentation-review-side {
+    top: calc(var(--notice-h) + var(--stack-gap));
+  }
+}
+/* Too narrow for the list beside the side column: one column, unpinned. */
+@media (max-width: 1179px) {
+  .segmentation-review-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .segmentation-review-side {
+    position: static;
+  }
+}
+@media (max-width: 1023px) {
+  .segmentation-selection {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 720px) {
+  .segmentation-scope-sheet > legend {
+    padding-inline: var(--space-4);
+  }
+  .segmentation-scope-sheet__body,
+  .segmentation-batch-options__body,
+  .segmentation-save-row,
+  .segmentation-review-setup,
+  .segmentation-review-toolbar {
+    padding-inline: var(--space-4);
+  }
+  .segmentation-review-sheet > .workbench-live-message {
+    margin-inline: var(--space-4);
+  }
+  .segmentation-review-row {
+    grid-template-columns: 56px 56px minmax(0, 1fr) auto;
+    column-gap: 8px;
+    padding-inline: var(--space-4);
+  }
+  .segmentation-review-filters > span {
+    margin-left: 0;
+  }
+  .segmentation-review-row > .segmentation-review-row__actions {
+    grid-column: 1 / -1;
+  }
+  .segmentation-episode-picker label:first-child {
+    flex-basis: 100%;
+  }
+  .segmentation-confirm-queue {
+    padding: 16px;
+  }
+  .segmentation-confirm-queue h3 {
+    font-size: var(--workbench-section);
+  }
+  .segmentation-confirm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Stepper: the one numbering of the workflow, on the ground in the inks
+   that hold on the wash; the current step is a tinted tile. */
+.segmentation-stepper ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.segmentation-stepper li {
+  display: flex;
+  align-items: center;
+  /* a long hint wraps inside the band, never widens the page */
+  min-width: 0;
+  max-width: 100%;
+}
+.segmentation-stepper li + li::before {
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  margin: 0 8px;
+  background: var(--gate-line);
+  content: "";
+}
+.segmentation-stepper button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--control-h);
+  padding: 0 10px 0 4px;
+  border-radius: var(--radius);
+  color: var(--on-glass);
+  font: inherit;
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-medium);
+  text-align: left;
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+@media (pointer: coarse), (max-width: 900px) {
+  .segmentation-stepper button {
+    min-height: var(--control-h-touch);
+  }
+}
+.segmentation-stepper button:hover {
+  background: var(--nav-hover);
+}
+.segmentation-stepper button[aria-current="step"] {
+  background: var(--step-current);
+  font-weight: var(--weight-strong);
+}
+.segmentation-stepper button > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  min-width: 0;
+}
+.segmentation-stepper b {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  place-items: center;
+  color: var(--on-glass);
+  border: 1px solid var(--gate-line);
+  border-radius: var(--radius);
+  background: var(--gate-bg);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+.segmentation-stepper button[aria-current="step"] b {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.segmentation-stepper small {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--on-glass-2);
+  font-size: var(--workbench-secondary);
+  line-height: var(--line-secondary);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+/* The way back, a button at the foot of the step's stack. */
+.segmentation-step-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Step 1's editor sheet: one camera at a time; the tabs and the legend are
+   the sheet's head. */
+.segmentation-camera-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0 16px;
+  min-height: var(--tab-h);
+  padding: 0 var(--space-5) 0 var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.segmentation-camera-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 4px;
+}
+.segmentation-camera-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tab-h);
+  margin-bottom: -1px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+.segmentation-camera-tab:hover {
+  color: var(--text-primary);
+}
+.segmentation-camera-tab small {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: var(--line-secondary);
+  font-weight: var(--weight-regular);
+}
+.segmentation-camera-tab[aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--text-primary);
+  font-weight: var(--weight-strong);
+}
+.segmentation-camera-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-secondary);
+}
+.segmentation-camera-legend i,
+.segmentation-kind {
+  display: inline-block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-mark);
+}
+/* 16px between the two entries (the gap is 6px) */
+.segmentation-camera-legend i:not(:first-child) {
+  margin-left: 10px;
+}
+/* Kind colours come from --seg-protect / --seg-replace, the same values the
+   frame canvas and the result-video overlay draw with. */
+.segmentation-camera-legend i[data-kind="protect"],
+.segmentation-kind[data-kind="protect"] {
+  background: var(--seg-protect);
+}
+.segmentation-camera-legend i[data-kind="replace"],
+.segmentation-kind[data-kind="replace"] {
+  background: var(--seg-replace);
+}
+/* Labeling points: + / − in plain black and white (not the kind colours,
+   and not the theme: they sit on the frame picture). */
+.segmentation-point {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #020617;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #020617;
+  font-weight: var(--weight-numeral);
+  line-height: 1;
+}
+.segmentation-point[data-label="exclude"] {
+  border-color: #ffffff;
+  background: #020617;
+  color: #ffffff;
+}
+/* Step 3's editor sheet: a share offer or retry, then the open item's
+   editor, whose apply section ends the sheet. Nothing open, no sheet. */
+.segmentation-review-editor:empty {
+  display: none;
+}
+.segmentation-review-editor > .workbench-live-message {
+  margin: 0 var(--space-4);
+  padding-bottom: var(--space-2);
+}
+.segmentation-review-editor .segmentation-editor {
+  padding-bottom: var(--space-4);
+}
+
+/* Step 1's setup sheet: the template picker | the robot body, two parts. */
+.segmentation-setup {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.segmentation-setup__template {
+  display: flex;
+  flex-wrap: wrap;
+  /* The fields stay at the top when the robot body column grows (angles open). */
+  align-content: flex-start;
+  align-items: flex-end;
+  gap: 8px 12px;
+  min-width: 0;
+  max-width: 640px;
+  padding: 10px var(--space-5);
+}
+.segmentation-setup__template .segmentation-fields {
+  gap: 8px 12px;
+  margin: 0;
+}
+.segmentation-setup__template
+  .segmentation-fields
+  > label:not(.segmentation-checkbox) {
+  flex: none;
+  gap: 4px;
+  width: 176px;
+  font-weight: var(--weight-medium);
+}
+.segmentation-setup__template
+  .segmentation-fields
+  > label:not(.segmentation-checkbox)
+  ~ label {
+  width: 128px;
+}
+.segmentation-setup__template .segmentation-archived-templates {
+  margin: 0;
+}
+.segmentation-setup__template .segmentation-archived-templates[open] {
+  flex-basis: 100%;
+}
+
+@media (max-width: 1339px) {
+  .segmentation-setup {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .segmentation-setup__template {
+    max-width: none;
+  }
+  .segmentation-robot-body {
+    border-top: 1px solid var(--border-subtle);
+    border-left: 0;
+  }
+}
+@media (max-width: 720px) {
+  .segmentation-strip {
+    padding: 0;
+  }
+  .segmentation-profile-bar {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+  .segmentation-notice {
+    padding: var(--space-2) var(--space-4);
+  }
+  .segmentation-setup__template,
+  .segmentation-robot-body,
+  .segmentation-shared-apply__row,
+  .segmentation-fields.segmentation-template-save {
+    padding-inline: var(--space-4);
+  }
+  .segmentation-setup__template
+    .segmentation-fields
+    > label:not(.segmentation-checkbox),
+  .segmentation-setup__template
+    .segmentation-fields
+    > label:not(.segmentation-checkbox)
+    ~ label {
+    width: 100%;
+  }
+  /* The steps stack one per line: no connector at a line's start. */
+  .segmentation-stepper ol {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .segmentation-stepper li + li::before {
+    display: none;
+  }
+  /* The camera buttons wrap: no divider left standing at the edge. */
+  .segmentation-apply-cameras {
+    margin-right: 0;
+  }
+  .segmentation-apply-cameras::after {
+    display: none;
+  }
+  .segmentation-fields--inline.segmentation-template-save
+    input:not([type="checkbox"]) {
+    width: 100%;
+  }
+  .segmentation-fields.segmentation-template-save
+    > label:not(.segmentation-checkbox) {
+    flex: 1 1 100%;
+  }
+}
+
+/* Robot body: the switch and calibration on one row, which robot and its
+   pose (behind a disclosure) on the next. */
+.segmentation-robot-body {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding: 6px var(--space-5);
+  border-left: 1px solid var(--border-subtle);
+  font-size: var(--workbench-body);
+}
+.segmentation-robot-body__row {
+  /* the info button stands as a button of its own (24px) */
+  --hint-box: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-width: 0;
+  min-height: var(--control-h);
+}
+.segmentation-robot-body__row .segmentation-checkbox {
+  gap: 8px !important;
+  margin: 0;
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-medium);
+}
+/* which robot: a body-size line */
+.segmentation-robot-body .segmentation-robot-body__row > .segmentation-note {
+  font-size: var(--workbench-body);
+  line-height: var(--line-text);
+}
+.segmentation-robot-body__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.segmentation-robot-body__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.segmentation-robot-body__state > svg {
+  flex: none;
+  color: var(--info);
+}
+.segmentation-robot-body__state[data-tone="ok"] > svg {
+  color: var(--ok);
+}
+.segmentation-robot-body__advanced {
+  margin-left: auto;
+}
+.segmentation-robot-body__advanced[open] {
+  flex-basis: 100%;
+  margin-left: 0;
+}
+.segmentation-robot-body__angles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-robot-body__angles > span:not(:first-child) {
+  margin-left: 8px;
+}
+.segmentation-robot-body__advanced > div,
+.segmentation-robot-body__advanced > p {
+  margin-top: 8px;
+}
+
+/* Step 1's foot sheet: shared apply on one row, template save on the next. */
+.segmentation-step-foot {
+  display: grid;
+}
+
+/* Fields that read as one line: the label word beside its field. */
+.segmentation-fields.segmentation-fields--inline {
+  margin: 0;
+}
+.segmentation-fields.segmentation-fields--inline
+  > label:not(.segmentation-checkbox) {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+.segmentation-fields--inline input:not([type="checkbox"]) {
+  width: 64px;
+}
+.segmentation-fields--inline input[type="number"] {
+  text-align: right;
+}
+
+/* The editor: notices, then the object column and the frame column.
+   Two layouts. Side by side (a window 1340px or wider and the editor 960px
+   or wider; the block after the two stacked ones): the object column on the
+   left at 400px, the frame column on the rest. Stacked (anything narrower):
+   the frame column, then the object column, flowing with the page.
+   The frame's width (--frame-w) comes from the window's height first, so
+   the whole frame and both of its tool groups stay in the first viewport,
+   then from the width the frame column has; a portrait frame scales by
+   height down to 240px wide. */
+.segmentation-editor {
+  container: segmentation-editor / inline-size;
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+/* The sheet answers to the editor's container name too (it is exactly as
+   wide): the editor's own grid and step 1's camera tabs, which are outside
+   the editor's box, then follow the same width rule as the editor's insides. */
+.segmentation-editor-sheet {
+  container: segmentation-editor / inline-size;
+}
+.segmentation-editor-sheet
+  .segmentation-editor
+  > :not(.segmentation-editor__body) {
+  margin-inline: var(--space-4);
+}
+.segmentation-editor-sheet
+  .segmentation-editor
+  > :first-child:not(.segmentation-editor__body) {
+  margin-top: var(--space-3);
+}
+/* Each layout below sets --frame-w and the columns. */
+.segmentation-editor__body {
+  display: grid;
+  min-width: 0;
+}
+.segmentation-editor__canvas {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+}
+/* Nothing in the frame column may widen it: a long row wraps inside. */
+.segmentation-editor__canvas > * {
+  min-width: 0;
+}
+/* The sample picture under the frame: the frame's own width, so the two line
+   up (the column itself is wider than the frame). */
+.segmentation-sample-picture {
+  display: block;
+  width: var(--frame-w, 100%);
+  max-width: 100%;
+  height: auto;
+}
+/* With room beside the frame, the picture stands there instead: the editor
+   measures the box (use-sample-beside.ts) from the gap after the frame's well
+   to the column's edge, as high as the frame's well, so it takes no row of the
+   column and moves nothing. Its well is the frame's well (data-media-well), its
+   top level with the frame's; the view buttons and the caption under it end
+   where the frame's well does, above the tools row. */
+.segmentation-editor__canvas {
+  position: relative;
+}
+.segmentation-sample-beside {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow: hidden;
+}
+.segmentation-sample-beside__well {
+  flex: none;
+  max-width: 100%;
+}
+.segmentation-sample-beside .segmentation-sample-picture {
+  max-width: 100%;
+}
+/* One row whatever the caption says: a caption that wraps would make the row
+   taller and the picture above it smaller, so the picture would change size
+   with the view. A long caption is cut; its title holds it whole. */
+.segmentation-sample-beside__controls {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.segmentation-sample-beside__controls > button {
+  flex: none;
+}
+.segmentation-sample-beside__caption {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: var(--line-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Side by side, the object column is as tall as the frame column and scrolls by
+   itself: the frame stays in view while the objects, the form and the tools
+   move. Stacked (below), it flows with the page. */
+.segmentation-editor__inspector {
+  position: relative;
+  min-width: 0;
+  min-height: 320px;
+}
+.segmentation-editor__inspector-scroll {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  /* keyboard focus does not end under the pinned save bar (52px) */
+  scroll-padding-bottom: 60px;
+}
+/* The object column's foot: stacked it adds no box (the save bar sticks to the
+   window's foot); beside the frame it is laid out with the side-by-side rules
+   below. Its lines show only when there are any. */
+.segmentation-inspector-foot {
+  display: contents;
+}
+.segmentation-inspector-foot__lines:not(:has(.segmentation-message)),
+.segmentation-inspector-foot__workflow:empty {
+  display: none;
+}
+@container segmentation-editor (max-width: 959px) {
+  .segmentation-editor__body {
+    --frame-w: min(
+      calc(100cqw - 48px),
+      calc(max(240px, 100vh - 468px) * var(--frame-aspect, 1.7778)),
+      1040px
+    );
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .segmentation-editor__canvas {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .segmentation-editor__inspector {
+    min-height: 0;
+  }
+  .segmentation-editor__inspector-scroll {
+    position: static;
+    overflow: visible;
+  }
+  /* stacked, the bar stands at the window's foot: no column padding to take
+     back (two classes: the bar's own rule comes later in this file) */
+  .segmentation-editor__inspector-scroll .segmentation-save-bar {
+    bottom: 0;
+  }
+}
+/* A window narrower than 1340px stacks them as well: beside a frame that low
+   the object column would scroll in a short box. 468px here is everything above
+   and below the frame. */
+@media (max-width: 1339px) {
+  .segmentation-editor__body {
+    --frame-w: min(
+      calc(100cqw - 48px),
+      calc(max(240px, 100vh - 468px) * var(--frame-aspect, 1.7778)),
+      1040px
+    );
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .segmentation-editor__canvas {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .segmentation-editor__inspector {
+    min-height: 0;
+  }
+  .segmentation-editor__inspector-scroll {
+    position: static;
+    overflow: visible;
+  }
+  /* stacked, the bar stands at the window's foot: no column padding to take
+     back (two classes: the bar's own rule comes later in this file) */
+  .segmentation-editor__inspector-scroll .segmentation-save-bar {
+    bottom: 0;
+  }
+}
+
+/* Side by side: the object column is on the LEFT at 400px, the frame column
+   takes the rest, so the picture is as large as it can be; the frame is
+   left-aligned in it.
+   - The editor itself is the grid: its body's two columns become its items
+     (display: contents), so a notice above the body sits in the frame
+     column and the object column starts at the sheet's top.
+   - --frame-w: as large as the window's height allows while the frame, its
+     tools row and the check box line stay in the first viewport
+     (--seg-frame-chrome is everything above and below the frame), never wider
+     than the frame column (448px = the object column, the frame column's
+     padding and the well's 16px). The cap is 1600px.
+   - Step 3's open item has no settings and no tabs; its --seg-frame-chrome
+     stays 468px, with which the frame ends at the window's foot when the
+     item opens under the batch head.
+   The two conditions are the stacked ones negated, so exactly one layout
+   applies at every width (a "min-width: 1339.01px" would also match a window of
+   exactly 1339px: Chrome compares widths to 1/64px). */
+@media not all and (max-width: 1339px) {
+  @container segmentation-editor not (max-width: 959px) {
+    .segmentation-editor {
+      grid-template-columns: 400px minmax(0, 1fr);
+      /* up to three notices, then the frame column */
+      grid-template-rows: repeat(3, auto) 1fr;
+      gap: 0;
+    }
+    .segmentation-editor-sheet
+      .segmentation-editor
+      > :not(.segmentation-editor__body) {
+      grid-column: 2;
+      margin-top: var(--space-3);
+    }
+    /* what follows the two columns (the open item's apply section, a
+       message) spans both */
+    .segmentation-editor-sheet
+      .segmentation-editor
+      > .segmentation-editor__body
+      ~ * {
+      grid-column: 1 / -1;
+    }
+    .segmentation-editor__body {
+      --frame-w: clamp(
+        240px,
+        min(
+          calc(
+            (100vh - var(--seg-frame-chrome, 468px)) *
+              var(--frame-aspect, 1.7778)
+          ),
+          calc(100cqw - 448px)
+        ),
+        1600px
+      );
+      display: contents;
+    }
+    .segmentation-editor__canvas {
+      grid-area: 4 / 2;
+    }
+    /* --seg-setup-h: step 1's settings, drawn on top of this column */
+    .segmentation-editor__inspector {
+      grid-area: 1 / 1 / -1 / 2;
+      min-height: calc(var(--seg-setup-h, 0px) + 320px);
+      border-right: 1px solid var(--border-subtle);
+    }
+    /* The box ends where the frame column's tools row does
+       (--seg-frame-end, use-frame-column-end.ts): a sample result under the
+       frame lengthens the page, not this box, so 저장·취소 stay in the
+       window. Unmeasured, it fills the column. */
+    .segmentation-editor__inspector-scroll {
+      top: var(--seg-setup-h, 0px);
+      max-height: max(
+        320px,
+        calc(var(--seg-frame-end, 100%) - var(--seg-setup-h, 0px))
+      );
+      /* the foot below stands at the box's foot also when little is above */
+      display: flex;
+      flex-direction: column;
+    }
+    .segmentation-editor__inspector-scroll > * {
+      flex: none;
+    }
+    /* The column's foot: the notice lines, then
+       저장·취소, sticky at the box's foot. The lines grow upward and the
+       part above gives way (scrolled to its end, its last control is above
+       them); past a third of the box they scroll by themselves, so 저장·취소
+       never move. The negative bottom and margins take back the column's
+       padding, as the bar's own rule does. */
+    .segmentation-inspector-foot {
+      position: sticky;
+      bottom: calc(-1 * var(--space-4));
+      z-index: 1;
+      display: grid;
+      margin: auto calc(-1 * var(--space-4)) calc(-1 * var(--space-4));
+      background: var(--surface-0);
+    }
+    .segmentation-inspector-foot > .segmentation-save-bar {
+      position: static;
+      margin: 0;
+    }
+    .segmentation-inspector-foot__lines {
+      display: grid;
+      gap: 8px;
+      max-height: max(
+        96px,
+        calc((var(--seg-frame-end, 100vh) - var(--seg-setup-h, 0px)) / 3)
+      );
+      padding: var(--space-2) var(--space-4);
+      overflow: hidden auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .segmentation-inspector-foot .segmentation-message {
+      box-shadow: none;
+    }
+    /* keyboard focus does not end under the lines either */
+    .segmentation-editor__inspector-scroll:has(
+      .segmentation-inspector-foot__lines .segmentation-message
+    ) {
+      scroll-padding-bottom: calc(
+        60px +
+          max(
+            96px,
+            calc((var(--seg-frame-end, 100vh) - var(--seg-setup-h, 0px)) / 3)
+          )
+      );
+    }
+
+    /* Step 1: the camera tabs stand at the head of the frame column, in the
+       frame controls' row when both fit (--seg-head-need is what the row lacks:
+       the tabs, 30px, 552px for the controls with a five-digit frame count,
+       against the frame column's inner width); otherwise the controls take a
+       second row (36px more above the frame). The colour key moves to the head
+       of the object column. The tabs stay one instance outside the camera
+       editors, so the controls keep clear of them with a spacer of the tabs'
+       size, which use-side-layout-sizes.ts publishes. */
+    .segmentation-camera-tabs {
+      display: contents;
+    }
+    .segmentation-camera-tablist {
+      position: absolute;
+      top: var(--space-3);
+      left: calc(400px + var(--space-4));
+      /* above the camera editor's box, which is drawn over this spot */
+      z-index: 1;
+      max-width: calc(100% - 400px - 2 * var(--space-4));
+    }
+    .segmentation-camera-legend {
+      position: absolute;
+      top: var(--space-3);
+      left: var(--space-4);
+      justify-content: flex-end;
+      width: calc(400px - 2 * var(--space-4));
+      margin-left: 0;
+    }
+    .segmentation-camera-tabs
+      ~ .segmentation-camera-editor
+      .segmentation-editor {
+      --seg-head-need: calc(
+        var(--seg-tabs-w, 322px) + 30px + 552px - (100cqw - 432px)
+      );
+      /* 368px with one row (282px above the frame, 86px below), 404px with two */
+      --seg-frame-chrome: calc(
+        368px + clamp(0px, var(--seg-head-need) * 9999, 36px)
+      );
+    }
+    .segmentation-camera-tabs
+      ~ .segmentation-camera-editor
+      .segmentation-timeline__controls {
+      row-gap: 4px;
+    }
+    .segmentation-camera-tabs
+      ~ .segmentation-camera-editor
+      .segmentation-timeline__controls::before {
+      content: "";
+      flex: none;
+      width: clamp(
+        calc(var(--seg-tabs-w, 322px) + 24px),
+        var(--seg-head-need) * 9999,
+        100%
+      );
+      height: var(--seg-tabs-h, 43px);
+      margin-right: auto;
+    }
+    /* A notice goes under the tabs and the controls start their own row. */
+    .segmentation-camera-tabs
+      ~ .segmentation-camera-editor
+      .segmentation-editor
+      > :first-child:not(.segmentation-editor__body) {
+      margin-top: calc(
+        var(--space-3) + var(--seg-tabs-h, 43px) + var(--space-2)
+      );
+    }
+    .segmentation-camera-tabs
+      ~ .segmentation-camera-editor
+      .segmentation-editor:has(> :first-child:not(.segmentation-editor__body))
+      .segmentation-timeline__controls::before {
+      display: none;
+    }
+  }
+
+  /* Step 1: the settings sheet (template, representative episode, robot body)
+     is drawn at the head of the object column, under the colour key, its parts
+     stacked to 400px; it stays where it is in the DOM, before the editor sheet
+     (the unsaved-edit guard asks there, and the Tab order is the same as in the
+     stacked layout). The object column starts under it (--seg-setup-h,
+     published by use-side-layout-sizes.ts; 285px until then). The workbench
+     shell leaves the editor 1038px or more in a window this wide, so the editor
+     is side by side whenever this applies. */
+  .segmentation-step[data-editor-layout] {
+    --seg-setup-h: 285px;
+    position: relative;
+  }
+  .segmentation-step[data-editor-layout] > .segmentation-setup {
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    z-index: 1;
+    grid-template-columns: minmax(0, 1fr);
+    width: 399px;
+    padding: 36px 0 var(--space-3);
+    border: 0;
+    border-bottom: 1px solid var(--border-subtle);
+    border-radius: 0;
+    background: none;
+  }
+  .segmentation-step[data-editor-layout] .segmentation-setup__template {
+    max-width: none;
+    padding: 0 var(--space-4);
+  }
+  .segmentation-step[data-editor-layout] .segmentation-robot-body {
+    padding: var(--space-2) var(--space-4) 0;
+    border-left: 0;
+  }
+  .segmentation-step[data-editor-layout] .segmentation-robot-body__row {
+    row-gap: 2px;
+  }
+  .segmentation-step[data-editor-layout] .segmentation-robot-body__status {
+    margin-left: 0;
+  }
+}
+
+/* The stepping group: where in time, then the slider under the frame's
+   width. */
+.segmentation-timeline {
+  /* the info button stands as a button of its own (24px) */
+  --hint-box: 24px;
+  position: relative;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  isolation: isolate;
+}
+.segmentation-timeline__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.segmentation-timeline__label {
+  margin-right: -2px;
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-strong);
+}
+.segmentation-timeline__controls > .workbench-hint {
+  margin-right: 6px;
+}
+.segmentation-timeline__controls > .segmentation-timeline__step {
+  padding: 0 10px;
+}
+.segmentation-timeline__field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: var(--workbench-body);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* The frame number: 60px, right-aligned. Its arrows (type=number) take no
+   room of their own: they lie over the field's end, and the digits move
+   aside while the pointer or the focus is on the field. */
+.segmentation-timeline__field input {
+  position: relative;
+  width: 60px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.segmentation-timeline__field input::-webkit-inner-spin-button {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  bottom: 0;
+}
+.segmentation-timeline__field input:is(:hover, :focus) {
+  padding-right: 18px;
+  padding-left: 2px;
+}
+.segmentation-timeline__field > span:last-child {
+  margin: 0 6px 0 2px;
+}
+/* The frame slider takes 20px of the column (its 24px target reaches 4px
+   into the gap above); the hint ticks hang from the track in its last
+   10px. A tick lies over the slider so it can be pressed, except the one
+   on the shown frame: the thumb passes over that one. */
+.segmentation-timeline > .segmentation-range {
+  margin-top: -4px;
+}
+.segmentation-timeline__ticks {
+  position: absolute;
+  inset: auto 0 0;
+  height: 10px;
+  pointer-events: none;
+}
+.segmentation-timeline__tick {
+  position: absolute;
+  top: 0;
+  width: 4px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--text-faint);
+  transform: translateX(-50%);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.segmentation-timeline__tick[data-current] {
+  background: var(--accent);
+}
+.segmentation-timeline__tick[data-here] {
+  z-index: -1;
+  outline: 2px solid var(--accent-ring);
+  pointer-events: none;
+}
+/* another object's tick on a frame already marked: drawn, not a second
+   target over the first (frame-timeline.tsx) */
+.segmentation-timeline__tick[data-repeat] {
+  pointer-events: none;
+}
+/* A slider: a 4px track and a 16px primary thumb (the ticks assume the
+   16px thumb) in a 24px tall target. */
+.segmentation-range {
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+.segmentation-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--radius);
+  background: var(--border-input);
+}
+.segmentation-range::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  appearance: none;
+}
+.segmentation-range::-moz-range-track {
+  height: 4px;
+  border-radius: var(--radius);
+  background: var(--border-input);
+}
+.segmentation-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary);
+}
+/* Forced colours drop the drawn track and thumb: the native slider again. */
+@media (forced-colors: active) {
+  .segmentation-range {
+    appearance: auto;
+  }
+}
+
+/* The frame in its well (data-media-well, globals.css). */
+.segmentation-frame-well {
+  position: relative;
+  width: calc(var(--frame-w, 100%) + 16px);
+  max-width: 100%;
+}
+/* The named choice under the frame (Labeling tab with the candidates shown,
+   where a hint over the frame would cover them). */
+.segmentation-frame-hint {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-medium);
+}
+/* Clicks are refused until the named choice: the well's edge says so. */
+.segmentation-frame-well[data-blocked] {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.segmentation-canvas-scroll {
+  min-height: calc(var(--frame-w) / var(--frame-aspect));
+  overflow: auto;
+}
+/* Zoomed, the picture scrolls inside the frame's own box. */
+.segmentation-canvas-scroll[data-zoomed] {
+  height: calc(var(--frame-w) / var(--frame-aspect));
+}
+.segmentation-canvas-status {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--workbench-body);
+}
+/* The last sample's objects, above the frame and under the hints: each
+   filled in its 남길 / 제거할 colour at 36 %; the object open in the object
+   column also has a 2px outline on a 5px dark halo (the candidates' line
+   quality, so it reads on light and dark parts of the picture) and its name.
+   Nothing here takes the pointer, and a sample draws nothing else over the
+   frame. */
+.segmentation-canvas-fills {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.segmentation-canvas-fills > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.segmentation-canvas-fills > svg[data-kind="protect"] {
+  color: var(--seg-protect);
+}
+.segmentation-canvas-fills > svg[data-kind="replace"] {
+  color: var(--seg-replace);
+}
+.segmentation-canvas-fills > svg[data-sample-fill] path {
+  fill: currentColor;
+  fill-opacity: 0.36;
+}
+.segmentation-canvas-fills > svg[data-sample-outline] path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: square;
+}
+.segmentation-canvas-fills > svg[data-sample-outline] path:first-child {
+  stroke: var(--media-scrim);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+/* The name: 6px above the top-left corner of the mask's box. The row spans
+   the frame, so the spacer gives way and the top stops at 0 before the chip
+   would leave the frame. */
+.segmentation-canvas-fill-label {
+  position: absolute;
+  top: max(0px, calc(var(--label-y) - 26px));
+  right: 0;
+  left: 0;
+  display: flex;
+  height: 20px;
+}
+.segmentation-canvas-fill-label::before {
+  flex: 0 1 var(--label-x);
+  content: "";
+}
+.segmentation-canvas-fill-label > span {
+  display: inline-flex;
+  flex: none;
+  gap: 4px;
+  align-items: center;
+  max-width: 100%;
+  padding: 0 6px 0 4px;
+  overflow: hidden;
+  color: var(--on-media);
+  font-weight: var(--weight-strong);
+  font-size: var(--workbench-secondary);
+  line-height: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: var(--media-scrim);
+  border-radius: var(--radius);
+}
+/* The Instruction's candidates over the frame (Instruction tab, while the
+   list shows them): each outlined, a 1.5px light line on a 4px dark halo, so it
+   reads on light and dark parts of the picture; a chosen one is also tinted,
+   its line is thicker and its badge filled and ticked (not colour alone). The pointed one (list row or frame) gets
+   a 3px line, the rest step back. */
+.segmentation-candidate-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.segmentation-candidate-overlay > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.segmentation-candidate-overlay path {
+  fill: none;
+  stroke-linejoin: round;
+}
+.segmentation-candidate-overlay g > path:nth-last-child(2) {
+  stroke: var(--media-scrim);
+  stroke-width: 4;
+}
+.segmentation-candidate-overlay g > path:last-child {
+  stroke: var(--media-accent);
+  stroke-width: 1.5;
+}
+.segmentation-candidate-overlay g[data-chosen] > path:first-child {
+  fill: var(--media-accent);
+  fill-opacity: 0.45;
+  stroke: none;
+}
+.segmentation-candidate-overlay g[data-chosen] > path:last-child {
+  stroke-width: 2.5;
+}
+.segmentation-candidate-overlay g[data-on] > path:nth-last-child(2) {
+  stroke-width: 6;
+}
+.segmentation-candidate-overlay g[data-on] > path:last-child {
+  stroke: var(--on-media);
+  stroke-width: 3;
+}
+/* The Labeling tab (data-look="label"): no tint, so the pixels under a mask
+   stay visible where points go. Three states, by line and badge and not by
+   colour alone: not chosen = a 1px dashed line on a 3px halo at 80 %;
+   chosen = solid 2.5px on 5px, badge filled and ticked; the target (where the
+   corrections go) = a 3px light line on a 6px halo, badge also ringed. With
+   the open object's sample result on the frame (data-found) the chosen ones
+   are dashed too and thinner (target 2px, others 1.5px, on a 4px halo): they
+   are the masks as found, drawn under the result, whose solid line is the
+   sample's. */
+.segmentation-candidate-overlay[data-look="label"] g:not([data-chosen]) {
+  opacity: 0.8;
+}
+.segmentation-candidate-overlay[data-look="label"]
+  g:not([data-chosen])
+  > path:nth-last-child(2) {
+  stroke-width: 3;
+}
+.segmentation-candidate-overlay[data-look="label"]
+  g:not([data-chosen])
+  > path:last-child {
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+.segmentation-candidate-overlay[data-look="label"]
+  g[data-chosen]
+  > path:nth-last-child(2) {
+  stroke-width: 5;
+}
+.segmentation-candidate-overlay[data-look="label"]
+  g[data-target]
+  > path:nth-last-child(2) {
+  stroke-width: 6;
+}
+.segmentation-candidate-overlay[data-look="label"]
+  g[data-target]
+  > path:last-child {
+  stroke: var(--on-media);
+  stroke-width: 3;
+}
+.segmentation-candidate-overlay[data-found] g[data-chosen] > path:last-child {
+  stroke-width: 1.5;
+  stroke-dasharray: 7 4;
+}
+/* Drawn under the result then (frame-canvas.tsx): a halo no wider than the
+   result's 5px, so where the two edges agree only the result's line shows. */
+.segmentation-candidate-overlay[data-found]
+  g[data-chosen]
+  > path:nth-last-child(2) {
+  stroke-width: 4;
+}
+.segmentation-candidate-overlay[data-found] g[data-target] > path:last-child {
+  stroke-width: 2;
+}
+.segmentation-candidate-overlay[data-pointed] g:not([data-on]) {
+  opacity: 0.35;
+}
+.segmentation-candidate-badges[data-pointed] > :not([data-on]) {
+  opacity: 0.55;
+}
+.segmentation-candidate-overlay[data-pointed] g[data-chosen]:not([data-on]),
+.segmentation-candidate-badges[data-pointed] > [data-chosen]:not([data-on]) {
+  opacity: 0.75;
+}
+/* A number badge: centred on the spot candidate-overlay.tsx found for it,
+   beside its candidate and off the others. On the Instruction tab it takes no
+   pointer events (a press goes to the candidate under it); on the Labeling
+   tab it is a button (data-pickable) that makes its candidate the target.
+   Chosen: filled with the selection colour and ticked; the target and the
+   pointed one also ringed. */
+.segmentation-candidate-badges {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.segmentation-candidate-badges > * {
+  position: absolute;
+  top: var(--badge-y);
+  left: var(--badge-x);
+  width: var(--badge-w);
+  height: 18px;
+  padding: 0 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  color: var(--on-media);
+  font-weight: var(--weight-strong);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  text-align: center;
+  border: 1px solid var(--media-accent);
+  border-radius: var(--radius);
+  background: var(--media-scrim);
+  user-select: none;
+}
+.segmentation-candidate-badges > [data-chosen] {
+  color: var(--well);
+  background: var(--media-accent);
+}
+.segmentation-candidate-badges > :is([data-on], [data-target]) {
+  outline: 2px solid var(--on-media);
+  outline-offset: 1px;
+}
+.segmentation-candidate-badges[data-pickable] > button {
+  margin: 0;
+  font-family: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.segmentation-candidate-badges[data-pickable]
+  > button:not([data-target]):hover {
+  outline: 1px dashed var(--on-media);
+  outline-offset: 1px;
+}
+/* Pointing at a candidate on the frame: a press chooses it. */
+.segmentation-canvas-scroll [data-candidate-pointed] {
+  cursor: pointer;
+}
+/* Over the frame: dark in both themes. */
+.segmentation-canvas-loading {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  padding: 4px 10px;
+  color: var(--on-media);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--media-scrim);
+  font-size: var(--workbench-secondary);
+  pointer-events: none;
+}
+.segmentation-canvas-loading[data-tone="warn"] {
+  border-color: var(--warn);
+}
+
+/* The viewing group under the frame: zoom, hints, then the sample. The
+   buttons' look, hover and disabled state are the button recipe
+   (globals.css). */
+.segmentation-canvas-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+}
+.segmentation-canvas-tools > span:first-child {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-secondary);
+}
+.segmentation-canvas-tools > button {
+  min-width: 32px;
+  padding: 0 var(--space-2);
+}
+/* 축소 and 확대 are 32px squares */
+.segmentation-canvas-tools > button[aria-label] {
+  width: 32px;
+  padding: 0;
+}
+.segmentation-canvas-tools > button.segmentation-canvas-tools__fit {
+  padding: 0 10px;
+}
+.segmentation-canvas-tools output {
+  min-width: 40px;
+  color: var(--text-primary);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.segmentation-canvas-tools > label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: var(--weight-regular);
+}
+.segmentation-canvas-tools > output + button + button + label {
+  margin-left: 10px;
+}
+.segmentation-canvas-tools__end {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+/* Shown only after a sample: a line of its own under the viewing row. */
+.segmentation-canvas-tools > .segmentation-canvas-tools__mask {
+  flex: 1 0 100%;
+}
+.segmentation-sample-status {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-edit-notice {
+  display: grid;
+  gap: 8px;
+  padding: var(--space-2) var(--space-4);
+  color: var(--text-primary);
+  border-radius: var(--radius-sheet);
+  background: var(--info-soft);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-edit-notice[data-tone="warn"] {
+  background: var(--warn-soft);
+}
+.segmentation-edit-notice[data-tone="danger"] {
+  background: var(--danger-soft);
+}
+.segmentation-edit-notice p {
+  margin: 0;
+  color: var(--text-muted);
+}
+/* The editor's and the batch screen's status line. Failures read red by how
+   they were set, not by their words. */
+.segmentation-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+  color: var(--text-primary);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sheet);
+  background: var(--surface-0);
+  box-shadow: var(--shadow-float);
+  font-size: var(--workbench-secondary);
+}
+/* [role] outweighs the light theme's muted paragraph default. */
+.segmentation-message[role] > p {
+  flex: 1;
+  /* a long unbroken run wraps; the line never widens the page */
+  min-width: 0;
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding-top: 4px;
+  color: inherit;
+  white-space: pre-line;
+}
+.segmentation-message[role="alert"] {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+/* Icon + words: info for a notice, the alert mark for a failure. */
+.segmentation-message > svg {
+  flex: none;
+  margin-top: 6px;
+  color: var(--info);
+}
+.segmentation-message[role="alert"] > svg {
+  color: var(--danger);
+}
+/* The editor's line stays in view at the bottom while its long panel
+   scrolls (inside the workflow the editor on screen uses the dock below). */
+.segmentation-message--sticky {
+  position: sticky;
+  bottom: 12px;
+  z-index: var(--z-sticky);
+}
+/* The batch screen's dock: the editor on screen's line above the screen's
+   own, both in view at the bottom while a long step scrolls. It
+   takes no room while neither shows. */
+.segmentation-message-dock {
+  position: sticky;
+  bottom: 12px;
+  z-index: var(--z-sticky);
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+.segmentation-message-dock:not(:has(.segmentation-message)),
+.segmentation-message-dock__editor:empty {
+  display: none;
+}
+.segmentation-edit-notice__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.segmentation-edit-notice__actions details summary {
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.segmentation-edit-notice__actions details[open] summary {
+  margin-bottom: 8px;
+}
+.segmentation-stale-objects,
+.segmentation-stored-edits {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.segmentation-stale-objects li {
+  color: var(--text-muted);
+}
+.segmentation-stored-edits li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.segmentation-stored-edits li > span {
+  flex: 1 1 220px;
+  color: var(--text-muted);
+}
+/* Object chips: one 48px row each, the 남김/제거 colour, the name over what
+   it is made of (both from the same x), the chosen one's check; the chosen
+   one is the selected recipe. Height, not min-height: the shared 32px
+   control rule outweighs a min-height here. */
+.segmentation-object-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.workbench-button.segmentation-object-chip {
+  display: grid;
+  flex: 1 1 100%;
+  grid-template-columns: 12px minmax(0, 1fr) 16px;
+  align-content: center;
+  align-items: center;
+  justify-items: start;
+  gap: 0 10px;
+  min-width: 0;
+  height: 48px;
+  padding: 4px 12px;
+  text-align: left;
+}
+.segmentation-object-chips > .workbench-button:not(.segmentation-object-chip),
+.segmentation-object-chips > .segmentation-import-object {
+  margin-top: 4px;
+}
+.segmentation-object-chips > .segmentation-import-object {
+  margin-left: auto;
+}
+.segmentation-object-chip__check {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  visibility: hidden;
+  color: var(--accent);
+}
+.segmentation-object-chip[aria-pressed="true"]
+  .segmentation-object-chip__check {
+  visibility: visible;
+}
+.segmentation-object-chip[aria-pressed="true"]
+  .segmentation-object-chip__label {
+  font-weight: var(--weight-strong);
+}
+/* The colour and the name are the chip's own grid items. */
+.segmentation-object-chip__name {
+  display: contents;
+}
+.segmentation-object-chip__name .segmentation-kind {
+  grid-column: 1;
+  grid-row: 1;
+}
+/* The name itself: the one that ends in "…". */
+.segmentation-object-chip__label {
+  grid-column: 2;
+  grid-row: 1;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.segmentation-object-chip__facts {
+  display: block;
+  grid-column: 2;
+  grid-row: 2;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-secondary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.segmentation-carry[data-carry="episode"] {
+  color: var(--warn);
+}
+/* Totals of the camera's objects against the server's limits. */
+.segmentation-usage {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--workbench-body);
+  line-height: var(--line-text);
+  font-variant-numeric: tabular-nums;
+}
+/* The totals line ends in the folded 고급 (추적 방식, 후보 선택): closed it adds
+   no height (its 32px row sits in the 20px line); open it takes the line
+   under the totals. */
+.segmentation-usage-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
+  min-width: 0;
+  min-height: 20px;
+}
+.segmentation-object-advanced {
+  min-width: 0;
+  margin-left: auto;
+}
+.segmentation-object-advanced > summary {
+  margin: -6px -8px -6px 0;
+}
+.segmentation-object-advanced[open] {
+  flex-basis: 100%;
+  margin-left: 0;
+}
+.segmentation-object-advanced[open] > summary {
+  display: inline-flex;
+  margin: 2px -8px 0 -5px;
+}
+.segmentation-object-advanced__fields {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 4px 0 0;
+  border: 0;
+}
+.segmentation-usage[data-level="near"] {
+  color: var(--warn);
+}
+.segmentation-usage:is([data-level="over"], [data-level="apply"]) {
+  color: var(--danger);
+  font-weight: var(--weight-strong);
+}
+.segmentation-dropped-candidates {
+  margin: 0 0 8px;
+  padding: var(--space-2) var(--space-4);
+  color: var(--text-muted);
+  border-radius: var(--radius-sheet);
+  background: var(--info-soft);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-import-object {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-secondary);
+}
+.segmentation-import-object select {
+  width: 108px;
+}
+
+/* The object form under the chips (a rule above it, no card of its own). */
+.segmentation-object-form {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+/* The name beside the keep / remove switch (stacked where they do not fit). */
+.segmentation-object-form__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.segmentation-object-form__head > .segmentation-field {
+  flex: 1 1 200px;
+}
+/* Keep or remove: one outlined switch (the segmented recipe), a colour in
+   each half and a check in the chosen one (aria-pressed). */
+.segmentation-object-kind {
+  flex: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.segmentation-object-kind > legend {
+  margin-bottom: 4px;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-secondary);
+  white-space: nowrap;
+}
+.segmentation-object-kind__switch > button:not([aria-pressed="true"]) > svg {
+  display: none;
+}
+.segmentation-object-kind__switch > button:disabled {
+  cursor: not-allowed;
+}
+/* The object's other buttons (되돌리기, 다시 실행, 객체 복제, 객체 삭제). */
+.segmentation-object-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* 저장 and 취소 at the foot of the object column, in view whatever is above
+   them (a long candidate list): the foot of the column's box where it
+   scrolls by itself, the foot of the window where the column is stacked
+   under the frame. The negative bottom and margins take back the column's
+   own padding, so nothing shows beside or under the bar. */
+.segmentation-save-bar {
+  position: sticky;
+  bottom: calc(-1 * var(--space-4));
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 calc(-1 * var(--space-4)) calc(-1 * var(--space-4));
+  padding: 10px var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+  background: var(--surface-0);
+}
+/* 객체 복제 and 객체 삭제 at the row's end */
+.segmentation-object-actions__end {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+/* A label word over its field. */
+.segmentation-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-secondary);
+}
+.segmentation-field__help {
+  color: var(--text-muted);
+  font-weight: var(--weight-regular);
+}
+/* A label with its info button on one line, and a label that ends in "…". */
+.segmentation-field__label {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.segmentation-field__label > label,
+.segmentation-field__text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* Words typed or chosen are regular; the label over them is medium. */
+.segmentation-workflow :is(input, select, textarea) {
+  font-weight: var(--weight-regular);
+}
+.segmentation-editor :is(input, select, textarea).workbench-input:disabled {
+  cursor: not-allowed;
+  color: var(--text-disabled);
+  border-color: var(--border-disabled);
+}
+/* The editor's underline tabs (Instruction / Labeling). */
+.segmentation-editor-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+/* The Instruction panel: the words on a line of their own, the score and the
+   search on the next, everything else on lines of its own. */
+.segmentation-instruction-panel:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(112px, max-content) auto minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-3) var(--space-2);
+  min-width: 0;
+}
+/* The score column is as wide as its label (wider type on touch), never as
+   wide as a number field would be by itself. */
+.segmentation-instruction-panel__score > input {
+  contain: inline-size;
+}
+.segmentation-instruction-panel > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+}
+.segmentation-instruction-panel > .segmentation-instruction-panel__text {
+  grid-area: 1 / 1 / auto / -1;
+}
+.segmentation-instruction-panel > .segmentation-instruction-panel__score {
+  grid-area: 2 / 1;
+}
+.segmentation-instruction-panel > .segmentation-instruction-panel__find {
+  grid-area: 2 / 2;
+}
+.segmentation-instruction-panel > .workbench-button {
+  justify-self: start;
+}
+/* A found candidate: its checkbox, a 96px context photo (cut from the frame
+   with the candidate outlined; 96x72, 72x96 for a portrait camera), its name
+   and score. A checked row has the selected look (globals.css), like a chosen
+   tile of step 3; the row the pointer is on (here or on the frame) has the
+   hover fill. */
+.segmentation-instruction-candidate {
+  display: grid;
+  grid-template-columns: 16px 96px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+  min-height: 80px;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.segmentation-instruction-panel
+  > .segmentation-instruction-candidate
+  + .segmentation-instruction-candidate {
+  margin-top: -10px;
+}
+.segmentation-instruction-candidate[data-pointed]:not(:has(input:checked)) {
+  background: var(--btn-hover);
+}
+.segmentation-instruction-candidate > input[type="checkbox"] {
+  margin: 0;
+}
+.segmentation-instruction-candidate > img {
+  justify-self: center;
+  width: auto;
+  max-width: 96px;
+  height: auto;
+  max-height: 96px;
+  border-radius: var(--radius-mark);
+  background: var(--well);
+}
+/* The Labeling panel: one group per tool, its name in a 44px column and
+   its tools in rows beside it. */
+.segmentation-labeling-panel:not([hidden]) {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.segmentation-tool-group {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 0 52px;
+  border: 0;
+}
+.segmentation-tool-group > legend {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  padding: 0;
+  color: var(--text-primary);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-strong);
+  line-height: var(--control-h);
+}
+.segmentation-tool-group > .segmentation-field {
+  flex: 1 1 112px;
+}
+.segmentation-tool-group > ol {
+  flex-basis: 100%;
+}
+.segmentation-tool-group > ol:empty {
+  display: none;
+}
+/* Words that act: a link to another page, or a small action in a line.
+   24px tall at least (44px on touch). */
+.segmentation-link,
+.segmentation-link-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0;
+  color: var(--accent);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: var(--weight-medium);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.segmentation-link:hover,
+.segmentation-link-button:hover:not(:disabled) {
+  text-decoration-thickness: 2px;
+}
+.segmentation-link-button {
+  justify-self: start;
+}
+.segmentation-link-button:disabled {
+  cursor: not-allowed;
+  color: var(--text-disabled);
+}
+@media (pointer: coarse), (max-width: 900px) {
+  .segmentation-link,
+  .segmentation-link-button {
+    min-height: var(--control-h-touch);
+  }
+}
+/* A heading with its one line (the review editor's apply section). */
+.segmentation-section-title h2 {
+  color: var(--text-primary);
+  font-size: var(--workbench-section);
+  font-weight: var(--weight-strong);
+}
+.segmentation-section-title p {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-carry-note {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  color: var(--text-muted);
+  border-radius: var(--radius-sheet);
+  background: var(--warn-soft);
+  font-size: var(--workbench-secondary);
+}
+.segmentation-leave-dialog p {
+  margin: 12px 0 18px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.segmentation-leave-dialog p.segmentation-leave-dialog__failure {
+  padding: var(--space-2) var(--space-4);
+  color: var(--text-primary);
+  border-radius: var(--radius-sheet);
+  background: var(--danger-soft);
+  font-weight: var(--weight-strong);
+}
+.segmentation-leave-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}

@@ -1,0 +1,22 @@
+# Build context of the web image (Dockerfile). The backend images build from backend/.
+.git
+.gitignore
+.env
+.env.*
+.next
+.runtime
+.venv
+.vscode
+.idea
+.DS_Store
+*.log
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+node_modules
+out
+README.md
+backend
+deploy
+docs
+scripts

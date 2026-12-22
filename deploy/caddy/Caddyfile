@@ -1,0 +1,43 @@
+{
+	admin off
+	default_sni {$DATASETUI_HOST}
+	skip_install_trust
+}
+
+http://{$DATASETUI_HOST} {
+	redir https://{$DATASETUI_HOST}{uri} 308
+}
+
+https://{$DATASETUI_HOST} {
+	tls internal
+	encode zstd gzip
+	rewrite / /library
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "same-origin"
+	}
+
+	# Liveness of the api container.
+	@api_health path /api/health
+	handle @api_health {
+		reverse_proxy api:7861
+	}
+
+	# The workbench API.
+	@workbench_api path /api/v1/*
+	handle @workbench_api {
+		reverse_proxy api:7861
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

@@ -1,0 +1,4828 @@
+@import "tailwindcss";
+
+/* ── Block A: colour and glass tokens, dark theme ────────────────────
+   The light values live in the first html[data-theme="light"] block of
+   theme.css. A value holds no semicolon and no closing brace (the
+   contrast test reads this block as text). */
+:root {
+  /* ground, sheets, fields */
+  --bg: #0d0f17;
+  --surface-0: #1b1e2d;
+  --surface-1: #222638;
+  --surface-2: #272c48;
+  --field: #11131d;
+  --btn: #272b42;
+  --btn-hover: #31364f;
+  --tag: #323860;
+  --track: #33384f;
+  --well: #000000;
+  --border-subtle: #2c3046;
+  --border-strong: #363c5c;
+  /* outline of sheets, lists and badges: --border-strong here, the
+     separation line (--border-subtle) in the light theme */
+  --border-card: #363c5c;
+  /* edge of inputs, selects and buttons: 3:1 against every surface */
+  --border-input: #767b9b;
+  --border-disabled: #33384f;
+
+  /* ink */
+  --text-primary: #eceef7;
+  --text-muted: #b9bdd6;
+  --text-faint: #9ca1be;
+  --text-disabled: #5e6382;
+
+  /* accent and the primary action */
+  --accent: #aeb5ee;
+  --accent-soft: rgba(174, 181, 238, 0.2);
+  --accent-ring: rgba(174, 181, 238, 0.55);
+  --select-bg: rgba(174, 181, 238, 0.32);
+  --primary: #a9b0e6;
+  --primary-hover: #bec4ef;
+  --on-primary: #12152a;
+  --primary-line: rgba(18, 21, 42, 0.28);
+
+  /* status: a status always carries a word too */
+  --ok: #6fd3a0;
+  --ok-soft: #12301f;
+  --warn: #e2bc6a;
+  --warn-soft: #33270e;
+  --danger: #ff9a8f;
+  --danger-soft: #3a1614;
+  /* a danger answer's fill: --danger at 10% (hover 16%) on --surface-0 */
+  --danger-answer: #322a37;
+  --danger-answer-hover: #3f323d;
+  --info: #8fb4ff;
+  --info-soft: #1b2d55;
+  --info-fill: #6f9bf5;
+  /* the line around an info notice: drawn in the dark theme, none in the
+     light one (theme.css) */
+  --info-edge: #2f4580;
+
+  /* Flagged episodes on every screen. Orange is reserved for them (two chart
+     lines are the exceptions, see theme.css); destructive actions use
+     --danger. */
+  --flag: #ff9a3d;
+
+  /* the mark: a navy tile with one red dot, nothing else is that red */
+  --brand-red: #dc3d31;
+  --mark: #e9ebf8;
+  --mark-ink: #1b1e2d;
+
+  /* scrollbar thumb: findable on --bg without competing with content */
+  --scrollbar-thumb: rgba(236, 238, 247, 0.24);
+  --scrollbar-thumb-hover: rgba(236, 238, 247, 0.38);
+  --scrim: rgba(4, 5, 10, 0.7);
+
+  /* segmentation object kinds (남길/제거): drawn over frames and videos and
+     in their legends, the same in both themes */
+  --seg-protect: #b44bff;
+  --seg-replace: #ff4a5c;
+
+  /* the ground's wash and the frosted panes (four places, see
+     docs/design-system.md) */
+  --wash: radial-gradient(
+    130% 110% at 4% -6%,
+    rgba(84, 94, 172, 0.58) 0%,
+    rgba(131, 137, 171, 0.2) 36%,
+    rgba(131, 137, 171, 0) 74%
+  );
+  --glass: rgba(44, 49, 82, 0.66);
+  --glass-solid: #242840;
+  --glass-filter: blur(14px) saturate(1.5) contrast(0.6) brightness(0.62);
+  --glass-edge:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --glass-line: rgba(255, 255, 255, 0.16);
+  --shadow-float:
+    0 2px 8px -2px rgba(0, 0, 0, 0.5), 0 14px 32px -14px rgba(0, 0, 0, 0.8);
+  --on-glass: #f1f2fa;
+  --on-glass-2: #c3c7de;
+  --on-glass-disabled: #7c82a0;
+  --numeral: #bec4ef;
+  --nav-hover: rgba(255, 255, 255, 0.07);
+  --nav-current: rgba(174, 181, 238, 0.2);
+  --step-current: rgba(13, 15, 23, 0.42);
+  --gate-bg: rgba(13, 15, 23, 0.3);
+  --gate-line: rgba(255, 255, 255, 0.3);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23B9BDD6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+
+  --radius: 8px;
+}
+
+/* ── Block B: scale, the same in both themes ─────────────────────── */
+:root {
+  --radius-pane: 16px;
+  --radius-sheet: 12px;
+  --radius-mark: 2px;
+
+  --rail-w: 256px;
+  --shell-gap: 12px;
+  --band-h: 72px;
+  --band-top: 12px;
+  --sheet-pad: 16px 20px;
+  --stack-gap: 12px;
+  --side-w: 360px;
+  --main-max: 1680px;
+  --notice-h: 0px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  --control-h: 32px;
+  --control-h-touch: 44px;
+  --nav-h: 36px;
+  --row-h: 40px;
+  --head-h: 36px;
+  /* the library's selection bar, pinned above the list head */
+  --selection-h: 44px;
+  --tab-h: 44px;
+  --next-h: 40px;
+
+  --workbench-secondary: 12px;
+  --workbench-body: 14px;
+  --workbench-section: 16px;
+  --workbench-metric: 16px;
+  --workbench-title: 20px;
+  --workbench-numeral: 52px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-strong: 600;
+  --weight-title: 650;
+  --weight-numeral: 700;
+  --line-tight: 1.25;
+  --line-body: 1.45;
+  /* 14px text on a whole 20px line: body text and the label of a control
+     (calc(20 / 14) lays out 19.98px and sets the text 1px high) */
+  --line-text: 1.4286;
+  /* 12px text sits on a 16px line (it would inherit 17.14px from body) */
+  --line-secondary: calc(16 / 12);
+
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --z-sticky: 5;
+  --z-band: 20;
+  --z-notice: 30;
+  --z-hint: 40;
+  --z-rail: 40;
+  --z-popover: 60;
+  --z-scrim: 65;
+  --z-drawer: 70;
+  --z-drawer-popover: 75;
+  --z-toast: 80;
+
+  /* media is dark in both themes: captions and pills over frames */
+  --on-media: #ffffff;
+  --media-scrim: rgb(2 6 23 / 85%);
+  /* the selection colour over a frame: the dark theme's accent in both */
+  --media-accent: #aeb5ee;
+}
+
+@media (max-width: 1340px) {
+  :root {
+    --side-w: 320px;
+  }
+}
+
+/* Frosted panes fall back to the solid pane colour without a filter: no
+   backdrop-filter support, the person's setting, or a slow renderer
+   (data-glass="off", set before paint by THEME_BOOTSTRAP, src/lib/theme.ts). */
+:root[data-glass="off"] {
+  --glass: var(--glass-solid);
+  --glass-filter: none;
+}
+@supports not (
+  (backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))
+) {
+  :root:root {
+    --glass: var(--glass-solid);
+    --glass-filter: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root:root {
+    --glass: var(--glass-solid);
+    --glass-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  :root:root {
+    --glass: Canvas;
+    --glass-edge: CanvasText;
+    --glass-filter: none;
+  }
+}
+
+/* ── Block C: Tailwind names re-pointed to the tokens ────────────── */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface-0: var(--surface-0);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-accent: var(--accent);
+  --color-flag: var(--flag);
+  --font-sans:
+    var(--font-inter), var(--font-noto-kr), "Noto Sans KR", "Noto Sans CJK KR",
+    "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-mono:
+    ui-monospace, "SFMono-Regular", Menlo, Consolas, "D2Coding",
+    "NanumGothicCoding", monospace;
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius-sheet);
+  /* washes and hairlines: N% of ink, right in both themes */
+  --color-white: var(--text-primary);
+  /* three text levels: 100/200 ink, 300/400 ink-2, 500/600 ink-3 */
+  --color-slate-100: var(--text-primary);
+  --color-slate-200: var(--text-primary);
+  --color-slate-300: var(--text-muted);
+  --color-slate-400: var(--text-muted);
+  --color-slate-500: var(--text-faint);
+  --color-slate-600: var(--text-faint);
+  --color-slate-700: var(--border-strong);
+  --color-cyan-200: var(--accent);
+  --color-cyan-300: var(--accent);
+  --color-cyan-400: var(--accent);
+  --color-cyan-500: var(--primary);
+  --color-green-400: var(--ok);
+  --color-yellow-400: var(--warn);
+  --color-red-300: var(--danger);
+  --color-red-400: var(--danger);
+  --color-blue-400: var(--chart-series-2);
+  --color-zinc-400: var(--text-muted);
+  /* token utilities for new code */
+  --color-ink: var(--text-primary);
+  --color-ink-2: var(--text-muted);
+  --color-ink-3: var(--text-faint);
+  --color-line: var(--border-subtle);
+  --color-edge: var(--border-input);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-well: var(--well);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+}
+
+/* ── Base ────────────────────────────────────────────────────────── */
+html {
+  font-size: 16px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+  /* unitless, so larger text keeps its own line height */
+  line-height: var(--line-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--select-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Lucide icons are drawn on a 24-unit grid (their stroke-width attribute is
+   2). 2.25 units is a 1.5px line at 16px, 1.88px at 20px: the weight of the
+   16-unit drawings the select chevron uses. */
+:where(svg[stroke-linejoin="round"]) {
+  stroke-width: 2.25;
+}
+
+/* An alert without a colour of its own reads as an error, in both themes.
+   In the base layer: any component class or Tailwind utility keeps its own
+   tone. */
+@layer base {
+  :where([role="alert"]) {
+    color: var(--danger);
+  }
+  /* Emphasis is one step, not "bolder" (700, or 900 inside a title). */
+  b,
+  strong {
+    font-weight: var(--weight-strong);
+  }
+  /* A Lucide icon in the workbench is 16px unless a rule or a utility sizes
+     it (react-icons draws 1em: 14px in body text, 12px in a caption). */
+  :where(.workbench-shell, .profile-dialog, .job-notices)
+    :where(svg[viewBox="0 0 24 24"][stroke-linejoin="round"]) {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+  /* A check box or radio in the workbench is 16px unless a rule sizes it
+     (the browser draws 13px). Its tick colour is in the recipes below. */
+  :where(.workbench-shell, .profile-dialog, .job-notices)
+    :where(input[type="checkbox"], input[type="radio"]) {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Open select lists get solid theme colours: some closed boxes are
+   transparent or translucent, and the list would inherit that. */
+option,
+optgroup {
+  background-color: var(--field);
+  color: var(--text-primary);
+}
+option:disabled {
+  color: var(--text-disabled);
+}
+/* A disabled select says so (preflight keeps its full colour). */
+select:disabled {
+  cursor: not-allowed;
+  color: var(--text-disabled);
+  border-color: var(--border-disabled);
+}
+
+/* Numeric readouts always use tabular figures so rows don't jitter. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar: thin, subtle, matches the surface palette. */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+  background-clip: padding-box;
+}
+/* Firefox has no ::-webkit-scrollbar. Chromium must not get scrollbar-color:
+   it would replace the thin bars above with standard ones. */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+}
+
+/* Pop animation for dropdowns: anchors at top-right and scales up
+   slightly while fading in. */
+@keyframes menuPop {
+  from {
+    opacity: 0;
+    transform: translateY(-2px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-menu-pop {
+  animation: menuPop var(--motion-fast) var(--motion-ease) forwards;
+  transform-origin: top right;
+}
+
+/* ── Recipes ─────────────────────────────────────────────────────────
+   One look per family. A rule marked "recipe: <group>" lists the members of the
+   group; only this section may declare their look. Members are wrapped in
+   :where() so a per-screen rule wins over the shared look
+   (style-rules.test.ts, "recipe membership"). The tone and variant rules
+   after each group are part of the recipe. */
+
+/* Viewer helper panels: .panel is a sheet, .panel-raised floats. No
+   padding of their own (the viewer's utilities set it). */
+.panel {
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sheet);
+  background: var(--surface-0);
+}
+.panel-raised {
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius);
+  background: var(--surface-0);
+  box-shadow: var(--shadow-float);
+}
+
+/* recipe: sheet */
+:where(
+  .dataset-validation-summary,
+  .dataset-source-details,
+  .dataset-facts,
+  .dataset-recent-jobs,
+  .dataset-next-actions,
+  .dataset-derived,
+  .dataset-overview-missing,
+  .jobs-sheet,
+  .merge-picker,
+  .merge-layout ~ .merge-job-list,
+  .delivery-grid ~ .merge-job-list,
+  .curation-ledger,
+  .curation-builder,
+  .curation-recipes,
+  .delivery-card,
+  .delivery-dataset-picker,
+  .hf-dataset-card,
+  .generic-job-progress,
+  .merge-job-progress,
+  .validation-form,
+  .validation-history,
+  .merge-card,
+  .resource-scheduler-status,
+  .segmentation-output-card,
+  .profile-card,
+  .profile-archive,
+  .library-sheet,
+  .hf-search,
+  .hf-viewer-sheet
+) {
+  padding: var(--sheet-pad);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sheet);
+  background: var(--surface-0);
+}
+
+/* recipe: button */
+.workbench-button,
+.icon-button,
+:where(
+  .dataset-delete-disclosure > div button,
+  .dataset-trash-panel li button,
+  .dataset-delete-trigger,
+  .curation-relative-toolbar button,
+  .curation-error button,
+  .curation-recipe-list button,
+  .curation-run-button,
+  .job-cancel-control__trigger,
+  .job-cancel-control__confirm-button,
+  .job-cancel-control__keep-button,
+  .segmentation-canvas-tools button,
+  .segmentation-timeline__step
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* an icon sits 6px from its words */
+  gap: 6px;
+  min-height: var(--control-h);
+  padding: 0 var(--space-3);
+  color: var(--text-primary);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius);
+  background: var(--btn);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-medium);
+  /* the label sits where body text would (1.25 set it 1px high in a 32px
+     button); a label that wraps keeps the text's line */
+  line-height: var(--line-text);
+  transition:
+    background-color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+
+.icon-button {
+  width: var(--control-h);
+  flex: none;
+  padding: 0;
+  color: var(--text-muted);
+}
+
+.workbench-button:hover:not(:disabled),
+.icon-button:hover:not(:disabled),
+:where(
+  .dataset-delete-disclosure > div button,
+  .dataset-trash-panel li button,
+  .dataset-delete-trigger,
+  .curation-relative-toolbar button,
+  .curation-error button,
+  .curation-recipe-list button,
+  .job-cancel-control__keep-button,
+  .segmentation-canvas-tools button,
+  .segmentation-timeline__step
+):where(:hover:not(:disabled)) {
+  color: var(--text-primary);
+  background: var(--btn-hover);
+}
+
+/* quiet: a secondary action in a row or a list, no box until hovered */
+.workbench-button--quiet,
+.icon-button--quiet,
+:where(.dataset-delete-trigger, .curation-recipe-list button) {
+  color: var(--text-muted);
+  border-color: transparent;
+  background: transparent;
+}
+.workbench-button--quiet:hover:not(:disabled),
+.icon-button--quiet:hover:not(:disabled),
+:where(.dataset-delete-trigger, .curation-recipe-list button):where(
+  :hover:not(:disabled)
+) {
+  color: var(--text-primary);
+  background: var(--nav-hover);
+}
+
+.workbench-button--primary,
+:where(.curation-run-button) {
+  color: var(--on-primary);
+  border-color: var(--primary);
+  background: var(--primary);
+  font-weight: var(--weight-strong);
+}
+
+.workbench-button--primary:hover:not(:disabled),
+:where(.curation-run-button):where(:hover:not(:disabled)) {
+  color: var(--on-primary);
+  border-color: var(--primary-hover);
+  background: var(--primary-hover);
+}
+
+.workbench-button--danger,
+:where(.job-cancel-control__trigger) {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.workbench-button--danger:hover:not(:disabled),
+:where(.job-cancel-control__trigger):where(:hover:not(:disabled)) {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+/* A danger answer on a red-tinted question: an opaque fill, so the red
+   text keeps 4.5:1 in both themes (theme-contrast.test.ts). */
+.dataset-delete-disclosure__confirm,
+.job-cancel-control__confirm-button,
+.validation-run-card__confirm-button {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: var(--danger-answer);
+}
+.dataset-delete-disclosure__confirm:hover:not(:disabled),
+.job-cancel-control__confirm-button:hover:not(:disabled),
+.validation-run-card__confirm-button:hover:not(:disabled) {
+  color: var(--danger);
+  background: var(--danger-answer-hover);
+}
+
+/* A toggle that is on (aria-pressed) and not drawn as primary, e.g. the
+   segmentation 원본/마스크 views, 남길/제거 target and the 제외 brush. */
+.workbench-button[aria-pressed="true"]:not(.workbench-button--primary) {
+  color: var(--text-primary);
+  border-color: var(--accent);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.workbench-button--danger[aria-pressed="true"]:not(.workbench-button--primary) {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+.workbench-button:disabled,
+.icon-button:disabled,
+:where(
+  .dataset-delete-disclosure > div button,
+  .dataset-trash-panel li button,
+  .dataset-delete-trigger,
+  .curation-relative-toolbar button,
+  .curation-error button,
+  .curation-recipe-list button,
+  .job-cancel-control__trigger,
+  .job-cancel-control__confirm-button,
+  .job-cancel-control__keep-button,
+  .segmentation-canvas-tools button,
+  .segmentation-timeline__step
+):disabled {
+  cursor: not-allowed;
+  color: var(--text-disabled);
+  border-color: var(--border-disabled);
+  background: transparent;
+}
+.workbench-button--quiet:disabled,
+.icon-button--quiet:disabled {
+  border-color: transparent;
+}
+.workbench-button[aria-pressed="true"]:disabled:not([aria-busy="true"]) {
+  color: var(--text-disabled);
+  border-color: var(--text-disabled);
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Busy (aria-busy, with a spinner and "처리 중…") is not unavailable: keep
+   the button at full colour so it does not look stopped. */
+.workbench-button[aria-busy="true"]:disabled {
+  cursor: progress;
+  color: var(--text-primary);
+  border-color: var(--border-input);
+  background: var(--btn);
+}
+.workbench-button--primary[aria-busy="true"]:disabled {
+  color: var(--on-primary);
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+/* recipe: field */
+.workbench-input,
+:where(
+  .library-search input,
+  .library-select select,
+  .jobs-scope select,
+  .hf-revision-field select,
+  .hf-delete-confirm input,
+  .dataset-bulk-dialog__confirm input,
+  .dataset-delete-disclosure input,
+  .curation-split-controls input[type="number"],
+  .curation-trim-fields input:not([type="checkbox"], [type="radio"]),
+  .curation-trim-fields textarea,
+  .curation-trim-fields select,
+  .curation-output-name input,
+  .curation-relative-chunk input,
+  .curation-explicit-field textarea,
+  .curation-trim-preview__controls input,
+  .delivery-dataset-picker select,
+  .delivery-field input,
+  .delivery-field select,
+  .validation-form__fields select,
+  .validation-conversion input,
+  .dataset-picker select,
+  .workbench-rail__dataset select,
+  .workbench-rail__filter,
+  .segmentation-fields select,
+  .segmentation-fields input:not([type="checkbox"], [type="radio"]),
+  .segmentation-batch-select select,
+  .segmentation-episode-picker input,
+  .segmentation-review-filters select,
+  .segmentation-import-object select,
+  .segmentation-output-card select
+) {
+  min-height: var(--control-h);
+  padding: 0 10px;
+  color: var(--text-primary);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius);
+  background: var(--field);
+  font-size: var(--workbench-body);
+  /* what is typed or chosen reads at 400, whatever its label's weight */
+  font-weight: var(--weight-regular);
+}
+
+.workbench-input::placeholder {
+  color: var(--text-faint);
+}
+
+:where(
+  .library-search input,
+  .hf-delete-confirm input,
+  .dataset-bulk-dialog__confirm input,
+  .dataset-delete-disclosure input,
+  .curation-trim-fields input,
+  .curation-trim-fields textarea,
+  .curation-output-name input,
+  .curation-relative-chunk input,
+  .curation-explicit-field textarea,
+  .curation-trim-preview__controls input,
+  .delivery-field input,
+  .validation-conversion input,
+  .segmentation-fields input,
+  .segmentation-episode-picker input
+)::placeholder {
+  color: var(--text-faint);
+}
+
+.workbench-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* a search field draws its magnifier inside, on the left */
+:where(.library-search input) {
+  padding-left: 34px;
+}
+/* the rail's filter and select sit 8px in, like the rail's rows */
+:where(.workbench-rail__filter) {
+  padding-left: 30px;
+}
+
+/* a text area keeps its lines off the edge */
+:where(.curation-trim-fields textarea, .curation-explicit-field textarea) {
+  padding: 6px 10px;
+}
+
+:where(
+  .hf-revision-field select,
+  .hf-delete-confirm input,
+  .dataset-bulk-dialog__confirm input,
+  .dataset-delete-disclosure input,
+  .curation-split-controls input[type="number"],
+  .curation-trim-fields input:not([type="checkbox"], [type="radio"]),
+  .curation-trim-fields textarea,
+  .curation-trim-fields select,
+  .curation-output-name input,
+  .curation-relative-chunk input,
+  .delivery-dataset-picker select,
+  .delivery-field input,
+  .delivery-field select
+):disabled {
+  cursor: not-allowed;
+  color: var(--text-disabled);
+  border-color: var(--border-disabled);
+}
+
+/* Native selects draw the theme's chevron. Above the per-screen field
+   rules on purpose: their background shorthand would drop the image. */
+:root
+  :is(
+    select.workbench-input,
+    .library-select select,
+    .jobs-scope select,
+    .hf-revision-field select,
+    .curation-trim-fields select,
+    .delivery-dataset-picker select,
+    .delivery-field select,
+    .validation-form__fields select,
+    .dataset-picker select,
+    .workbench-rail__dataset select,
+    .segmentation-fields select,
+    .segmentation-batch-select select,
+    .segmentation-review-filters select,
+    .segmentation-import-object select,
+    .segmentation-output-card select,
+    .theme-selector select
+  ) {
+  appearance: none;
+  padding-right: 30px;
+  background-image: var(--select-chevron);
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 16px;
+  text-overflow: ellipsis;
+}
+:root .workbench-rail__dataset select {
+  padding-right: 26px;
+  padding-left: var(--space-2);
+  background-position: right 6px center;
+}
+
+/* Segmented switch (NAS/Hugging Face in the library heading): one
+   outlined row, the chosen part on --surface-2 with a check. Nothing is
+   clipped, so a focus ring shows whole. */
+.library-source-tabs {
+  display: inline-flex;
+  min-height: var(--control-h);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius);
+  background: var(--btn);
+}
+
+.library-source-tabs button:first-child {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.library-source-tabs button:last-child {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.library-source-tabs button svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.library-source-tabs button.is-active svg,
+.library-source-tabs button[aria-pressed="true"] svg {
+  color: var(--accent);
+}
+
+/* 44 px on touch screens and narrow windows, like the controls */
+@media (pointer: coarse), (max-width: 900px) {
+  .library-source-tabs {
+    min-height: var(--control-h-touch);
+  }
+}
+
+.library-source-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.library-source-tabs button + button {
+  border-left: 1px solid var(--border-input);
+}
+
+.library-source-tabs button:hover {
+  color: var(--text-primary);
+  background: var(--btn-hover);
+}
+
+.library-source-tabs button.is-active,
+.library-source-tabs button[aria-pressed="true"] {
+  color: var(--text-primary);
+  background: var(--surface-2);
+  font-weight: var(--weight-strong);
+}
+
+/* Option tiles: a choice drawn as a box (radio and checkbox cards, the
+   user list). Before the selected recipe, which draws the chosen one. */
+:where(
+  .profile-choice,
+  .curation-mode-grid label,
+  .curation-trim-methods label,
+  .curation-relative-dimensions label
+) {
+  color: var(--text-primary);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius);
+  background: var(--btn);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease);
+}
+:where(
+  .profile-choice,
+  .curation-mode-grid label,
+  .curation-trim-methods label,
+  .curation-relative-dimensions label
+):where(:hover) {
+  background: var(--btn-hover);
+}
+
+/* recipe: status (plain status = icon + word; attention = a 24px badge) */
+:where(
+  .readiness-badge,
+  .source-badge,
+  .hf-status,
+  .job-row__state,
+  .resource-scheduler-status > header > strong,
+  .dataset-overview .dataset-validation-summary__state,
+  .delivery-setup .dataset-validation-summary__state
+) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 24px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+/* with its mark, the mark's side is a little tighter */
+:where(
+  .readiness-badge,
+  .source-badge,
+  .hf-status,
+  .job-row__state,
+  .resource-scheduler-status > header > strong,
+  .dataset-overview .dataset-validation-summary__state,
+  .delivery-setup .dataset-validation-summary__state
+):has(> svg) {
+  padding: 0 var(--space-2) 0 6px;
+}
+
+/* status tones: neutral, in progress, done, attention, failure. */
+.hf-status,
+.job-row__state,
+.readiness-badge--unsupported,
+.resource-scheduler-status[data-waiting="true"] > header > strong,
+.dataset-overview .dataset-validation-summary__state,
+.delivery-setup .dataset-validation-summary__state {
+  color: var(--text-muted);
+  background: var(--surface-1);
+}
+.hf-status--queued,
+.hf-status--downloading,
+.hf-status--update_available {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.job-row__state--running,
+.job-row__state--waiting,
+.dataset-overview
+  .dataset-validation-summary__state:is(
+    [data-check-state="queued"],
+    [data-check-state="running"]
+  ),
+.delivery-setup
+  .dataset-validation-summary__state:is(
+    [data-check-state="queued"],
+    [data-check-state="running"]
+  ) {
+  color: var(--info);
+  background: var(--info-soft);
+}
+.job-row__state--success,
+.resource-scheduler-status:not([data-waiting="true"]) > header > strong,
+.dataset-overview .dataset-validation-summary__state[data-check-state="passed"],
+.delivery-setup .dataset-validation-summary__state[data-check-state="passed"] {
+  color: var(--ok);
+  background: var(--ok-soft);
+}
+.hf-status--incomplete,
+.hf-status--validation_failed,
+.readiness-badge--incomplete,
+.dataset-overview
+  .dataset-validation-summary__state:is(
+    [data-check-state="unverified"],
+    [data-check-state="warning"],
+    [data-check-state="cancelled"],
+    [data-check-state="interrupted"]
+  ),
+.delivery-setup
+  .dataset-validation-summary__state:is(
+    [data-check-state="unverified"],
+    [data-check-state="warning"],
+    [data-check-state="cancelled"],
+    [data-check-state="interrupted"]
+  ) {
+  color: var(--warn);
+  background: var(--warn-soft);
+}
+.job-row__state--error,
+.readiness-badge--invalid,
+.dataset-overview
+  .dataset-validation-summary__state:is(
+    [data-check-state="failed"],
+    [data-check-state="stale"],
+    [data-check-state="error"]
+  ),
+.delivery-setup
+  .dataset-validation-summary__state:is(
+    [data-check-state="failed"],
+    [data-check-state="stale"],
+    [data-check-state="error"]
+  ) {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+/* the library's marks and the job state's are 16 px */
+:where(.readiness-badge, .source-badge, .hf-status, .job-row__state) > svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+/* a ready dataset is said plainly: the word in ink at the row's size and
+   weight on the row's line, the mark in green 6px before it */
+.readiness-badge--ready,
+.hf-status--ready {
+  gap: 6px;
+  min-height: 0;
+  padding: 0;
+  color: var(--text-primary);
+  background: transparent;
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-regular);
+}
+.readiness-badge--ready svg,
+.hf-status--ready svg {
+  color: var(--ok);
+}
+/* where a dataset lives: an outline for the original (the control edge),
+   a tag for a result */
+.source-badge--raw {
+  color: var(--text-muted);
+  border: 1px solid var(--border-input);
+}
+.source-badge--derived {
+  color: var(--accent);
+  /* same box as the outlined original; forced colours draw this edge */
+  border: 1px solid transparent;
+  background: var(--tag);
+}
+/* phone width: the job state is a word in the row's second line */
+@media (max-width: 720px) {
+  .job-row__state {
+    background: transparent;
+  }
+}
+
+/* recipe: notice (icon + text on a soft fill, no side stripe) */
+:where(
+  .curation-error,
+  .curation-notice,
+  .dataset-row__notice,
+  .job-row__error,
+  .hf-trust-note,
+  .profile-explainer,
+  .curation-edit-banner,
+  .segmentation-review-banner,
+  .system-notice,
+  .job-notice,
+  .job-notices__more,
+  .dataset-delete-disclosure,
+  .job-cancel-control__confirm,
+  .validation-run-card__confirm,
+  .curation-selection-note,
+  .curation-selection-preview,
+  .curation-trim-note,
+  .curation-relative-status,
+  .validation-progress__stale,
+  .validation-progress__legacy,
+  .dataset-overview-status,
+  .dataset-overview-alert,
+  .jobs-dataset-filter,
+  .jobs-bulk__confirm,
+  .profile-dialog__error
+) {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sheet);
+  background: var(--info-soft);
+}
+
+/* notice tones (the default is info) */
+/* the info tone's edge: a line in the dark theme, none in the light one.
+   The members that keep the default fill; a new info notice joins here. */
+:where(
+  .hf-trust-note,
+  .profile-explainer,
+  .curation-edit-banner,
+  .segmentation-review-banner,
+  .system-notice,
+  .curation-selection-note,
+  .curation-trim-note,
+  .jobs-dataset-filter
+) {
+  border-color: var(--info-edge);
+}
+:where(
+  .curation-error,
+  .dataset-row__notice,
+  .job-row__error,
+  .dataset-overview-alert,
+  .profile-dialog__error
+) {
+  color: var(--danger);
+}
+:where(
+  .curation-error,
+  .dataset-row__notice,
+  .job-row__error,
+  .dataset-delete-disclosure,
+  .job-cancel-control__confirm,
+  .validation-run-card__confirm,
+  .jobs-bulk__confirm,
+  .dataset-overview-alert,
+  .profile-dialog__error
+) {
+  background: var(--danger-soft);
+}
+:where(.dataset-overview-status) {
+  background: var(--warn-soft);
+}
+:where(.curation-notice) {
+  color: var(--ok);
+  background: var(--ok-soft);
+}
+:where(
+  .curation-selection-preview,
+  .curation-relative-status,
+  .validation-progress__stale,
+  .validation-progress__legacy
+) {
+  background: var(--surface-1);
+}
+:where(.curation-relative-status.is-error) {
+  color: var(--warn);
+  background: var(--warn-soft);
+}
+:where(.hf-trust-note, .profile-explainer) > svg {
+  color: var(--info);
+}
+/* A leading icon keeps to the words' first line when they wrap: the parts
+   share that line's baseline (a button on the line centres on it), and the
+   icon is centred half a cap height above it. */
+:where(
+  .hf-trust-note,
+  .system-notice,
+  .segmentation-notice,
+  .segmentation-review-banner,
+  .curation-edit-banner,
+  .curation-selection-preview
+) {
+  align-items: first baseline;
+  align-content: center;
+}
+:where(
+    .hf-trust-note,
+    .system-notice,
+    .segmentation-notice,
+    .segmentation-review-banner,
+    .curation-edit-banner,
+    .curation-selection-preview
+  )
+  > svg {
+  margin-top: -8px;
+  translate: 0 calc(50% - 0.5cap);
+}
+/* notices inside a row, a card or a form read at the secondary size */
+:where(
+  .jobs-dataset-filter,
+  .hf-trust-note,
+  .dataset-row__notice,
+  .job-row__error,
+  .curation-error,
+  .curation-notice,
+  .curation-selection-note,
+  .curation-selection-preview,
+  .curation-relative-status,
+  .job-cancel-control__confirm,
+  .validation-run-card__confirm
+) {
+  font-size: var(--workbench-secondary);
+}
+
+/* recipe: selected */
+:where(
+  .profile-choice--current,
+  .profile-card--current,
+  .curation-mode-grid label.is-selected,
+  .curation-trim-methods label.is-selected,
+  .curation-relative-dimensions label.is-relative,
+  .segmentation-confirm-card[aria-pressed="true"],
+  .segmentation-member-picker__option[aria-checked="true"],
+  .segmentation-instruction-candidate:has(input:checked)
+) {
+  color: var(--text-primary);
+  border-color: var(--accent);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* recipe: disclosure (a 32px summary row) */
+:where(
+  .dataset-trash-panel summary,
+  .dataset-source-details summary,
+  .dataset-overview-status summary,
+  .dataset-validation-summary > details > summary,
+  .hf-dataset-card__manage summary,
+  .job-row__raw summary,
+  .job-recent summary,
+  .validation-issue-groups summary,
+  .validation-run-card > details > summary,
+  .validation-progress > details > summary,
+  .curation-advanced > summary,
+  .curation-recipe-archive > summary,
+  .profile-archive > summary,
+  .merge-job-folded summary,
+  .workbench-job-dock__body > details > summary
+) {
+  min-height: var(--control-h);
+  color: var(--text-muted);
+  border-radius: var(--radius);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+:where(
+  .dataset-trash-panel summary,
+  .dataset-source-details summary,
+  .dataset-overview-status summary,
+  .dataset-validation-summary > details > summary,
+  .hf-dataset-card__manage summary,
+  .job-row__raw summary,
+  .job-recent summary,
+  .validation-issue-groups summary,
+  .validation-run-card > details > summary,
+  .validation-progress > details > summary,
+  .curation-advanced > summary,
+  .curation-recipe-archive > summary,
+  .profile-archive > summary,
+  .merge-job-folded summary,
+  .workbench-job-dock__body > details > summary
+):where(:hover) {
+  color: var(--text-primary);
+  background: var(--surface-1);
+}
+/* inside a tinted notice the wash is the ink's own */
+:where(.dataset-overview-status summary):where(:hover) {
+  background: var(--nav-hover);
+}
+/* 44px on touch screens and narrow windows, like the controls */
+@media (pointer: coarse), (max-width: 900px) {
+  :where(
+    .dataset-trash-panel summary,
+    .dataset-source-details summary,
+    .dataset-overview-status summary,
+    .dataset-validation-summary > details > summary,
+    .hf-dataset-card__manage summary,
+    .job-row__raw summary,
+    .job-recent summary,
+    .validation-issue-groups summary,
+    .validation-run-card > details > summary,
+    .validation-progress > details > summary,
+    .curation-advanced > summary,
+    .curation-recipe-archive > summary,
+    .profile-archive > summary,
+    .merge-job-folded summary,
+    .workbench-job-dock__body > details > summary
+  ) {
+    min-height: var(--control-h-touch);
+  }
+  /* the two that stay list items (a dataset row's 검사 범위, the issue
+     groups) keep their words in the middle of the taller row, like the
+     flex ones */
+  :where(
+    .dataset-validation-summary > details > summary,
+    .validation-issue-groups summary
+  ) {
+    align-content: center;
+  }
+}
+
+/* Check boxes and radios are ticked in the primary navy on every screen
+   (this out-ranks the per-screen accent-color copies; their size is a base
+   default, 16px). */
+:root
+  :is(.workbench-shell, .profile-dialog, .job-notices)
+  input:is([type="checkbox"], [type="radio"]) {
+  accent-color: var(--primary);
+}
+
+/* A count beside a heading or a folded list. */
+.curation-recipes__heading > span,
+.dataset-trash-panel summary > strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  color: var(--text-muted);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The step number tile, reserved for steps (rail, page strip, lists). */
+.workbench-gate {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  place-items: center;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-strong);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A frame, video or canvas sits in a black well in both themes. */
+[data-media-well] {
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  background: var(--well);
+}
+
+/* ── DatasetUI Workbench shell ───────────────────────────────────── */
+.workbench-shell {
+  min-height: 100vh;
+  color: var(--text-primary);
+  background: var(--bg);
+}
+
+/* the ground's wash, fixed behind the rail and the page */
+.workbench-shell::before {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  content: "";
+  background: var(--wash);
+}
+
+.workbench-main {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+/* Page layout and headings (.workbench-page*) live in workbench-workflow.css. */
+
+/* An explanation shown on hover or focus (components/workbench/hint.tsx).
+   A solid floating surface, never glass: it carries sentences and can open
+   over a frame. */
+.workbench-hint {
+  /* the pointer target: a 24px quiet icon button around a 16px mark */
+  --hint-target: 24px;
+  position: relative;
+  display: inline-flex;
+  /* sits on the text line without making it taller */
+  vertical-align: -0.2em;
+}
+
+/* Pages give every button a 32px or 44px box (selectors of any weight, hence
+   the !important); this one is the pointer target, and negative margins keep
+   the text line's height (18px). In a row it takes 18px too; where it stands
+   as a button of its own, the row sets --hint-box: 24px. The focus ring keeps
+   to the mark. */
+.workbench-hint > button.workbench-hint__button {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--hint-target);
+  min-width: 0;
+  height: var(--hint-target);
+  min-height: 0 !important;
+  margin: calc((18px - var(--hint-target)) / 2)
+    calc((var(--hint-box, 18px) - var(--hint-target)) / 2);
+  padding: 0;
+  color: var(--text-muted);
+  border: 0;
+  background: none;
+  border-radius: var(--radius);
+  font-size: var(--workbench-body);
+  line-height: 1;
+  outline-offset: calc(11px - var(--hint-target) / 2);
+  transition:
+    color var(--motion-fast) var(--motion-ease),
+    background-color var(--motion-fast) var(--motion-ease);
+}
+
+/* a quiet icon button: the ink and a wash under the pointer */
+.workbench-hint > button.workbench-hint__button:hover {
+  color: var(--text-primary);
+  background: var(--nav-hover);
+}
+.workbench-hint > button.workbench-hint__button:focus-visible {
+  color: var(--accent);
+}
+
+/* 44px target on touch screens and narrow windows: a round one, no wash */
+@media (pointer: coarse), (max-width: 900px) {
+  .workbench-hint {
+    --hint-target: var(--control-h-touch);
+  }
+  .workbench-hint > button.workbench-hint__button {
+    border-radius: 50%;
+  }
+  .workbench-hint > button.workbench-hint__button:hover {
+    background: none;
+  }
+}
+
+/* Closed, the text takes no room (past the window's edge it would widen the
+   page). On hover or focus hint.tsx narrows (--hint-room) and moves
+   (--hint-shift) it to keep it inside what shows it, then opens it
+   (data-fit). */
+.workbench-hint__text {
+  position: absolute;
+  top: calc(100% + 8px);
+  /* moved by its offset, not a transform: a transform still widens the page
+     by the text's unmoved box */
+  left: calc(var(--hint-shift, 0px) - 8px);
+  z-index: var(--z-hint);
+  display: none;
+  width: max-content;
+  max-width: min(320px, 70vw, var(--hint-room, 320px));
+  padding: var(--space-2) var(--space-3);
+  color: var(--text-primary);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius);
+  background: var(--surface-0);
+  box-shadow: var(--shadow-float);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-regular);
+  line-height: calc(16 / 12);
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+  opacity: 0;
+  transition:
+    opacity var(--motion-fast) var(--motion-ease),
+    display var(--motion-fast) allow-discrete;
+}
+
+.workbench-hint[data-align="end"] .workbench-hint__text {
+  right: calc(-8px - var(--hint-shift, 0px));
+  left: auto;
+}
+
+.workbench-hint[data-side="top"] .workbench-hint__text {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+.workbench-hint[data-fit]:hover .workbench-hint__text,
+.workbench-hint[data-fit]:focus-within .workbench-hint__text {
+  display: block;
+  opacity: 1;
+}
+
+@starting-style {
+  .workbench-hint[data-fit]:hover .workbench-hint__text,
+  .workbench-hint[data-fit]:focus-within .workbench-hint__text {
+    opacity: 0;
+  }
+}
+
+/* Dialogs: a solid sheet over the scrim, no blur. */
+.profile-dialog {
+  width: min(580px, calc(100vw - 32px));
+  margin: auto;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: var(--space-6);
+  color: var(--text-primary);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-pane);
+  background: var(--surface-0);
+  box-shadow: var(--shadow-float);
+}
+
+.profile-dialog::backdrop {
+  background: var(--scrim);
+}
+
+.profile-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 11px;
+  text-align: left;
+}
+
+.profile-choice__avatar {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  place-items: center;
+  color: var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+/* ── Library: one sheet holds the toolbar, notes, list and pager ── */
+.library-sheet {
+  padding: 0;
+}
+
+/* The toolbar row: search, filters, then the trash summary at the right
+   end; the trash body and the scan bar take full rows below. Above the
+   pinned rows, whose reach-up shadow would otherwise cover its foot. */
+.library-bar {
+  position: relative;
+  z-index: calc(var(--z-sticky) + 2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--surface-0);
+}
+
+.library-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+/* The filters take what the trash summary leaves on the first line and
+   wrap inside it, so the summary stays at the first line's end. */
+.library-bar > .library-toolbar {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.library-search {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+
+.library-search > svg {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  width: 16px;
+  color: var(--text-faint);
+  transform: translateY(-50%);
+}
+
+.library-search input {
+  width: 100%;
+}
+
+.library-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.library-select > span {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-secondary);
+  white-space: nowrap;
+}
+
+/* A filter is as wide as the value it shows, not as its longest option
+   (where the browser cannot do that it keeps the longest option's width). */
+.library-select select {
+  field-sizing: content;
+}
+
+/* The trash: its summary at the toolbar's right end, its body a full row
+   below the toolbar (the details box itself draws nothing). */
+.library-bar > .dataset-trash-panel {
+  margin-left: auto;
+}
+
+.library-bar > .dataset-trash-panel[open] {
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+/* the count ends on the toolbar's edge: the summary's 6px end padding
+   hangs outside it */
+@media (min-width: 721px) {
+  .library-bar > .dataset-trash-panel > summary {
+    margin-right: -6px;
+  }
+}
+
+@supports selector(::details-content) {
+  .library-bar > .dataset-trash-panel {
+    display: contents;
+  }
+
+  .library-bar > .dataset-trash-panel > summary {
+    margin-left: auto;
+  }
+
+  /* min-width 0: a long path in the list never widens the row past the sheet */
+  .library-bar > .dataset-trash-panel::details-content {
+    flex: 1 0 100%;
+    order: 9;
+    min-width: 0;
+  }
+
+  .library-bar > .dataset-trash-panel:not([open])::details-content {
+    display: none;
+  }
+}
+
+/* 새로 확인's bar: a full row of the toolbar, above the trash body */
+.library-bar > .library-scan-progress {
+  flex: 1 0 100%;
+  order: 8;
+}
+
+/* Lines between the toolbar and the list: none drawn while empty (the
+   live region stays in place), above the pinned rows' reach-up. */
+.library-sheet > .workbench-live-message {
+  position: relative;
+  z-index: calc(var(--z-sticky) + 2);
+  min-height: 0;
+  padding: 0 var(--space-5) var(--space-3);
+  background: var(--surface-0);
+}
+
+.library-sheet > .workbench-live-message:empty {
+  padding: 0;
+}
+
+.workbench-live-message {
+  min-height: 32px;
+  padding: 10px 2px 0;
+  color: var(--accent);
+  font-size: var(--workbench-secondary);
+}
+
+/* an info notice: icon and sentence on the info tint */
+.hf-trust-note {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.hf-trust-note svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* The Hugging Face tab: notice, search sheet, cards, one stack. */
+.hf-library {
+  display: grid;
+  gap: var(--stack-gap);
+}
+
+.hf-search {
+  padding: var(--space-3) var(--space-5);
+}
+
+/* The Hugging Face viewer page (/viewer): one sheet, notices and field. */
+.hf-viewer-sheet {
+  display: grid;
+  gap: var(--stack-gap);
+}
+
+.hf-viewer-sheet > .library-toolbar {
+  flex-wrap: nowrap;
+}
+
+.hf-viewer-sheet .library-search {
+  max-width: none;
+}
+
+.hf-viewer-problem {
+  margin-top: calc(var(--space-2) - var(--stack-gap));
+  color: var(--danger);
+  font-size: var(--workbench-secondary);
+}
+
+.hf-viewer-auth {
+  display: flex;
+  margin-block: calc(var(--space-2) - var(--stack-gap));
+}
+
+/* no sign-in on this server: the button's empty 28 px placeholder leaves no gap in the sheet */
+.hf-viewer-auth:has(> span[aria-hidden]:empty) {
+  display: none;
+}
+
+.hf-dataset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--stack-gap);
+}
+
+.hf-dataset-card {
+  position: relative;
+  min-width: 0;
+}
+
+.hf-dataset-card__top,
+.hf-dataset-card__meta,
+.hf-import-dialog__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* the revision id: the one machine string on the card */
+.hf-dataset-card__top code {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--workbench-secondary);
+}
+
+.hf-dataset-card h2 {
+  margin-top: 22px;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: var(--workbench-section);
+  font-weight: var(--weight-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hf-dataset-card > p {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.hf-dataset-card__meta {
+  margin: 22px 0 15px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.hf-dataset-card > .workbench-button {
+  width: 100%;
+}
+
+/* A permanent delete, one step inside the card. */
+.hf-dataset-card__manage {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.hf-dataset-card__manage summary {
+  display: inline-flex;
+  min-width: 24px;
+  align-items: center;
+}
+
+.hf-dataset-card__manage .workbench-button {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.hf-dataset-card > .hf-dataset-card__deleting {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: var(--workbench-secondary);
+}
+
+.hf-delete-confirm {
+  display: grid;
+  gap: 7px;
+  margin-top: 14px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.hf-import-dialog {
+  width: min(640px, calc(100vw - 32px));
+}
+
+.hf-revision-field {
+  display: grid;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.hf-revision-field > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+
+.hf-revision-field select {
+  width: 100%;
+}
+
+.hf-import-dialog__footer {
+  align-items: flex-end;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.hf-import-dialog__footer p {
+  max-width: 300px;
+  color: var(--warn);
+  font-size: var(--workbench-secondary);
+}
+
+/* The dataset list draws no frame: it is the lower part of the library
+   sheet. Rows 40 px, the head 36 px; both pinned rows (selection, head)
+   stick under the band. The selection bar is the sheet's child right before
+   the list (it stays mounted while the list reloads or fails). */
+.library-sheet {
+  --pin-top: calc(var(--band-top) + var(--band-h) + var(--notice-h));
+}
+
+.dataset-list__head,
+.dataset-row__summary {
+  display: grid;
+  column-gap: var(--space-5);
+  align-items: center;
+}
+
+.dataset-list__head {
+  min-height: var(--head-h);
+  padding: 0 var(--space-2) 0 var(--space-5);
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-0);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.dataset-list__col--num {
+  text-align: right;
+}
+
+.dataset-row {
+  position: relative;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dataset-row__summary {
+  width: 100%;
+  min-height: calc(var(--row-h) - 1px);
+  padding: 0 var(--space-2) 0 var(--space-5);
+  text-align: left;
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+
+.dataset-row__summary:hover {
+  background: var(--surface-1);
+}
+
+.dataset-row--selected .dataset-row__summary {
+  background: var(--surface-2);
+}
+
+/* A 16 px check box; its label is the 24 px target around it. */
+.dataset-row__pick {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  margin: -4px;
+  place-items: center;
+  cursor: pointer;
+}
+
+.dataset-row__pick:has(:disabled) {
+  cursor: not-allowed;
+}
+
+.dataset-row__select,
+.dataset-trash-panel input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: inherit;
+}
+
+@media (min-width: 901px) {
+  .library-sheet .dataset-list__head,
+  .library-sheet .dataset-bulk-bar {
+    position: sticky;
+    top: var(--pin-top);
+    z-index: var(--z-sticky);
+  }
+
+  /* the first pinned row reaches up under the band's rounded foot */
+  .library-sheet .dataset-list__head:first-child {
+    box-shadow: 0 -16px 0 var(--surface-0);
+  }
+
+  .library-sheet .dataset-bulk-bar {
+    z-index: calc(var(--z-sticky) + 1);
+    box-shadow: 0 -16px 0 var(--surface-2);
+  }
+
+  .library-sheet .dataset-bulk-bar + .dataset-list > .dataset-list__head {
+    top: calc(var(--pin-top) + var(--selection-h));
+    box-shadow: none;
+  }
+
+  /* a control that takes focus scrolls clear of the pinned rows (the page's
+     scroll padding covers the band only) */
+  .library-sheet .dataset-list > :is(.dataset-row, .dataset-list__footer) * {
+    scroll-margin-top: var(--head-h);
+  }
+
+  .library-sheet
+    .dataset-bulk-bar
+    + .dataset-list
+    > :is(.dataset-row, .dataset-list__footer)
+    * {
+    scroll-margin-top: calc(var(--head-h) + var(--selection-h));
+  }
+}
+
+/* On touch screens and narrow windows a check box's label is a 44 px
+   target; its footprint in the row stays 16 px. */
+@media (pointer: coarse), (max-width: 900px) {
+  .dataset-row__pick {
+    width: 40px;
+    height: var(--control-h-touch);
+    margin: -14px -12px;
+  }
+
+  /* the head is 36 px: the target keeps inside it */
+  .dataset-list__head .dataset-row__pick {
+    height: var(--head-h);
+    margin-block: -10px;
+  }
+}
+
+/* The selection bar: the first pinned row of the list while rows are
+   ticked. */
+.dataset-bulk-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--selection-h);
+  padding: 0 var(--space-3) 0 var(--space-5);
+  color: var(--text-primary);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+}
+
+/* 「1개 선택」 is one strong phrase; the limit note after it is not */
+.dataset-bulk-bar > span {
+  min-width: 0;
+  margin-right: var(--space-3);
+  overflow: hidden;
+  font-weight: var(--weight-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dataset-bulk-bar > span strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.dataset-bulk-bar > span em {
+  color: var(--warn);
+  font-size: var(--workbench-secondary);
+  font-style: normal;
+  font-weight: var(--weight-regular);
+}
+
+.dataset-bulk-bar > div {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+}
+
+.dataset-bulk-dialog h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dataset-bulk-dialog h2 svg {
+  flex: none;
+  color: var(--danger);
+}
+
+.dataset-bulk-dialog__notes {
+  display: grid;
+  gap: 4px;
+  padding-left: 18px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  list-style: disc;
+}
+
+.dataset-bulk-dialog .trash-confirm-targets {
+  max-height: 220px;
+  padding-left: 18px;
+  font-size: var(--workbench-secondary);
+  list-style: disc;
+}
+
+.dataset-bulk-dialog .trash-confirm-targets li {
+  padding: 4px 0;
+}
+
+.dataset-bulk-dialog__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  color: var(--accent);
+  font-size: var(--workbench-secondary);
+}
+
+.dataset-bulk-dialog__state--failed {
+  color: var(--danger);
+}
+
+.dataset-bulk-dialog__confirm {
+  display: grid;
+  gap: 8px;
+  color: var(--text-primary);
+  font-size: var(--workbench-secondary);
+}
+
+.dataset-bulk-dialog__confirm input {
+  width: 120px;
+}
+
+.dataset-bulk-dialog__hint {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.dataset-row__identity {
+  min-width: 0;
+}
+
+/* The name is the rename button, at least 24 px tall (44 px on touch);
+   its pencil is drawn as a quiet 24 px icon button at the name's end. */
+.dataset-row__name.dataset-name-editor__trigger {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 24px;
+  align-items: center;
+  gap: var(--space-1);
+  text-align: left;
+  cursor: text;
+}
+
+/* cut in the middle: the head ends in "…", the tail (where names of one
+   series differ) always shows */
+.dataset-name-editor__text {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: top;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.dataset-name-editor__head {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dataset-name-editor__tail {
+  flex: none;
+  white-space: pre;
+}
+
+.dataset-name-editor__icon {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  place-items: center;
+  color: var(--text-faint);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+
+.dataset-name-editor__trigger:hover .dataset-name-editor__icon,
+.dataset-name-editor__trigger:focus-visible .dataset-name-editor__icon {
+  color: var(--text-primary);
+  background: var(--nav-hover);
+}
+
+@media (pointer: coarse), (max-width: 900px) {
+  .dataset-row__name.dataset-name-editor__trigger {
+    min-height: var(--control-h-touch);
+  }
+}
+
+.dataset-name-editor form {
+  display: grid;
+  gap: 8px;
+}
+
+.dataset-name-editor input {
+  min-width: 0;
+  width: 100%;
+}
+
+.dataset-name-editor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dataset-name-editor small {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.dataset-name-editor [role="alert"] {
+  color: var(--danger);
+  font-size: var(--workbench-secondary);
+}
+
+.dataset-row__name,
+.dataset-row__path {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dataset-row__name {
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-medium);
+}
+
+/* the folder path: the one machine string in the row */
+.dataset-row__path {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--workbench-secondary);
+}
+
+.source-badge,
+.readiness-badge {
+  width: fit-content;
+}
+
+/* The ready and the original marks are an 11px ring and the rename pen is
+   10.5px long: Lucide's ring is 13.3px at 16px, so these drawings are inset
+   1.4px inside the same 16px box and their line widened back to 1.5px
+   (2.25 x 16 / 13.2). */
+.dataset-row__summary > :is(.readiness-badge--ready, .source-badge--raw) > svg,
+.dataset-name-editor__icon > svg,
+.hf-status--ready > svg {
+  padding: 1.4px;
+  stroke-width: 2.73;
+}
+
+/* the result tag is as wide as its content: its transparent edge (kept for
+   forced colours) comes out of the padding */
+.dataset-row__summary > .source-badge--derived {
+  padding: 0 7px 0 5px;
+}
+
+.dataset-row__metric small,
+.dataset-row__metric strong {
+  display: block;
+}
+
+.dataset-row__metric small {
+  display: none;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.dataset-row__metric strong {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-regular);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* counts and sizes line up on the right; version and date are muted */
+.dataset-row__metric--episodes,
+.dataset-row__metric--frames,
+.dataset-row__metric--size {
+  text-align: right;
+}
+
+.dataset-row__metric--version strong,
+.dataset-row__metric--registered strong {
+  color: var(--text-muted);
+}
+
+.dataset-row__chevron,
+.job-row__chevron {
+  color: var(--text-muted);
+  transition: transform var(--motion-base) var(--motion-ease);
+}
+
+.dataset-row__chevron.is-expanded,
+.job-row__chevron.is-expanded {
+  transform: rotate(180deg);
+}
+
+/* the library's detail mark is 16 px, like its other marks */
+.dataset-row__chevron {
+  width: 16px;
+  height: 16px;
+}
+
+.dataset-row__detail {
+  padding: var(--space-1) var(--space-5) var(--space-5);
+}
+
+.dataset-row__detail dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(110px, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--border-subtle);
+}
+
+.dataset-row__detail dl > div {
+  padding: 13px 14px;
+  background: var(--surface-0);
+}
+
+.dataset-row__detail dt {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+
+.dataset-row__detail dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.dataset-row__notice {
+  margin-top: 10px;
+}
+
+/* The scanner's original text, folded under the Korean cause. */
+.dataset-row__notice details {
+  margin-top: 6px;
+  color: var(--text-muted);
+}
+
+.dataset-row__notice summary {
+  min-height: 24px;
+  line-height: 24px;
+  cursor: pointer;
+}
+
+.dataset-row__notice code {
+  display: block;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+}
+
+.dataset-row__phase-note {
+  margin-top: 11px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.dataset-row__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.dataset-row__actions p {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.dataset-row__actions .workbench-button {
+  flex: none;
+}
+
+/* A move to the recoverable trash: quiet, not the red of a permanent delete. */
+.dataset-delete-trigger {
+  margin-top: 14px;
+}
+
+.dataset-delete-disclosure {
+  margin-top: 14px;
+  padding: var(--space-3) var(--space-4);
+}
+
+.dataset-delete-disclosure header,
+.dataset-delete-disclosure header > span,
+.dataset-delete-disclosure > div,
+.dataset-trash-panel summary,
+.dataset-trash-panel summary > span,
+.dataset-trash-panel li,
+.dataset-trash-panel li > div {
+  display: flex;
+  align-items: center;
+}
+
+.dataset-delete-disclosure header {
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.dataset-delete-disclosure header > span {
+  gap: 6px;
+  color: var(--danger);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-strong);
+}
+
+.dataset-delete-disclosure > strong {
+  display: block;
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+}
+
+.dataset-delete-disclosure ul {
+  margin: 9px 0 14px 18px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.7;
+}
+
+.dataset-delete-disclosure label {
+  display: grid;
+  gap: 7px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.dataset-delete-disclosure input {
+  width: min(100%, 480px);
+}
+
+.dataset-delete-disclosure > p[role="alert"] {
+  margin-top: 9px;
+  color: var(--danger);
+  font-size: var(--workbench-secondary);
+}
+
+.dataset-delete-disclosure > div {
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* the trash summary: turning chevron, trash mark, word and count */
+.dataset-trash-panel summary {
+  gap: 6px;
+  padding: 0 6px 0 var(--space-1);
+  list-style: none;
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+
+.dataset-trash-panel > summary:hover {
+  background: var(--nav-hover);
+}
+
+.dataset-trash-panel summary::-webkit-details-marker {
+  display: none;
+}
+
+.dataset-trash-panel summary > span {
+  gap: 6px;
+}
+
+.dataset-trash-panel summary svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.dataset-trash-panel__chevron {
+  transition: transform var(--motion-base) var(--motion-ease);
+}
+
+.dataset-trash-panel[open] .dataset-trash-panel__chevron {
+  transform: rotate(90deg);
+}
+
+.dataset-trash-panel__body {
+  padding: 0 0 var(--space-1);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dataset-trash-panel__body > p {
+  margin-top: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.dataset-trash-panel__body > p[role="alert"] {
+  color: var(--danger);
+}
+
+.dataset-trash-panel ul {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  margin-top: var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--border-subtle);
+}
+
+.dataset-trash-panel li {
+  min-width: 0;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-0);
+}
+
+.dataset-trash-panel li > div {
+  min-width: 0;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dataset-trash-panel li strong {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: var(--workbench-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dataset-trash-panel li span,
+.dataset-trash-panel li small {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.dataset-trash-panel li small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dataset-trash-panel li button {
+  flex: none;
+}
+
+.dataset-trash-panel button:disabled {
+  cursor: not-allowed;
+}
+
+/* The trash list scrolls in its own box: opened, it never pushes
+   the dataset list more than this far down. */
+.dataset-trash-panel ul.dataset-trash-panel__list {
+  max-height: min(55vh, 480px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dataset-trash-panel__search {
+  display: block;
+  margin-top: var(--space-3);
+}
+
+/* a refused restore, under the row's own lines */
+.dataset-trash-panel li .dataset-trash-panel__row-error {
+  color: var(--danger);
+  font-size: var(--workbench-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* Loading: a sheet of grey bars, one per row (still under reduced
+   motion); inside the library sheet it draws no frame of its own. */
+.library-skeleton {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sheet);
+  background: var(--surface-0);
+}
+
+.library-sheet > .library-skeleton,
+.library-sheet > .workbench-empty {
+  border-width: 1px 0 0;
+  border-color: var(--border-subtle);
+  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+}
+
+.library-skeleton > div {
+  height: 24px;
+  border-radius: var(--radius);
+  background: linear-gradient(
+    90deg,
+    var(--surface-1) 20%,
+    var(--surface-2) 45%,
+    var(--surface-1) 70%
+  );
+  background-size: 250% 100%;
+  animation: ledger-shimmer 1.4s ease infinite;
+}
+
+@keyframes ledger-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* Empty, error: a sheet with a plain 24 px mark, title, line, action. */
+.workbench-empty {
+  display: flex;
+  min-height: 240px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sheet);
+  background: var(--surface-0);
+  text-align: center;
+}
+
+.workbench-empty__icon {
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+}
+
+.workbench-empty__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.workbench-empty h2 {
+  margin-top: var(--space-3);
+  font-size: var(--workbench-section);
+  font-weight: var(--weight-strong);
+}
+
+.workbench-empty p {
+  max-width: 430px;
+  margin-top: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.7;
+}
+
+.workbench-empty__action {
+  margin-top: var(--space-4);
+}
+
+.jobs-scope {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.jobs-scope svg {
+  color: var(--text-muted);
+}
+
+/* A job row (jobs page, overview): the state badge; what, with its target
+   and the person under it; a running job's bar or why a job stopped; when
+   (the time left while it runs). The badge is drawn first but read after the
+   name (grid columns), so the button keeps its accessible name. The progress
+   card and the record open with the row. --job-state-w is the badge's
+   column (a list that shows every state sets it wider); --job-lead lines
+   the opened part up with the name. */
+.job-row {
+  --job-lead: calc(var(--job-state-w, 88px) + 36px);
+}
+
+.job-row__summary {
+  position: relative;
+  display: grid;
+  /* a state longer than the column (「제한 시간 초과 · 확인함」) widens it */
+  grid-template-columns:
+    minmax(var(--job-state-w, 88px), max-content)
+    164px minmax(0, 1fr) 164px;
+  column-gap: var(--space-4);
+  align-items: center;
+  width: 100%;
+  min-height: 55px;
+  padding: 0 var(--space-5);
+  text-align: left;
+}
+
+.job-row__summary:hover {
+  background: var(--surface-1);
+}
+
+.job-row__summary > .job-row__state {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+
+.job-row__identity {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+/* nothing in the middle: a long name or target takes that room */
+.job-row__summary:not(:has(> .job-row__note)) > .job-row__identity {
+  grid-column: 2 / 4;
+}
+
+.job-row__note {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.job-row__bar {
+  flex: 1 1 auto;
+  max-width: 176px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--track);
+}
+
+.job-row__bar > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--info-fill);
+}
+
+.job-row__reason {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.job-row__time {
+  grid-column: 4;
+  grid-row: 1;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--workbench-body);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* the open mark waits in the row's right gutter until the pointer or the
+   keyboard is on the row, or the row is open */
+.job-row__chevron {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  margin-top: -8px;
+  opacity: 0;
+}
+
+.job-row__summary:is(:hover, :focus-visible, [aria-expanded="true"])
+  > .job-row__chevron {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .job-row__chevron {
+    opacity: 1;
+  }
+}
+
+.job-row__identity strong,
+.job-row__identity small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.job-row__identity strong {
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-medium);
+}
+
+.job-row__identity small {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: var(--line-secondary);
+}
+
+.job-row__detail {
+  padding: 0 var(--space-5) 16px var(--job-lead);
+}
+
+.job-row__error {
+  margin-bottom: 12px;
+}
+
+/* The server's own text, full job ID and code, for a report. */
+.job-row__raw {
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.job-row__raw pre {
+  max-height: 240px;
+  margin-top: 6px;
+  padding: 8px 10px;
+  overflow: auto;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  font-family: var(--font-mono), monospace;
+  font-size: var(--workbench-secondary);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.job-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.job-row__detail > p[role="status"] {
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.job-row__events-error {
+  color: var(--danger);
+  font-size: var(--workbench-secondary);
+}
+
+.job-row__events-loading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+/* the steps wrap inside the row (the overview's left column, narrow
+   windows); a short line before each step joins it to the one before */
+.job-events {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.job-events li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.job-events li + li::before {
+  width: 24px;
+  height: 1px;
+  flex: none;
+  margin-top: 5px;
+  content: "";
+  background: var(--border-strong);
+}
+
+.job-events li > span {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  margin-top: 1px;
+  border: 2px solid var(--surface-0);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-ring);
+}
+
+.job-events strong,
+.job-events time {
+  display: block;
+}
+
+.job-events strong {
+  color: var(--text-primary);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-strong);
+}
+
+.job-events time {
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Users: an info notice, then the grid of user sheets */
+.profile-explainer {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.profile-explainer > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+
+.profile-explainer strong {
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-strong);
+}
+
+.profile-explainer p {
+  margin-top: 2px;
+  color: var(--text-primary);
+  font-size: var(--workbench-secondary);
+  line-height: 1.6;
+}
+
+/* the cards' height is the grid row's (80px at least) */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(80px, auto);
+  gap: var(--stack-gap);
+  margin-top: var(--stack-gap);
+}
+
+.profile-card {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) 14px;
+  text-align: left;
+  transition:
+    background-color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease);
+}
+
+.profile-card:hover:not(.profile-card--current) {
+  background: var(--surface-1);
+}
+
+/* pressing the card's words picks the user; its tools stay beside them */
+/* under 160px for the words the tools go to a line of their own */
+.profile-card__pick {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 160px;
+  align-items: center;
+  align-self: stretch;
+  gap: 14px;
+  text-align: left;
+  border-radius: var(--radius);
+}
+
+.profile-card__pick > span:not(.profile-card__avatar) {
+  min-width: 0;
+}
+
+/* a long name wraps */
+.profile-card__pick strong {
+  overflow-wrap: break-word;
+}
+
+.profile-card__tools {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  margin-left: auto;
+}
+
+/* the current user's check sits beside the tools, not under them */
+.profile-card--current .profile-card__tools {
+  margin-right: var(--space-6);
+}
+
+/* renaming or archiving: a full line under the name */
+.profile-card__edit {
+  display: grid;
+  flex: 1 0 100%;
+  gap: var(--space-2);
+  font-size: var(--workbench-secondary);
+}
+
+.profile-card__edit > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.profile-card__edit small,
+.profile-card__edit p {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.profile-card__edit p strong {
+  display: inline;
+  color: var(--text-primary);
+  font-size: inherit;
+}
+
+.profile-card__edit p[role="alert"] {
+  color: var(--danger);
+}
+
+/* 보관된 사용자: a folded list under the users */
+.profile-archive {
+  margin-top: var(--stack-gap);
+}
+
+.profile-archive > :not(summary) {
+  font-size: var(--workbench-secondary);
+}
+
+.profile-archive > summary {
+  margin: calc(-1 * var(--space-1)) 0;
+  padding: 0 var(--space-1);
+}
+
+.profile-archive > p {
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+}
+
+.profile-archive > p[role="alert"] {
+  color: var(--danger);
+}
+
+.profile-archive ul {
+  display: grid;
+  margin-top: var(--space-2);
+}
+
+.profile-archive li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
+  min-height: var(--row-h);
+}
+
+.profile-archive li + li {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.profile-archive li > span {
+  flex: 1 1 140px;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.profile-archive li > time {
+  color: var(--text-muted);
+}
+
+.profile-archive :is(li, p) button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+  font-weight: var(--weight-strong);
+  white-space: nowrap;
+}
+
+.profile-archive :is(li, p) button:disabled {
+  cursor: not-allowed;
+  color: var(--text-disabled);
+}
+
+.profile-card__avatar {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  place-items: center;
+  color: var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+.profile-card__avatar svg {
+  width: 20px;
+  height: 20px;
+}
+
+.profile-card strong,
+.profile-card small {
+  display: block;
+}
+
+.profile-card strong {
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-strong);
+}
+
+.profile-card small {
+  margin-top: 5px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.profile-card__check {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  color: var(--accent);
+}
+
+.profile-card--skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-1) 20%,
+    var(--surface-2) 45%,
+    var(--surface-1) 70%
+  );
+  background-size: 250% 100%;
+  animation: ledger-shimmer 1.4s ease infinite;
+}
+
+/* 선별·가공: the facts row (the overview's, in workbench-workflow.css), then
+   one builder sheet, its six sections under hairlines and the save row at its
+   end, beside the saved recipes at --side-w, pinned under the band. */
+.curation-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--stack-gap);
+}
+
+.curation-error button {
+  white-space: nowrap;
+}
+
+.curation-notice {
+  margin-top: var(--stack-gap);
+}
+
+/* a save or run answer in a recipe card (its 다시 불러오기 under the text
+   when the card is narrow) and a refused save under the save row, brought
+   into view with a gap; a long recipe name wraps inside the card instead of
+   widening the column */
+.curation-recipe-list :is(.curation-notice, .curation-error),
+.curation-builder .curation-error {
+  scroll-margin-block: var(--space-6);
+  overflow-wrap: anywhere;
+  flex-wrap: wrap;
+}
+
+.curation-ledger {
+  margin-top: var(--stack-gap);
+}
+
+.curation-ledger__flag strong {
+  color: var(--flag);
+}
+
+.curation-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--side-w);
+  align-items: start;
+  gap: var(--stack-gap);
+  margin-top: var(--stack-gap);
+}
+
+/* the saved recipes stay in view while the builder scrolls; a long list
+   scrolls inside its sheet (a hint there opens upward near its end) */
+@media (min-width: 1181px) {
+  .curation-recipes {
+    position: sticky;
+    top: calc(
+      var(--band-top) + var(--band-h) + var(--notice-h) + var(--stack-gap)
+    );
+    max-height: calc(
+      100vh - var(--band-top) - var(--band-h) - var(--notice-h) - 2 *
+        var(--stack-gap)
+    );
+    overflow-y: auto;
+  }
+}
+
+.curation-section-title {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-h);
+}
+
+/* every section after the first opens under a hairline across the sheet */
+.curation-section-title ~ .curation-section-title {
+  margin: var(--space-6) calc(-1 * var(--space-5)) 0;
+  padding: var(--space-4) var(--space-5) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.curation-section-title h2,
+.curation-recipes__heading h2 {
+  color: var(--text-primary);
+  font-size: var(--workbench-section);
+  font-weight: var(--weight-strong);
+}
+
+/* option cards: the selected recipe draws the chosen one, a check marks it */
+.curation-mode-grid {
+  display: grid;
+  /* two or three choices share the row evenly */
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.curation-mode-grid label {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding: var(--space-3) 36px var(--space-3) var(--space-4);
+}
+
+.curation-mode-grid input {
+  position: absolute;
+  opacity: 0;
+}
+
+.curation-mode-marker {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 16px;
+  height: 16px;
+}
+
+.curation-selection-note {
+  margin-top: var(--space-3);
+  line-height: 1.6;
+}
+
+.curation-mode-grid strong {
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-strong);
+}
+
+.curation-mode-grid small {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.5;
+}
+
+.curation-selection-preview {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.curation-selection-preview svg,
+.curation-selection-preview strong {
+  color: var(--accent);
+}
+
+/* the save row: name, the save button and the reset at the builder's end */
+.curation-save-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.curation-save-row label,
+.curation-save-row input {
+  width: 100%;
+}
+
+/* the parts of a section sit in the builder sheet without boxes of their own */
+.curation-trim-panel {
+  margin-top: var(--space-2);
+}
+
+.curation-split-panel {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.curation-split-panel > div:first-child,
+.curation-split-controls label {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.curation-split-panel small {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.5;
+}
+
+/* 분할 방식: a segmented switch, the chosen part on --surface-2 with a check
+   (the library's NAS/Hugging Face switch) */
+.curation-split-methods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: var(--control-h);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius);
+  background: var(--btn);
+}
+
+.curation-split-methods label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 var(--space-3);
+  color: var(--text-muted);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+.curation-split-methods label:first-child {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.curation-split-methods label:last-child {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.curation-split-methods label + label {
+  border-left: 1px solid var(--border-input);
+}
+
+.curation-split-methods label:hover {
+  color: var(--text-primary);
+  background: var(--btn-hover);
+}
+
+.curation-split-methods label.is-selected {
+  color: var(--text-primary);
+  background: var(--surface-2);
+  font-weight: var(--weight-strong);
+}
+
+.curation-split-methods label.is-selected::before {
+  width: 5px;
+  height: 9px;
+  margin: -3px 2px 0 0;
+  content: "";
+  border: solid var(--accent);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.curation-split-methods label:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.curation-split-methods input {
+  position: absolute;
+  opacity: 0;
+}
+
+.curation-split-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(192px, 1fr);
+  gap: 16px;
+}
+
+.curation-split-controls label > div {
+  display: grid;
+  grid-template-columns: minmax(128px, 1fr) 80px auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.curation-split-controls input[type="number"] {
+  min-width: 0;
+  width: 100%;
+}
+
+.curation-split-controls input[type="range"] {
+  min-height: 24px;
+  accent-color: var(--accent);
+}
+
+.curation-split-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.curation-split-preview span,
+.curation-split-preview strong {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.curation-split-preview strong:last-child {
+  color: var(--accent);
+}
+
+.curation-split-rounding {
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .curation-split-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+.curation-trim-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: pointer;
+}
+
+.curation-trim-toggle input {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: var(--accent);
+}
+
+.curation-trim-toggle > svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--text-muted);
+}
+
+.curation-trim-toggle span,
+.curation-trim-toggle strong,
+.curation-trim-toggle small {
+  display: block;
+}
+
+.curation-trim-toggle strong {
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-medium);
+}
+
+.curation-trim-toggle small {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.curation-trim-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.curation-trim-fields span,
+.curation-output-name span {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+
+.curation-trim-fields input:not([type="checkbox"]),
+.curation-trim-fields textarea,
+.curation-trim-fields select,
+.curation-output-name input {
+  width: 100%;
+}
+
+.curation-trim-fields textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.curation-trim-fields .curation-trim-wide {
+  grid-column: 1 / -1;
+}
+
+.curation-trim-methods {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding: 0;
+  border: 0;
+}
+
+.curation-trim-methods legend {
+  margin-bottom: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+
+.curation-trim-methods label {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+}
+
+.curation-trim-methods label:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.curation-trim-methods input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.curation-trim-methods strong {
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-strong);
+}
+
+.curation-trim-methods small,
+.curation-trim-fields label small {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.5;
+}
+
+.curation-trim-note strong {
+  color: var(--text-primary);
+  font-size: var(--workbench-secondary);
+}
+
+.curation-trim-note p,
+.curation-trim-status {
+  margin: 5px 0 0;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.6;
+}
+
+.curation-trim-status.is-error {
+  color: var(--danger);
+}
+
+.curation-relative-config {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.curation-relative-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.curation-relative-toolbar strong,
+.curation-relative-toolbar small {
+  display: block;
+}
+
+.curation-relative-toolbar strong {
+  color: var(--text-primary);
+  font-size: var(--workbench-secondary);
+}
+
+.curation-relative-toolbar small,
+.curation-relative-chunk small {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.5;
+}
+
+.curation-relative-toolbar > div:last-child {
+  display: flex;
+  gap: 7px;
+}
+
+.curation-relative-dimensions label:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.curation-relative-dimensions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.curation-relative-dimensions label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 10px;
+}
+
+/* a dimension that cannot change: disabled colours, never dimmed */
+.curation-relative-dimensions label:has(input:disabled) {
+  cursor: not-allowed;
+  border-color: var(--border-disabled);
+  background: transparent;
+}
+
+.curation-relative-dimensions
+  label:has(input:disabled)
+  :is(span, strong, small) {
+  color: var(--text-disabled);
+}
+
+.curation-relative-dimensions input {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent);
+}
+
+.curation-relative-dimensions span {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: var(--workbench-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.curation-relative-dimensions strong {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.curation-relative-dimensions .is-relative strong {
+  color: var(--accent);
+}
+
+.curation-relative-dimensions small {
+  grid-column: 2 / -1;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.45;
+}
+
+.curation-relative-chunk {
+  display: grid;
+  grid-template-columns: minmax(130px, auto) 90px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.curation-relative-chunk > span {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.curation-relative-chunk input {
+  width: 100%;
+}
+
+.curation-relative-status {
+  line-height: 1.5;
+}
+
+/* the saved recipes: a heading row, then one recipe per row under hairlines */
+.curation-recipes__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--control-h);
+}
+
+.curation-recipe-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 160px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  text-align: center;
+}
+
+.curation-recipe-placeholder svg {
+  width: 24px;
+  height: 24px;
+  color: var(--text-faint);
+}
+
+.curation-recipe-list {
+  display: grid;
+  margin-top: var(--space-2);
+}
+
+.curation-recipe-list article {
+  margin: 0 calc(-1 * var(--space-5));
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.curation-recipe-list article:last-child {
+  padding-bottom: var(--space-1);
+}
+
+.curation-recipe-list article > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.curation-recipe-list article > div span {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+
+.curation-recipe-list time {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.curation-recipe-list h3 {
+  margin-top: var(--space-1);
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-strong);
+  overflow-wrap: anywhere;
+}
+
+.curation-recipe-list p {
+  margin-top: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+/* the run summary's selection error */
+.curation-recipe-list p[role="alert"] {
+  color: var(--danger);
+}
+
+.curation-recipe-list .curation-recipe-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.curation-recipe-tags span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 24px;
+  padding: 0 var(--space-2) 0 6px;
+  color: var(--accent);
+  border-radius: var(--radius);
+  background: var(--tag);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+
+.curation-output-name {
+  display: block;
+  margin-top: var(--space-3);
+}
+
+.curation-recipe-list .curation-run-button {
+  width: 100%;
+  justify-content: center;
+  margin-top: var(--space-3);
+}
+
+.curation-empty {
+  display: flex;
+  min-height: 520px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+}
+
+/* 전달: the picker beside the compact check summary, NAS and Hugging Face side
+   by side, 학습 PC across, then the records as a list sheet (the merge page's,
+   in workbench-workflow.css). Each destination keeps its submit. */
+.delivery-setup {
+  display: grid;
+  grid-template-columns: var(--side-w) minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--stack-gap);
+  margin-top: var(--stack-gap);
+}
+
+.delivery-setup > .dataset-validation-summary {
+  margin-block: 0;
+}
+
+.delivery-field {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.delivery-field > span {
+  font-weight: var(--weight-medium);
+}
+
+.delivery-dataset-picker select,
+.delivery-field input,
+.delivery-field select {
+  min-width: 0;
+  width: 100%;
+}
+
+/* The server's rule under a field, or what the typed value breaks:
+   delivery, merge and v2.1 names, PC targets. */
+.field-rule {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.5;
+}
+
+.field-rule[data-problem="true"] {
+  color: var(--danger);
+}
+
+/* The rule is read out with its field but drawn only once the input breaks it. */
+.field-rule:not([data-problem="true"]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.delivery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--stack-gap);
+  margin-top: var(--stack-gap);
+}
+
+.delivery-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.delivery-card--wide {
+  grid-column: 1 / -1;
+}
+
+/* the destination's mark sits in its heading */
+.delivery-card h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-h);
+  color: var(--text-primary);
+  font-size: var(--workbench-section);
+  font-weight: var(--weight-strong);
+}
+
+.delivery-card h2 > svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--text-muted);
+}
+
+.delivery-card > p {
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.6;
+}
+
+.delivery-card > h2 + p {
+  margin-top: calc(var(--space-1) - var(--space-3));
+}
+
+/* the summary line and the submit, at the sheet's foot */
+.delivery-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2) var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.delivery-card__foot > .workflow-summary {
+  flex: 1 1 240px;
+  min-width: 0;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.delivery-card__fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.delivery-auth {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+}
+
+.delivery-auth label {
+  display: flex;
+  min-height: var(--control-h);
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+.delivery-auth input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.delivery-password {
+  max-width: 420px;
+}
+
+/* the request's answer, in the card under the button that sent it */
+.delivery-card__answer {
+  flex: 1 0 100%;
+  min-height: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.delivery-grid ~ .generic-job-progress {
+  margin-top: var(--stack-gap);
+}
+
+.curation-empty > svg {
+  width: 36px;
+  height: 36px;
+  color: var(--flag);
+}
+
+.curation-empty h1 {
+  font-size: var(--workbench-title);
+  font-weight: var(--weight-title);
+}
+
+.curation-empty p {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+@media (max-width: 1050px) {
+  .delivery-card__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* one column below 1181 px, as on the overview: the builder, then the
+   saved recipes; the delivery picker above its check summary */
+@media (max-width: 1180px) {
+  .curation-grid,
+  .delivery-setup {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .library-source-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .hf-dataset-grid {
+    grid-template-columns: 1fr;
+  }
+  .hf-import-dialog__footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .hf-import-dialog__footer p,
+  .hf-import-dialog__footer .workbench-button {
+    width: 100%;
+    max-width: none;
+  }
+  .library-toolbar {
+    align-items: stretch;
+  }
+  .library-bar > .library-toolbar,
+  .library-search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .library-select {
+    flex: 1;
+  }
+  .library-select select {
+    width: 100%;
+  }
+  .dataset-list__head {
+    display: none;
+  }
+  /* phone width: each row a block of lines, still in the one sheet */
+  .dataset-row__summary {
+    row-gap: var(--space-2);
+    min-height: 0;
+  }
+  .dataset-bulk-bar {
+    flex-wrap: wrap;
+    padding-block: var(--space-2);
+  }
+  .dataset-bulk-bar > span {
+    flex-basis: 100%;
+    white-space: normal;
+  }
+  .dataset-row__metric {
+    display: none;
+  }
+  .dataset-row__detail {
+    padding: 0 var(--space-4) var(--space-4);
+  }
+  .dataset-row__detail dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dataset-row__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .dataset-row__actions .workbench-button {
+    justify-content: center;
+    width: 100%;
+  }
+  .dataset-row__actions > div {
+    display: grid;
+    width: 100%;
+  }
+  .curation-mode-grid {
+    grid-auto-flow: row;
+  }
+  .curation-save-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .curation-save-row > label {
+    grid-column: 1 / -1;
+  }
+  .curation-trim-fields {
+    grid-template-columns: 1fr;
+  }
+  .curation-trim-methods {
+    grid-template-columns: 1fr;
+  }
+  .curation-relative-toolbar,
+  .curation-relative-chunk {
+    grid-template-columns: 1fr;
+  }
+  .curation-relative-toolbar {
+    display: grid;
+  }
+  .curation-relative-dimensions {
+    grid-template-columns: 1fr;
+  }
+  /* phone width: the name on the first line; the state (a plain word with
+     its mark), the bar or the reason, and the time on the second */
+  .job-row__summary {
+    grid-template-columns: auto minmax(0, 1fr) auto 20px;
+    grid-template-rows: auto auto;
+    gap: 4px 10px;
+    padding: 10px 12px;
+  }
+  .job-row__identity,
+  .job-row__summary:not(:has(> .job-row__note)) > .job-row__identity {
+    grid-column: 1 / 4;
+    grid-row: 1;
+  }
+  .job-row__summary > .job-row__state {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 0;
+  }
+  .job-row__note {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  /* why a job stopped: a line of its own under the state and the time */
+  .job-row__note:has(> .job-row__reason) {
+    grid-column: 1 / 4;
+    grid-row: 3;
+  }
+  .job-row__time {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .job-row__chevron {
+    position: static;
+    grid-column: 4;
+    grid-row: 1 / 3;
+    margin-top: 0;
+    opacity: 1;
+  }
+  .job-row__detail {
+    padding: 0 12px 16px;
+  }
+  /* one step per line at phone width: wrapped steps stepped down to the
+     right */
+  .job-events {
+    flex-direction: column;
+    padding-bottom: 8px;
+  }
+  .job-events li + li::before {
+    display: none;
+  }
+  /* minmax: a long user name never widens its card past the window */
+  .profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .profile-dialog {
+    padding: 24px 20px;
+  }
+  .delivery-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .delivery-card,
+  .delivery-card--wide {
+    grid-column: auto;
+  }
+  .delivery-card__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .delivery-auth {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.validation-progress {
+  display: grid;
+  gap: 10px;
+  margin-block: 16px;
+}
+
+/* 검증: the form sheet (picker, level and 검사 시작 on
+   one row, the help line under them, the v2.1 conversion row), then the
+   records as one list sheet, a row per check with its folded results. */
+.validation-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: var(--space-3);
+  margin-top: var(--stack-gap);
+}
+
+.validation-form > * {
+  grid-column: 1 / -1;
+}
+
+.validation-form > .validation-form__fields {
+  grid-column: 1;
+}
+
+.validation-form > .workbench-button--primary {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.validation-form__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.validation-form__fields > label {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-1);
+}
+
+.validation-form__fields > label > span {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-medium);
+}
+
+.validation-form__fields select {
+  width: 100%;
+  min-width: 0;
+}
+
+.validation-form__fields .dataset-picker {
+  margin-bottom: 0;
+}
+
+.validation-form__help {
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.validation-form > .validation-progress {
+  margin-block: var(--space-3) 0;
+}
+
+.validation-form > .workbench-live-message {
+  min-height: 0;
+  padding: var(--space-2) 0 0;
+}
+
+.validation-form > .workbench-live-message:empty {
+  padding: 0;
+}
+
+.validation-history {
+  display: grid;
+  margin-top: var(--stack-gap);
+  padding: 0;
+}
+
+.validation-history > h2 {
+  padding: var(--space-3) var(--space-5) var(--space-2);
+  color: var(--text-primary);
+  font-size: var(--workbench-section);
+  font-weight: var(--weight-strong);
+}
+
+.validation-history > p {
+  padding: 0 var(--space-5) var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+/* one check per row */
+.validation-history > div {
+  padding: var(--space-2) var(--space-5) var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.validation-run-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  min-height: var(--control-h);
+}
+
+.validation-run-card__head > strong {
+  color: var(--text-primary);
+  font-weight: var(--weight-strong);
+}
+
+.validation-run-card__head > button {
+  margin-left: auto;
+}
+
+/* the folded results: chevron rows (workbench-workflow.css), their parts under
+   the label */
+.validation-run-card > details > :not(summary),
+.validation-progress > details > :not(summary) {
+  margin-left: var(--space-6);
+}
+
+.validation-run-card > details > .validation-progress {
+  margin-block: var(--space-1) var(--space-2);
+}
+
+.validation-run-card > details > p[role="alert"] {
+  margin-bottom: var(--space-2);
+}
+
+/* the delete question: a danger notice, its mark, the question, the answers */
+.validation-run-card__confirm {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: var(--space-1) var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.validation-run-card__confirm > svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+  color: var(--danger);
+}
+
+.validation-run-card__confirm > :not(svg) {
+  grid-column: 2;
+}
+
+.validation-run-card .validation-run-card__confirm > p {
+  color: var(--text-primary);
+}
+
+.validation-run-card__confirm > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+/* Validation issues folded by kind: rows under hairlines. */
+.validation-issue-groups {
+  display: grid;
+  margin-top: var(--space-1);
+  font-size: var(--workbench-body);
+}
+.validation-issue-groups > li + li {
+  border-top: 1px solid var(--border-subtle);
+}
+.validation-issue-groups summary {
+  padding-block: var(--space-1);
+  line-height: 1.6;
+}
+.validation-issue-groups details > :not(summary) {
+  margin-left: var(--space-6);
+}
+.validation-issue-groups summary strong[data-severity="FAIL"] {
+  color: var(--danger);
+}
+.validation-issue-groups summary strong[data-severity="WARN"] {
+  color: var(--warn);
+}
+.validation-issue-groups details > p {
+  margin-bottom: var(--space-1);
+  line-height: 1.6;
+}
+.validation-issue-groups__episodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-variant-numeric: tabular-nums;
+}
+.validation-issue-groups__episodes a {
+  display: inline-flex;
+  min-width: 24px;
+  min-height: 24px;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  text-decoration: underline;
+}
+.validation-issue-groups__detail {
+  margin-bottom: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.6;
+}
+.validation-issue-groups__detail p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.validation-run-card p {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.7;
+}
+
+.validation-run-card time {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* phone width: picker and level stacked, 검사 시작 under them */
+@media (max-width: 720px) {
+  .validation-form,
+  .validation-form__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .validation-form > .workbench-button--primary {
+    grid-row: auto;
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: var(--space-3);
+  }
+  .validation-history > h2,
+  .validation-history > p,
+  .validation-history > div {
+    padding-inline: var(--space-4);
+  }
+}
+
+/* These cards and lists mute their paragraphs; an alert among them (a failure
+   reason, a failed cancel or stop, a delayed status poll) stays red in both
+   themes, where the light theme's alert default has no specificity. */
+:is(
+    .validation-history,
+    .validation-run-card,
+    .merge-job-list,
+    .merge-job-progress,
+    .generic-job-progress
+  )
+  p[role="alert"] {
+  color: var(--danger);
+}
+
+.validation-progress > strong {
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-strong);
+}
+
+.validation-progress > small {
+  font-size: var(--workbench-secondary);
+}
+
+.validation-progress__track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--track);
+}
+
+.generic-job-progress {
+  min-width: 0;
+}
+.generic-job-progress h3 {
+  font-weight: var(--weight-strong);
+}
+.generic-job-progress p,
+.generic-job-progress small,
+.generic-job-progress footer {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.7;
+}
+.generic-job-progress :is(.validation-progress, nav, footer) > a,
+.merge-job-progress footer > a {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+}
+.generic-job-progress .validation-progress {
+  display: grid;
+}
+.job-recent summary {
+  padding: var(--space-2) 0;
+}
+.job-recent > details {
+  border-top: 1px solid var(--border-strong);
+}
+
+.merge-job-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.merge-job-list > p,
+.merge-job-progress p,
+.merge-job-progress small,
+.merge-job-progress footer {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.7;
+}
+
+.merge-job-progress {
+  min-width: 0;
+}
+
+.merge-job-progress .validation-progress {
+  display: grid;
+  justify-content: stretch;
+}
+
+.validation-progress__track > span {
+  display: block;
+  height: 100%;
+  width: 35%;
+  border-radius: inherit;
+  background: var(--info-fill);
+}
+
+.validation-progress[data-determinate="true"]
+  .validation-progress__track
+  > span {
+  min-width: 2px;
+  transition: width var(--motion-base) var(--motion-ease);
+}
+
+.validation-progress[data-active="true"][data-determinate="false"]
+  .validation-progress__track
+  > span {
+  animation: validation-progress-slide 1.5s ease-in-out infinite alternate;
+}
+
+.validation-progress[data-status="failed"] .validation-progress__track > span,
+.validation-progress[data-status="interrupted"]
+  .validation-progress__track
+  > span,
+.validation-progress[data-status="cancelled"]
+  .validation-progress__track
+  > span {
+  background: var(--danger);
+  animation: none;
+}
+
+.validation-progress__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr));
+  gap: 7px;
+}
+
+.validation-progress__metrics > span {
+  display: grid;
+  gap: 3px;
+  padding: 8px 9px;
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  font-size: var(--workbench-secondary);
+}
+
+.validation-progress__metrics strong {
+  color: var(--text-primary);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Check results: one row per check under a hairline, the result as icon +
+   word in the status tokens (they follow the theme), never colour alone. */
+.validation-checks {
+  display: grid;
+}
+
+.validation-checks li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.validation-checks li strong,
+.validation-checks li p,
+.validation-checks__status,
+.validation-checks__status small {
+  display: block;
+}
+
+.validation-checks li strong {
+  color: var(--text-primary);
+  font-size: var(--workbench-secondary);
+}
+
+.validation-checks li[data-status="skipped"] strong {
+  color: var(--text-muted);
+}
+
+.validation-checks li p {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.validation-checks__status {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-strong);
+  text-align: right;
+}
+
+.validation-checks__status svg {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  vertical-align: -2px;
+}
+
+.validation-checks li[data-status="running"] .validation-checks__status {
+  color: var(--info);
+}
+
+.validation-checks li[data-status="passed"] .validation-checks__status {
+  color: var(--ok);
+}
+
+.validation-checks li[data-status="warning"] .validation-checks__status {
+  color: var(--warn);
+}
+
+.validation-checks
+  li:is([data-status="failed"], [data-status="interrupted"])
+  .validation-checks__status {
+  color: var(--danger);
+}
+
+.validation-checks__status small {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-regular);
+}
+
+@keyframes validation-progress-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(185%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .validation-progress[data-active="true"] .validation-progress__track > span {
+    animation: none;
+  }
+  .library-skeleton > div,
+  .profile-card--skeleton {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .validation-progress__metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.job-cancel-control {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* the confirmation: a danger notice, its mark, the question, the answers */
+.job-cancel-control__confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.job-cancel-control__confirm > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--danger);
+}
+
+.job-cancel-control__confirm > span {
+  flex: 1 1 220px;
+  min-width: 0;
+  color: var(--text-primary);
+}
+
+/* a cancel in flight: the pointer waits */
+.job-cancel-control button:disabled {
+  cursor: wait;
+}
+
+.job-cancel-control__message {
+  color: var(--danger);
+  font-size: var(--workbench-secondary);
+}
+
+.job-cancel-control__message[role="status"] {
+  color: var(--text-muted);
+}
+
+.job-cancel-control__requested {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--warn);
+  font-size: var(--workbench-secondary);
+}
+
+.job-cancel-control__guarded {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.resource-scheduler-status {
+  display: grid;
+  gap: 14px;
+  margin: 22px 0;
+}
+
+/* In the team job panel the scheduler block loses its card and the
+   job cards become rows divided by hairlines. */
+.workbench-job-dock__body > .resource-scheduler-status {
+  margin: var(--space-3) 0;
+  padding: 0;
+  border-width: 0;
+}
+
+.workbench-job-dock__body .generic-job-progress {
+  padding: var(--space-3) 0 0;
+  border-width: 0;
+}
+
+.workbench-job-dock__body .generic-job-progress::before {
+  display: block;
+  height: 1px;
+  margin-bottom: var(--space-3);
+  content: "";
+  background: var(--border-subtle);
+}
+
+.resource-scheduler-status > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.resource-scheduler-status h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-strong);
+}
+
+.resource-scheduler-status h3 svg {
+  color: var(--accent);
+}
+
+.resource-scheduler-status__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(110px, 0.65fr);
+  gap: 10px;
+}
+
+.resource-scheduler-status__metric,
+.resource-scheduler-status__jobs {
+  min-width: 0;
+  padding: 11px;
+  border-radius: var(--radius);
+  background: var(--surface-1);
+}
+
+.resource-scheduler-status__metric > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+}
+
+.resource-scheduler-status__metric > span > small {
+  font-size: var(--workbench-secondary);
+}
+
+.resource-scheduler-status__metric > strong,
+.resource-scheduler-status__jobs > strong {
+  display: block;
+  margin-top: 7px;
+  color: var(--text-primary);
+  font-size: var(--workbench-metric);
+  font-variant-numeric: tabular-nums;
+}
+
+/* VRAM: "12.0 GiB / 24.0 GiB", the total smaller */
+.resource-scheduler-status__metric > strong > small {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  font-weight: var(--weight-regular);
+}
+
+/* No GPU numbers (not sent, monitor not running, stale): one quiet line, the
+   reason in its title. */
+.resource-scheduler-status__gpu-off {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0 11px;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.resource-scheduler-status__track {
+  position: relative;
+  height: 4px;
+  margin-top: 9px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--track);
+}
+
+.resource-scheduler-status__track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ok);
+}
+
+/* The GPU's bars inform only: the pool does not decide by them. */
+.resource-scheduler-status__track[data-tone="neutral"] > span {
+  background: var(--text-muted);
+}
+
+.resource-scheduler-status__track > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--warn);
+}
+
+.resource-scheduler-status__jobs > small,
+.resource-scheduler-status__jobs > span {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+}
+
+.resource-scheduler-status__jobs > span {
+  margin-top: 6px;
+}
+
+.resource-scheduler-status__message,
+.resource-scheduler-status__note {
+  color: var(--text-muted);
+  font-size: var(--workbench-secondary);
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .resource-scheduler-status__metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .resource-scheduler-status__jobs {
+    grid-column: 1 / -1;
+  }
+}
+
+.hf-dataset-card > .workbench-button + .workbench-button {
+  margin-top: 8px;
+}
+.trash-confirm-targets {
+  max-height: 180px;
+  overflow-y: auto;
+}
+.dataset-trash-panel__body .profile-dialog li {
+  display: list-item;
+  padding: 6px 0;
+}
+/* the purge list is drawn as a framed list: its lines keep off the frame */
+.dataset-trash-panel__body .trash-confirm-targets li {
+  padding-inline: var(--space-3);
+}

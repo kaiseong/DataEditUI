@@ -1,0 +1,12 @@
+# Inference imports listed only under optional extras in the pinned SAM 3 source.
+# Keep notebook/training UI dependencies out of the GPU worker.
+einops>=0.8,<1
+decord>=0.6,<1
+pycocotools>=2.0,<3
+scipy>=1.14,<2
+psutil>=7,<8
+# Robot body masks (datasetui.robot_body): URDF meshes and CPU ray casting.
+open3d>=0.19,<0.21
+trimesh>=4.5,<5
+pycollada>=0.8,<1
+networkx>=3,<4

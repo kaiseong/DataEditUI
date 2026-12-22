@@ -1,0 +1,8 @@
+# Keep-model training (datasetui.keep_model) on the GPU worker. Ultralytics itself
+# is installed with --no-deps in Dockerfile.segmentation: its opencv-python
+# requirement would replace the headless OpenCV this image pins, and torch comes
+# from the PyTorch index. These are the rest of what it imports.
+matplotlib>=3.8,<4
+polars>=1.0,<2
+nvidia-ml-py>=12
+ultralytics-thop>=2.0.14,<3

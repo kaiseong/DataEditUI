@@ -1,0 +1,18 @@
+# Build output
+.next/
+out/
+node_modules/
+.runtime/
+.venv/
+
+# Backend (Python)
+backend/.venv/
+backend/__pycache__/
+backend/**/*.pyc
+backend/.pytest_cache/
+
+# Lockfile
+bun.lock
+
+# Generated from the backend models (backend/tests/api_types.py)
+src/lib/api-schema.ts

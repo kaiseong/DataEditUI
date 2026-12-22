@@ -1,0 +1,26 @@
+# JavaScript / Next.js
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local DatasetUI runtime data and secrets
+.runtime/
+.env
+.env.local
+.env.*.local
+compose.override.yaml
+
+# Editor / operating-system files
+.DS_Store
+.idea/
+.vscode/
+*.log

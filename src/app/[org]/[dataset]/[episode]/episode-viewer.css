@@ -1,0 +1,383 @@
+/* The episode viewer is a bounded full-window layout on the ground and its
+   wash. The tab bar (the viewer's band) and the episode sidebar are frosted
+   panes; the main column scrolls beside and below them, never under them,
+   so no camera frame passes under glass. */
+.episode-workspace {
+  height: 100dvh;
+  max-height: 100dvh;
+  word-break: keep-all;
+  background: var(--wash), var(--bg);
+}
+.episode-workspace-body {
+  position: relative;
+  margin-top: var(--shell-gap);
+}
+.episode-workspace-main {
+  min-width: 0;
+  padding: 0 var(--shell-gap) var(--shell-gap);
+  /* The scrollbar's room is kept while the episode loads (the column does not
+     scroll then): the videos beside the 3D view are laid out to the width they
+     keep, not 10px wider for a moment (a camera would wrap to a third line and
+     the box scroll until they are measured again). */
+  scrollbar-gutter: stable;
+}
+
+/* The playback bar: a solid dock across the column, flush with its bottom
+   edge, a hairline above. Sticky offsets count from the column's padding. */
+.episode-dock {
+  position: sticky;
+  bottom: calc(-1 * var(--shell-gap));
+  z-index: var(--z-sticky);
+  margin-inline: calc(-1 * var(--shell-gap));
+  border-top: 1px solid var(--border-subtle);
+  background: var(--surface-0);
+}
+.episode-workspace-main > .episode-dock {
+  margin-bottom: calc(-1 * var(--shell-gap));
+}
+
+/* ── Frosted panes ──────────────────────────────────────────────────
+   The frost is a ::before leaf (as on the rail), so the panes clip nothing
+   and the HF account menu opens out of the tab bar as it is. */
+.episode-workspace-tabs,
+.episode-sidebar__pane {
+  position: relative;
+  border-radius: var(--radius-pane);
+  color: var(--on-glass);
+}
+.episode-workspace-tabs {
+  /* above the body: the account menu opens over the main column */
+  z-index: var(--z-band);
+  min-height: var(--tab-h);
+  margin: var(--shell-gap) var(--shell-gap) 0;
+  padding: 0 var(--space-2);
+}
+.episode-sidebar__pane {
+  z-index: 0;
+  width: 240px;
+  margin: 0 0 var(--shell-gap) var(--shell-gap);
+}
+.episode-sidebar__pane > nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border-radius: inherit;
+}
+.episode-workspace-tabs::before,
+.episode-sidebar__pane::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  content: "";
+  background: var(--glass);
+  box-shadow: var(--glass-edge);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+/* An enlarged camera covers the window: nothing to frost under it. */
+.episode-workspace:has([data-enlarged])
+  :is(.episode-workspace-tabs, .episode-sidebar__pane)::before {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (forced-colors: active) {
+  .episode-workspace-tabs,
+  .episode-sidebar__pane {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
+
+/* Tabs: the underline recipe, 44px, sentence case. */
+.episode-workspace-tabs > button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tab-h);
+  padding: 2px var(--space-3) 0;
+  color: var(--on-glass-2);
+  border-bottom: 2px solid transparent;
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  transition: color var(--motion-fast) var(--motion-ease);
+}
+.episode-workspace-tabs > button:hover {
+  color: var(--on-glass);
+}
+.episode-workspace-tabs > button[aria-pressed="true"] {
+  color: var(--on-glass);
+  border-bottom-color: var(--accent);
+  font-weight: var(--weight-strong);
+}
+.episode-workspace-tabs > button:focus-visible {
+  outline-offset: -4px;
+}
+/* Forced colours paint the transparent underlines too: only the open tab
+   keeps one. */
+@media (forced-colors: active) {
+  .episode-workspace-tabs > button {
+    border-bottom-color: Canvas;
+  }
+  .episode-workspace-tabs > button[aria-pressed="true"] {
+    border-bottom-color: Highlight;
+  }
+}
+
+/* The links on the right: quiet buttons. */
+.episode-workspace-links {
+  flex-wrap: wrap;
+  padding-block: var(--space-1);
+}
+.episode-workspace-links > * {
+  white-space: nowrap;
+}
+/* A sentence, unlike the links beside it: it wraps. */
+.episode-workspace-links > .episode-profile-notice {
+  white-space: normal;
+}
+.episode-workspace-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+  padding: 0 var(--space-3);
+  color: var(--on-glass-2);
+  border-radius: var(--radius);
+  font-size: var(--workbench-body);
+  font-weight: var(--weight-medium);
+  transition:
+    background-color var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+.episode-workspace-links a:hover {
+  color: var(--on-glass);
+  background: var(--nav-hover);
+}
+
+/* Preflight draws <sub> at 75%: 9px inside 12px text. */
+.episode-workspace sub {
+  font-size: var(--workbench-secondary);
+}
+
+/* ── Pointer targets ────────────────────────────────────────────────
+   The small controls of the tabs and the docks are 24px targets, 44px on
+   touch screens and narrow windows; what is drawn stays the same. */
+
+/* Quiet text buttons (복사, 전체 해제, 모두 검토 표시 …) */
+.episode-text-button {
+  min-height: 24px;
+}
+
+/* A chart legend row: the label is its check box's target. */
+.episode-check {
+  min-height: 24px;
+}
+
+/* Two-state switches: the 36×20 track stays, the target comes from ::after. */
+.episode-switch::after {
+  position: absolute;
+  inset: -2px 0;
+  content: "";
+}
+
+/* Seek bars (playback dock, 3D tab): a 4px track filled up to the thumb
+   (--seek, set by the bar) and a 16px thumb. The unfilled part takes the
+   field edge, as .segmentation-range does, so the track stays visible. */
+.episode-seek {
+  height: 24px;
+  background: transparent;
+  appearance: none;
+}
+.episode-seek::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--radius-mark);
+  background: linear-gradient(
+    to right,
+    var(--accent) var(--seek, 0%),
+    var(--border-input) 0
+  );
+}
+.episode-seek::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  appearance: none;
+}
+.episode-seek::-moz-range-track {
+  height: 4px;
+  border-radius: var(--radius-mark);
+  background: var(--border-input);
+}
+.episode-seek::-moz-range-progress {
+  height: 4px;
+  border-radius: var(--radius-mark);
+  background: var(--accent);
+}
+.episode-seek::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.episode-seek:disabled::-webkit-slider-thumb {
+  background: var(--text-disabled);
+}
+.episode-seek:disabled::-moz-range-thumb {
+  background: var(--text-disabled);
+}
+
+/* The length filter's two thumbs: a 14px ring drawn inside a transparent
+   border. The inputs reach past the track by that border, so the thumbs
+   travel over the same stretch. */
+.episode-length-range {
+  position: relative;
+  height: 24px;
+}
+.episode-length-range > input {
+  position: absolute;
+  inset: 0 -5px;
+  background: transparent;
+  appearance: none;
+  pointer-events: none;
+}
+.episode-length-range > input::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  border: 5px solid transparent;
+  border-radius: 50%;
+  outline: 2px solid var(--accent);
+  outline-offset: -7px;
+  background: var(--on-primary) padding-box;
+  appearance: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+/* Firefox sizes the thumb's content box; the 24px here is its border box,
+   as in Chrome, or the ring grows by the border. */
+.episode-length-range > input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 5px solid transparent;
+  border-radius: 50%;
+  outline: 2px solid var(--accent);
+  outline-offset: -7px;
+  background: var(--on-primary) padding-box;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+@media (pointer: coarse), (max-width: 900px) {
+  .episode-text-button,
+  .episode-check {
+    min-height: var(--control-h-touch);
+  }
+  .episode-switch::after {
+    inset: -12px -4px;
+  }
+  .episode-seek,
+  .episode-length-range {
+    height: var(--control-h-touch);
+  }
+  .episode-length-range > input {
+    inset: 0 -15px;
+  }
+  .episode-length-range > input::-webkit-slider-thumb {
+    width: var(--control-h-touch);
+    height: var(--control-h-touch);
+    border-width: 15px;
+    outline-offset: -17px;
+  }
+  .episode-length-range > input::-moz-range-thumb {
+    width: var(--control-h-touch);
+    height: var(--control-h-touch);
+    border-width: 15px;
+    outline-offset: -17px;
+  }
+}
+
+/* Forced colours: the native slider again; the length filter's track (a
+   background, else dropped) in the system text colour with its chosen part
+   in Highlight, and the thumbs' ring in the system text colour on a
+   see-through border. */
+@media (forced-colors: active) {
+  .episode-seek {
+    appearance: auto;
+  }
+  .episode-length-range > div {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .episode-length-range > div + div {
+    background: Highlight;
+  }
+  .episode-length-range > input::-webkit-slider-thumb {
+    forced-color-adjust: none;
+    border-color: transparent;
+    outline-color: CanvasText;
+    background: Canvas padding-box;
+  }
+  .episode-length-range > input::-moz-range-thumb {
+    forced-color-adjust: none;
+    border-color: transparent;
+    outline-color: CanvasText;
+    background: Canvas padding-box;
+  }
+}
+
+@media (max-width: 767px) {
+  .episode-workspace-tabs {
+    padding: var(--space-1);
+  }
+  .episode-workspace-tabs > .ml-auto {
+    margin-left: 0;
+    width: 100%;
+  }
+  .episode-workspace-links {
+    gap: var(--space-2) var(--space-4);
+    padding-inline: var(--space-2);
+  }
+  /* The sidebar is a solid drawer over the main column. */
+  .episode-sidebar__pane {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    z-index: 1;
+    width: min(280px, calc(100vw - 48px));
+    margin: 0;
+    border-radius: 0;
+  }
+  .episode-sidebar__pane::before {
+    background: var(--surface-0);
+    box-shadow: var(--shadow-float);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .episode-sidebar-toggle {
+    min-width: 32px;
+    justify-content: center;
+  }
+  .episode-sidebar.is-open .episode-sidebar-toggle {
+    position: absolute;
+    top: 0;
+    left: min(280px, calc(100vw - 48px));
+    z-index: 2;
+    background: var(--surface-2);
+  }
+}
+@media (pointer: coarse), (max-width: 767px) {
+  .episode-workspace-links a,
+  .episode-sidebar-toggle,
+  .episode-sidebar__pane li a,
+  .episode-sidebar__pane li button {
+    min-height: var(--control-h-touch);
+  }
+  .episode-sidebar__pane li button {
+    min-width: var(--control-h-touch);
+  }
+}

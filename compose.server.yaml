@@ -1,0 +1,89 @@
+# Layout for a server with many cores, on top of compose.yaml. In .env:
+#   COMPOSE_FILE=compose.yaml:compose.server.yaml
+#
+# - Each I/O queue has its own worker, so a scan or a re-render never waits behind
+#   a long export.
+# - CPU jobs (merge, curation, validation) run in parallel while the host has CPU
+#   and memory to spare.
+#
+# The limits below add up to 28 CPUs and 112 GiB. Docker refuses a `cpus` value
+# above the host's CPU count. On a smaller machine lower the limits and
+# DATASETUI_PARALLEL_JOB_CPUS together (docs/installation.md, section 10): a CPU
+# job starts only if 30 % of the host's CPUs stay free beside its share.
+
+services:
+  api:
+    environment:
+      DATASETUI_ADAPTIVE_ENABLED: "1"
+      DATASETUI_PARALLEL_MAX_JOBS: "4"
+
+  # Exports, deliveries, Hugging Face imports and uploads, batch preparation.
+  worker-io:
+    command:
+      [
+        "rq",
+        "worker",
+        "--url",
+        "redis://redis:6379/0",
+        "--serializer",
+        "rq.serializers.JSONSerializer",
+        "io",
+      ]
+    cpus: 8.0
+    mem_limit: 32g
+
+  # Previews rendered again from saved masks.
+  worker-io-rerender:
+    extends:
+      file: compose.yaml
+      service: worker-io
+    command:
+      [
+        "rq",
+        "worker",
+        "--url",
+        "redis://redis:6379/0",
+        "--serializer",
+        "rq.serializers.JSONSerializer",
+        "io-rerender",
+      ]
+    cpus: 4.0
+    mem_limit: 16g
+
+  # Library scans, Hugging Face deletions and single-frame renders without SAM.
+  worker-io-light:
+    extends:
+      file: compose.yaml
+      service: worker-io
+    command:
+      [
+        "rq",
+        "worker",
+        "--url",
+        "redis://redis:6379/0",
+        "--serializer",
+        "rq.serializers.JSONSerializer",
+        "io-light",
+      ]
+    cpus: 2.0
+    mem_limit: 8g
+
+  # Starts one worker process per CPU job while the host keeps 30 % of its CPU and
+  # memory free. Stopping it waits for the running jobs, which may take 24 h each.
+  worker-cpu:
+    command: ["python", "-m", "datasetui.adaptive_pool"]
+    cpus: 12.0
+    mem_limit: 48g
+    stop_grace_period: 25h
+    environment:
+      DATASETUI_PARALLEL_MAX_JOBS: "4"
+      DATASETUI_PARALLEL_JOB_CPUS: "4"
+      DATASETUI_PARALLEL_JOB_MEMORY_GIB: "8"
+      DATASETUI_RESOURCE_RESERVE_PERCENT: "30"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+
+  worker-converter-v21:
+    cpus: 2.0
+    mem_limit: 8g
